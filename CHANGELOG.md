@@ -3,6 +3,11 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0004 (2026-12-27)
+
+- Changed your mind? Drag a new hut to another spot on the map. The tile lights up where it will land.
+- Let go somewhere a hut can't stand, and it goes back to where it was.
+
 ## v01.0003 (2026-12-27)
 
 - Choosing where to live is now one big map that fills the screen, with the town names on it.

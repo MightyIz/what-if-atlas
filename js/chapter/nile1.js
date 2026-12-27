@@ -114,26 +114,32 @@ function openMap(s, map, title) {
   return () => hud.replaceChildren(...badges(s.g));
 }
 
-/** The player taps a tile for each new hut. Tapping a new hut picks it up again. */
+/** The player taps a tile for each new hut. A new hut can be dragged to
+ * another tile, or tapped to pick it up again. */
 async function placeHuts(s, map, count, { words, where = null, done = 'Build here' }) {
-  const g = s.g, old = [...g.huts], fresh = [], met = new Set(), who = s.p.who;
+  const g = s.g, old = [...g.huts], fresh = [], who = s.p.who;
+  let last = null;                                             // the kind of place the Sage talked about last
   if (!count) return;
   s.say(words, 'face-talk');
   await new Promise(r => {
     const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); r(); } } }, done);
-    const show = last => {
+    const show = moved => {
       const k = count - fresh.length;
       g.huts = [...old, ...fresh];
-      map.huts(g.huts, { fresh: last, who });
-      left.textContent = k ? `Huts left to build: ${k}` : 'All built! Tap a new hut to move it.';
+      map.huts(g.huts, { fresh: moved, who });
+      left.textContent = (k ? `Huts left to build: ${k}.` : 'All built!') + (fresh.length ? ' Drag a hut to move it.' : '');
       go.disabled = k > 0;
-      map.pick(buildable(g.site, where).filter(t => !old.includes(t) && (k || fresh.includes(t))), tap);
+      const free = buildable(g.site, where).filter(t => !old.includes(t));
+      map.pick(free.filter(t => k || fresh.includes(t)), tap);
+      map.drags(fresh, free.filter(t => !fresh.includes(t)), (from, to) => { fresh[fresh.indexOf(from)] = to; show(to); greet(to); });
+    };
+    const greet = t => {
+      const kind = kindOf(g.site, t);
+      if (!where && kind !== last) { last = kind; s.react(T.HOMES.find(o => o.id === kind).say, 'face-happy'); }
     };
     const tap = t => {
       if (fresh.includes(t)) { fresh.splice(fresh.indexOf(t), 1); return show(); }
-      fresh.push(t); show(t);
-      const kind = kindOf(g.site, t);
-      if (!where && !met.has(kind)) { met.add(kind); s.react(T.HOMES.find(o => o.id === kind).say, 'face-happy'); }
+      fresh.push(t); show(t); greet(t);
     };
     s.acts(left, go);
     show();

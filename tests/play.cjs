@@ -60,7 +60,26 @@ const problems = [];
       for (const tile of m) { if (!await page.locator('.acts .big:disabled').count()) break; const hit = page.locator(`.hit[data-tile="${tile}"]:not([aria-label^="Hut"])`); if (await hit.count()) await hit.click(); }
       if (await page.locator('.acts .big:disabled').count()) bad('could not place every hut');
     };
-    const state = () => page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'] || '{}'))[0]);
+    // Drags a hut by touch: to a free tile, onto the river (it goes back), and home again
+    const dragHuts = async () => {
+      const cdp = await ctx.newCDPSession(page), spots = () => page.locator('.hit[aria-label^="Hut"]').evaluateAll(a => a.map(e => +e.dataset.tile));
+      const [from, free, water] = await page.evaluate(async site => { const m = await import('./js/data/land.js'), used = [...document.querySelectorAll('.hit')].map(e => +e.dataset.tile); return [used[0], m.buildable(site).filter(x => !used.includes(x)).at(-1), m.everyTile.find(x => m.letter(site, x) === 'w')]; }, { Merimde: 'merimde', 'Faiyum lake': 'faiyum', Badari: 'badari' }[t.site]);
+      const drag = async (a, b, shot) => {
+        const [p, q] = await page.evaluate(ids => { const el = document.querySelector('.board'), m = el.getScreenCTM(); return ids.map(i => ({ x: m.e + m.a * (i % 7 * 100 + 50), y: m.f + m.d * (104 + Math.floor(i / 7) * 84 + 42) })); }, [a, b]);
+        const scroll = await page.evaluate(() => scrollY), send = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
+        await send('touchStart', p);
+        for (let i = 1; i <= 6; i++) await send('touchMove', { x: p.x + (q.x - p.x) * i / 6, y: p.y + (q.y - p.y) * i / 6 });
+        if (shot) await look(shot);
+        await send('touchEnd');
+        if (await page.evaluate(() => scrollY) !== scroll) bad('the page scrolled while a hut was dragged');
+        if (await page.locator('.ghost').count()) bad('a dragged hut was left in the air');
+      };
+      const before = await spots();
+      await drag(from, free, 'drag');
+      let now = await spots(); if (!now.includes(free) || now.includes(from) || now.length !== before.length) bad(`dragging a hut did not move it: ${before} became ${now}`);
+      await drag(free, water); now = await spots(); if (!now.includes(free) || now.length !== before.length) bad('a hut dropped in the river did not go back');
+      await drag(free, from); now = await spots(); if (now.join() !== before.join()) bad('a hut could not be dragged home again');
+    };
     const words = () => page.locator('.words').textContent();
     const pass = async () => { if (t.together) { await page.locator('.passing').waitFor(); await look('pass'); await big(); await page.locator('.passing').waitFor({ state: 'detached' }); } };
     const answer = async () => { await page.locator('.acts .cards').waitFor(); await look('question'); if (t.wrong) { await card(1); if (!/hint/i.test(await words())) bad('no hint after a wrong answer'); } await card(0); await big(); };
@@ -98,7 +117,7 @@ const problems = [];
       }
       await page.locator('.shut').click(); if (await page.locator('.panel').isVisible() || await page.locator('.chip[aria-pressed="true"]').count()) bad('the card did not close');
       await page.locator('.chip', { hasText: t.site }).click(); await big();
-      await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await big();   // 3 build
+      await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await dragHuts(); await big();   // 3 build
       await pass(); await look('soil'); await card(t.wrong ? 'sand' : 'mud');                 // 4 soil
       if (t.levels.length === 1 ? t.levels[0] >= 10 : false) await card(0);
       if (await page.locator('.acts .card').count()) await card(0);

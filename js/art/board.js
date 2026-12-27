@@ -103,6 +103,37 @@ export function board(site) {
   el.addEventListener('click', press);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(e); } });
 
+  // Dragging a hut. A short move still counts as a tap. The hut rides just above the finger, so it stays in sight
+  let drag = null, held = null;
+  const under = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse()), c = Math.floor(p.x / TW), r = Math.floor((p.y - SKY) / TH); return { x: p.x, y: p.y, t: r >= 0 && r < ROWS && c >= 0 && c < COLS ? r * COLS + c : -1 }; };
+  const letGo = () => { if (held?.ghost) { held.ghost.remove(); held.aim.remove(); q(`[data-on="${held.t}"]`).style.opacity = ''; } held = null; };
+  el.addEventListener('pointerdown', e => {
+    const t = +(e.target.closest('[data-tile]')?.dataset.tile ?? -1);
+    if (!held && drag?.from.includes(t)) held = { t, id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', e => {
+    if (!held || e.pointerId !== held.id) return;
+    if (!held.ghost) {
+      if (Math.hypot(e.clientX - held.x, e.clientY - held.y) < 8) return;
+      el.setPointerCapture(e.pointerId);
+      q('#b-pops').insertAdjacentHTML('beforeend', `<rect class="aim" width="${TW - 6}" height="${TH - 6}" rx="16"/><g class="ghost">${hut(0, 0)}</g>`);
+      held.ghost = q('.ghost'); held.aim = q('.aim');
+      q(`[data-on="${held.t}"]`).style.opacity = .3;
+    }
+    const { x, y, t } = under(e), ok = drag.to.includes(t);
+    held.ghost.setAttribute('transform', `translate(${x} ${y + 4}) scale(1.2)`);
+    held.aim.style.display = ok ? '' : 'none';
+    if (ok) { const [a, b] = at(t); held.aim.setAttribute('x', a + 3); held.aim.setAttribute('y', b + 3); }
+  });
+  el.addEventListener('pointerup', e => {
+    if (!held || e.pointerId !== held.id) return;
+    const from = held.t, moved = held.ghost, { t } = under(e);
+    letGo();
+    if (moved && drag?.to.includes(t)) drag.drop(from, t);
+  });
+  el.addEventListener('pointercancel', letGo);
+  el.addEventListener('touchmove', e => { if (held) e.preventDefault(); }, { passive: false });   // the page must not scroll while a hut is held
+
   return {
     el, tiles,
     /** Shows these huts and no others. A child's own character stands beside the first one. */
@@ -140,9 +171,12 @@ export function board(site) {
       }).join('');
       q('#b-ditch').innerHTML = line(lines(.4), 24) + line(lines(.6), 15, 'none', '#4fb3d9');
     },
+    /** Lets the player drag huts from the tiles in `from` to those in `to`. drop(from, to) runs on a good drop;
+     * anywhere else, the hut goes back. pick() turns this off, so call it after. */
+    drags(from, to, drop) { drag = { from, to, drop }; for (const t of from) q(`[data-tile="${t}"]`)?.classList.add('grab'); },
     /** Lets the player tap these tiles. `good` ones glow, to help the youngest. Pass null to stop. */
     pick(list, fn, good = []) {
-      tap = fn; el.classList.toggle('picking', !!list);
+      tap = fn; drag = null; letGo(); el.classList.toggle('picking', !!list);
       q('#b-marks').innerHTML = (list || []).map(t => { const [x, y] = at(t); return `<rect class="mark${good.includes(t) ? ' good' : ''}${tiles[t].hut || tiles[t].crop ? ' full' : ''}" x="${x + 6}" y="${y + 6}" width="${TW - 12}" height="${TH - 12}" rx="14"/>`; }).join('');
       q('#b-hits').innerHTML = (list || []).map(t => { const [x, y] = at(t), g = tiles[t]; return `<rect class="hit" data-tile="${t}" role="button" tabindex="0" aria-label="${g.hut ? 'Hut on ' : ''}${g.mud ? 'Muddy field' : NAMES[letter(site, t)] || 'Low field'}, row ${Math.floor(t / COLS) + 1}, column ${t % COLS + 1}" x="${x}" y="${y}" width="${TW}" height="${TH}"/>`; }).join('');
     },

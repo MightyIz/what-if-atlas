@@ -177,6 +177,9 @@ main { flex: 1; width: 100%; }
 .mark.full { fill: none; }
 .hit { fill: transparent; cursor: pointer; }
 .hit:focus-visible { outline: none; stroke: #0a84ff; stroke-width: 7; stroke-dasharray: none; }
+.grab { cursor: grab; touch-action: none; }
+.ghost, .aim { pointer-events: none; }
+.aim { fill: #ffc93c80; stroke: var(--wheat); stroke-width: 8; }
 .drop { animation: drop .45s cubic-bezier(.3, 1.5, .5, 1); }
 .float { animation: float 1.3s ease-out forwards; pointer-events: none; }
 .float text { font: 800 36px Grandstander, sans-serif; fill: #fff; stroke: var(--ink); stroke-width: 7; paint-order: stroke; }

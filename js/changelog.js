@@ -3,6 +3,10 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0004", "date": "2026-12-27", "notes": [
+    "Changed your mind? Drag a new hut to another spot on the map. The tile lights up where it will land.",
+    "Let go somewhere a hut can't stand, and it goes back to where it was.",
+  ] },
   { "v": "v01.0003", "date": "2026-12-27", "notes": [
     "Choosing where to live is now one big map that fills the screen, with the town names on it.",
     "Tap a town to light it up and see its card. Tap another and the first card closes and the new one opens.",
