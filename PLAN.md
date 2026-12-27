@@ -4,7 +4,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 
 - **Decided** is what Iz said.
 - **Suggested** is what Claude proposed. Iz has seen these ideas but has not approved them.
-- **Open** still needs an answer.
+- **Open** lists the questions Iz was asked, and whether each is answered.
 
 ## Decided
 
@@ -26,6 +26,8 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Art | Reuse the Wise Old Sage from Civ Iz as the host of the book. The Nile, its people and the maps are drawn new in Iz's cartoon studio (2026-12-27) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
+| Screens | iPhone and iPad, touch first (2026-12-27) |
+| Working rules | The rules in `CLAUDE.md` all apply, including checking every fact and keeping real children's details out (2026-12-27) |
 | Backup | GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas` (2026-12-27) |
 | Code organization | All code is clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big (2026-12-27) |
 
@@ -141,11 +143,13 @@ A quick hands-on experiment unlocks each technology, and doing it well makes it 
 
 ## Open
 
+All five questions were answered on 2026-12-27.
+
 1. **What gets built first?** Answered 2026-12-27: the Nile, chapter 1 only. See Decided.
 2. **Does it start from Civ Iz code?** Answered 2026-12-27: a fresh start that borrows small parts. See Decided.
 3. **Does it reuse Civ Iz art?** Answered 2026-12-27: only the Sage. See Decided.
 4. **Which experiments, levels and teaching ideas stay?** Answered 2026-12-27: a core set for chapter 1, with all four levels. The other ideas stay suggested for later. See Decided.
-5. **Do the Civ Iz rules in `CLAUDE.md` carry over as they are?** Partly answered 2026-12-27: versions, tap to update, pushing and the changelog are decided. The rest of that list is still open.
+5. **Do the Civ Iz rules in `CLAUDE.md` carry over as they are?** Answered 2026-12-27: yes, with iPad added. See Decided.
 
 ## Facts to check
 
