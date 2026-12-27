@@ -3,6 +3,14 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0006", "date": "2026-12-27", "notes": [
+    "New art from Iz's cartoon studio! Six Nile families, two farmers and a village child, all moving.",
+    "Hungry families hold their tummies, and jump for joy when they are fed.",
+    "A new food basket that wobbles, new wheat bundles, and a fish that flops when you pick it up.",
+    "The store room shows if it is empty, half full or full, and bounces when food goes in.",
+    "The basket stands in the middle with the store room beside it, so everything is bigger.",
+    "Farmers work in the fields and cheer when the wheat is tall.",
+  ] },
   { "v": "v01.0005", "date": "2026-12-27", "notes": [
     "People! Every hut has its own family, and farmers work in the fields. New families walk in when you welcome them.",
     "A big food basket at harvest time. Drag each piece of food to a hungry family or into the store room.",

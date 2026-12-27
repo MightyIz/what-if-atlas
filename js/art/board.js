@@ -4,7 +4,8 @@
  * Layers, back to front: ground, mud, ditch, flood water, things (hills, huts, crops), marks, tap targets. */
 import { svg, calm } from '../core/dom.js';
 import { iconShape } from './icons.js';
-import { crowdDefs, family, farmer } from './people.js';
+import { family, farmer, friend, friendDefs } from './people.js';
+import { sprite } from './studio.js';
 import { dragging } from '../core/drag.js';
 import { COLS, ROWS, LANDS, letter, level, everyTile } from '../data/land.js';
 
@@ -83,17 +84,20 @@ export function board(site, who) {
   }
   const stand = Object.keys(things).map(Number).sort((a, b) => a - b).map(r => things[r]).join('');
   const el = svg(`<svg class="board" viewBox="0 0 ${COLS * TW} ${SKY + ROWS * TH + 14}" preserveAspectRatio="xMidYMin meet" role="group" aria-label="A map of your village's land, split into tiles">
-    <defs>${crowdDefs(['face-happy'], who)}</defs><g>${ground}</g><g>${far}</g><g id="b-mud"></g><g id="b-ditch"></g><g>${floods}</g><g>${stand}</g>${site === 'faiyum' ? [[210, 40], [470, 90], [330, 160]].map(([x, y]) => `<g class="bob"><g transform="translate(${x} ${SKY + 5 * TH + y}) scale(.8)">${iconShape('fish')}</g></g>`).join('') : ''}<g id="b-marks"></g><g id="b-pops"></g><g id="b-hits"></g></svg>`);
+    <defs>${friendDefs(who)}</defs><g>${ground}</g><g>${far}</g><g id="b-mud"></g><g id="b-ditch"></g><g>${floods}</g><g>${stand}</g>${site === 'faiyum' ? [[210, 40], [470, 90], [330, 160]].map(([x, y]) => `<g class="bob">${sprite('fish', x + 26, SKY + 5 * TH + y + 26, 74)}</g>`).join('') : ''}<g id="b-marks"></g><g id="b-pops"></g><g id="b-hits"></g></svg>`);
   const q = s => el.querySelector(s), tiles = everyTile.map(() => ({ hut: false, family: 0, mud: false, crop: '', washed: false }));
 
+  /** A family by its hut. The player stands with the first one, and the village child plays with the second. */
+  const company = (i, x, foot, walking) => family(i, x + (i < 2 ? 38 : 50), foot, 78, walking ? 'walk' : 'idle') + (i === 0 ? friend(x + 84, foot + 3, 46) : i === 1 ? sprite('village_child', x + 82, foot + 3, 64, 'cheer') : '');
   /** Draws what stands on one tile again. `fresh` plays its little entrance. */
   function draw(t, fresh) {
     const [x, y] = at(t), g = tiles[t], up = letter(site, t) === 'h', foot = up ? y + 50 : y + 64;
-    const shape = g.hut ? `<g ${g.washed ? `transform="rotate(-13 ${x + 50} ${foot}) translate(0 12)"` : ''}>${hut(x + 50, foot)}</g>` + (g.washed ? `<rect x="${x + 6}" y="${foot - 2}" width="88" height="20" rx="9" fill="#4fb3d9"/>` + line(`M${x + 8} ${foot}q7 -8 14 0t14 0t14 0t14 0t14 0t14 0`, 4, 'none', '#fff') : `<g class="${fresh ? 'arrive' : ''}">${family(g.family, x + 50, foot + 15, 46)}</g>`)
+    const shape = g.hut ? `<g ${g.washed ? `transform="rotate(-13 ${x + 50} ${foot}) translate(0 12)"` : ''}>${hut(x + 50, foot)}</g>` + (g.washed ? `<rect x="${x + 6}" y="${foot - 2}" width="88" height="20" rx="9" fill="#4fb3d9"/>` + line(`M${x + 8} ${foot}q7 -8 14 0t14 0t14 0t14 0t14 0t14 0`, 4, 'none', '#fff') : `<g class="${fresh ? 'arrive' : ''}">${company(g.family, x, foot + 17, fresh)}</g>`)
       : g.crop === 'seed' ? sprouts(x, y) : g.crop ? wheat(x, y, g.crop === 'good') : '';
-    const helper = g.crop && t % 2 ? farmer(t % 6, x + 80, y + 84, 48) : '';               // people working in every other field
+    const helper = g.crop && t % 2 ? farmer(Math.floor(t / COLS) + t, x + 78, y + 86, 72, { seed: 'work', good: 'cheer', poor: 'idle' }[g.crop]) : '';               // people working in every other field
     const spot = q(`[data-on="${t}"]`);
     spot.innerHTML = shape && `<g class="${fresh ? (g.hut ? 'drop' : 'grow') : ''}">${shape}</g>${helper}`;
+    if (fresh && g.hut) setTimeout(() => { if (g.hut && !g.washed && el.isConnected && !el.querySelector('.ghost')) draw(t); }, calm() ? 0 : 1300);          // they stop walking
   }
   const drawMud = () => {
     q('#b-mud').innerHTML = everyTile.filter(t => tiles[t].mud).map(t => { const [x, y] = at(t); return line(`M${x + 8} ${y + 18}Q${x + 14} ${y + 5} ${x + 34} ${y + 8}T${x + 72} ${y + 6}Q${x + 94} ${y + 8} ${x + 93} ${y + 34}T${x + 90} ${y + 72}Q${x + 74} ${y + 81} ${x + 52} ${y + 77}T${x + 14} ${y + 75}Q${x + 4} ${y + 58} ${x + 8} ${y + 18}Z`, 4, '#5a3a28') + line(`M${x + 20} ${y + 28}q12 -8 24 0M${x + 54} ${y + 22}q12 -7 24 0M${x + 26} ${y + 62}q12 -7 24 0M${x + 60} ${y + 58}q10 -7 20 0`, 3, 'none', '#8a6046'); }).join('');
@@ -139,7 +143,7 @@ export function board(site, who) {
     /** Cuts the wheat on a tile, and a label floats up. */
     cut(t, words) {
       const [x, y] = at(t); tiles[t].crop = ''; draw(t);
-      q('#b-pops').insertAdjacentHTML('beforeend', `<g class="float"><g transform="translate(${x + 4} ${y + 14}) scale(.8)">${iconShape('wheat')}</g><text x="${x + 76}" y="${y + 52}" text-anchor="middle" font-size="36">${words}</text></g>`);
+      q('#b-pops').insertAdjacentHTML('beforeend', `<g class="float">${sprite('wheat_bundle', x + 30, y + 40, 78, null)}<text x="${x + 76}" y="${y + 52}" text-anchor="middle" font-size="36">${words}</text></g>`);
     },
     clear() { everyTile.forEach(t => { tiles[t].mud = false; tiles[t].crop = ''; draw(t); }); drawMud(); q('#b-pops').innerHTML = ''; },
     /** A ditch from the river, through the low fields, to the highest ones. */

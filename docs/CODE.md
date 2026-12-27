@@ -15,7 +15,8 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-VOICE` | `js/core/voice.js` | Reading aloud |
 | `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
-| `ART-LOAD` | `js/art/people.js` | Loads the characters, changes their faces, and makes the families |
+| `ART-LOAD` | `js/art/people.js` | Loads the Sage and the players, changes their faces, and places families and farmers |
+| `ART-STUDIO` | `js/art/studio.js` | Moving pictures from Iz's cartoon studio |
 | `ART-ICONS` | `js/art/icons.js` | Little pictures for buttons and cards |
 | `ART-MAP` | `js/art/map.js` | Map board, the full-screen map with its pins, the running flood |
 | `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
@@ -26,12 +27,21 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |
 | `DATA-LAND` | `js/data/land.js` | The tiles of each village's land, and which flood reaches them |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
-| `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the villagers and players into `assets/art/` |
+| `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the players into `assets/art/` |
+| `ART-PACK` | `tools/pack_art.py` | Packs the studio's art into `assets/studio/` |
 | `MAP-BUILD` | `tools/build_map.py` | Builds the maps into `assets/map/` |
 | `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
 | `TESTS` | `tests/play.cjs` | Plays the whole game and checks it |
 
 `assets/art/sage.svg` is the Wise Old Sage from Civ Iz, copied from Iz's cartoon studio.
+
+### Art from the studio
+
+`assets/studio/` holds the families, farmers, village child, food, basket and store rooms from the game folder "The What If Atlas" in Iz's cartoon studio, listed in its `manifest.json`. To refresh them:
+
+1. Export the folder at size 512 with the cartoon studio skill (`studio.cjs folder`).
+2. Export the food basket again with everything inside its `back` part removed, as `prop/food_basket_front`, so food can sit between the back and the front.
+3. Run `python3 tools/pack_art.py EXPORT_FOLDER`.
 
 ## Common changes
 

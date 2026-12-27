@@ -4,7 +4,8 @@
  * Fields are numbered 0 (lowest, by the river) to 4 (highest, by the desert). */
 import { svg, calm } from '../core/dom.js';
 import { iconShape } from './icons.js';
-import { crowdDefs, family } from './people.js';
+import { family } from './people.js';
+import { sprite } from './studio.js';
 
 const INK = '#1b1b1b', W = 1000, H = 720;
 export const FIELDS = 5;
@@ -34,14 +35,12 @@ const riders = () => `<g class="ride" data-carry=".2"><g class="bob"><g class="r
 /** Drops that leap up where the water meets the land. Shown only while the water moves. */
 const splash = () => `<g class="splash">${[[150, 0], [190, .25], [250, .5], [330, .15], [420, .4], [520, .1], [610, .55], [720, .3], [830, .6], [930, .2]].map(([x, d]) => `<path class="leap" style="animation-delay:${-d}s" d="M${x} ${RIVER - 22}q-9 14 0 18q9 -4 0 -18Z" fill="#8fd6ec" stroke="${INK}" stroke-width="3"/>`).join('')}</g>`;
 
-/** who: the player whose character stands with the first family. */
-export function valley({ lake = false, who } = {}) {
+export function valley({ lake = false } = {}) {
   const right = i => i === FIELDS - 1 ? W + 10 : X0 + (i + 1) * FW;
   let ground = `M-10 ${H + 10}V640H120Q150 640 160 ${top(0)}`;
   for (let i = 0; i < FIELDS; i++) ground += `H${right(i) - 12}Q${right(i)} ${top(i)} ${right(i)} ${top(i) - 14}` + (i < FIELDS - 1 ? `V${top(i + 1)}` : '');
   ground += `V${H + 10}Z`;
   const el = svg(`<svg class="valley" viewBox="0 0 ${W} ${H}" role="img" aria-label="The river, five fields that step up from it, and the desert">
-    <defs>${crowdDefs(['face-happy'], who)}</defs>
     <rect width="${W}" height="${H}" fill="#a5dcf2"/>
     <circle cx="140" cy="110" r="52" fill="#ffd75e" stroke="${INK}" stroke-width="5"/>
     <g class="cloud"><path d="M330 120Q300 118 306 92Q314 70 342 78Q352 44 390 50Q424 56 424 84Q460 82 456 108Q450 122 430 120Z" fill="#fff" stroke="${INK}" stroke-width="5"/></g>
@@ -57,7 +56,7 @@ export function valley({ lake = false, who } = {}) {
     <g id="v-ditch"></g><g id="v-fields"></g><g id="v-fish"></g></svg>`);
   const q = s => el.querySelector(s), water = q('#v-water');
   const mid = i => X0 + i * FW + FW / 2 - 4;
-  if (lake) q('#v-fish').innerHTML = `<g class="bob"><g transform="translate(60 630) scale(1.1)">${iconShape('fish')}</g></g>`;
+  if (lake) q('#v-fish').innerHTML = `<g class="bob">${sprite('fish', 92, 616, 80)}</g>`;
 
   const fields = Array.from({ length: FIELDS }, () => ({ mud: false, sown: false, grown: false }));
   const drawFields = () => {
@@ -84,7 +83,7 @@ export function valley({ lake = false, who } = {}) {
     sow(i, v = true) { fields[i].sown = v; drawFields(); },
     grow() { fields.forEach(f => { f.grown = f.sown; }); drawFields(); },
     /** One hut for each kind of place in the list, such as ['high', 'high', 'bank']. */
-    homes(kinds) { const used = {}; q('#v-homes').innerHTML = kinds.map(k => HOMES[k][used[k] = (used[k] ?? -1) + 1]).filter(Boolean).map(([x, y], i) => ({ x, y, i })).sort((a, b) => a.y - b.y).map(({ x, y, i }) => at(x, y, 1.35, 'hut') + family(i, x, y + 12, 50)).join(''); },
+    homes(kinds) { const used = {}; q('#v-homes').innerHTML = kinds.map(k => HOMES[k][used[k] = (used[k] ?? -1) + 1]).filter(Boolean).map(([x, y], i) => ({ x, y, i })).sort((a, b) => a.y - b.y).map(({ x, y, i }) => at(x, y, 1.35, 'hut') + family(i, x + 4, y + 14, 78)).join(''); },
     /** Three spots to choose from, each a big tap target. */
     spots(list) { q('#v-homes').innerHTML = list.map(({ id, n }) => { const [x, y] = { bank: [300, 455], high: [715, 336], desert: [915, 262] }[id]; return `<g>${at(x, y, 1.35, 'hut')}<circle cx="${x + 46}" cy="${y - 66}" r="27" fill="#d8483e" stroke="${INK}" stroke-width="5"/><text x="${x + 46}" y="${y - 54}" text-anchor="middle" font-size="36" font-weight="800" fill="#fff" font-family="Grandstander,Andika,sans-serif">${n}</text></g>`; }).join(''); },
     ditch() { q('#v-ditch').innerHTML = `<path d="M150 ${top(0) + 16}L${X0 + 3 * FW} ${top(2) + 52}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M150 ${top(0) + 16}L${X0 + 3 * FW} ${top(2) + 52}" stroke="#4fb3d9" stroke-width="12" stroke-linecap="round"/>`; },

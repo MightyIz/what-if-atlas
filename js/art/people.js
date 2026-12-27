@@ -1,13 +1,14 @@
 /* The What If Atlas: loads the cartoon people and changes their faces.
  * TAG: ART-LOAD
- * The Wise Old Sage comes from Civ Iz. Everyone else is drawn by tools/draw_people.cjs. */
+ * The Wise Old Sage comes from Civ Iz. The players are drawn by tools/draw_people.cjs. The families and farmers are studio art. */
 import { svg } from '../core/dom.js';
+import { sprite } from './studio.js';
 
 export const AVATARS = ['kid-reed', 'kid-lotus', 'kid-river', 'kid-sun', 'kid-clay', 'kid-night'];
 const files = {};
 
 export async function loadPeople() {
-  await Promise.all(['sage', 'farmer-mother', 'farmer-father', ...AVATARS].map(async n => {
+  await Promise.all(['sage', ...AVATARS].map(async n => {
     files[n] = await (await fetch(`assets/art/${n}.svg`)).text();
   }));
 }
@@ -29,32 +30,21 @@ export function setFace(el, face) {
   for (const g of el.querySelectorAll('[data-part^="face"]')) g.style.display = g.dataset.part === has ? '' : 'none';
 }
 
-// --- Families: small people for the maps and the food basket ---------------------------------------------
-/** Six families, each with grown-ups and a child. The clothes change color, so no two families look the same. */
-const FAMILIES = [
-  ['farmer-mother', 'farmer-father', 'kid-reed'], ['farmer-father', 'farmer-mother', 'kid-lotus'], ['farmer-mother', 'farmer-father', 'kid-river'],
-  ['farmer-father', 'farmer-mother', 'kid-sun'], ['farmer-mother', 'farmer-father', 'kid-clay'], ['farmer-father', 'farmer-mother', 'kid-night'],
-];
-const CLOTH = ['#f4ead2', '#f2b8a0', '#b9d8e8', '#cfe3a8', '#f3d98a', '#d9c3e6'];
+// --- Families and farmers, from Iz's cartoon studio ------------------------------------------------------
 let own = null;                                             // the player's own character stands with the first family
 
-/** Drawings to reuse, for the <defs> of a picture. Call it before family() or farmer(). */
-export function crowdDefs(faces = ['face-happy'], who = null) {
+/** The player's character for the <defs> of a picture. Call it before friend(). */
+export function friendDefs(who = null) {
   own = who;
-  const all = new Set();
-  FAMILIES.forEach((f, i) => f.forEach((n, k) => all.add(k === 2 ? `${i ? n : who || n}|-` : `${n}|${i}`)));
-  return [...all].flatMap(key => faces.map(face => {
-    const [n, i] = key.split('|'), el = person(n, { face });
-    for (const a of ['class', 'role', 'aria-label']) el.removeAttribute(a);
-    el.setAttribute('id', `p-${n}-${i}-${face}`);
-    return i === '-' ? el.outerHTML : el.outerHTML.replaceAll('#f4ead2', CLOTH[i]);
-  })).join('');
+  if (!who) return '';
+  const el = person(who, { face: 'face-happy' });
+  for (const a of ['class', 'role', 'aria-label']) el.removeAttribute(a);
+  el.setAttribute('id', 'p-' + who);
+  return el.outerHTML;
 }
-const use = (n, i, face, x, foot, tall) => `<use href="#p-${n}-${i}-${face}" x="${x - tall * .353}" y="${foot - tall}" width="${tall * .706}" height="${tall}"/>`;
-/** Family number i, standing on `foot` with x in the middle. The grown-ups are `tall`. */
-export function family(i, x, foot, tall, face = 'face-happy') {
-  const [a, b, kid] = FAMILIES[i % 6];
-  return use(a, i % 6, face, x - tall * .46, foot, tall) + use(b, i % 6, face, x + tall * .46, foot, tall) + use(i % 6 ? kid : own || kid, '-', face, x, foot + tall * .05, tall * .76);
-}
-/** One grown-up at work, from family i. */
-export const farmer = (i, x, foot, tall) => use(FAMILIES[i % 6][i % 2], i % 6, 'face-happy', x, foot, tall);
+/** The player's own character, `tall` high, standing on `foot`. */
+export const friend = (x, foot, tall) => own ? `<use href="#p-${own}" x="${x - tall * .353}" y="${foot - tall}" width="${tall * .706}" height="${tall}"/>` : '';
+/** Family number i. Animations: idle, hungry, happy, walk. `size` is the whole frame; the grown-ups are about 0.7 of it. */
+export const family = (i, x, foot, size, anim = 'idle') => sprite(`nile_family_${i % 6 + 1}`, x, foot, size, anim);
+/** A farmer in the fields: the woman with the hoe or the man with the sickle. Animations: idle, walk, work, cheer. */
+export const farmer = (i, x, foot, size, anim = 'work') => sprite(i % 2 ? 'farmer_man' : 'farmer_woman', x, foot, size, anim);

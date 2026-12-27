@@ -75,8 +75,6 @@ const HOLD = {
 
 // --- WHO: add a character here ----------------------------------------------------------
 const WHO = {
-  'farmer-mother': { skin: '#a9683c', hair: '#47322a', style: 'braids', cloth: '#f4ead2', trim: '#d9a441', accent: '#d8483e', hold: 'basket', hx: 280, hy: 270 },
-  'farmer-father': { skin: '#8f5530', hair: '#40302b', style: 'short', cloth: '#f4ead2', trim: '#2a9d8f', accent: '#2a9d8f', bare: true, kilt: true, beard: true, brow: '#40302b', hold: 'hoe', hx: 274, hy: 268 },
   'kid-reed': { kid: true, skin: '#8f5530', hair: '#47322a', style: 'tuft', cloth: '#5fae45', trim: '#3f7d2c', accent: '#f3bd3c' },
   'kid-lotus': { kid: true, skin: '#a9683c', hair: '#523527', style: 'braids', cloth: '#e86a92', trim: '#b8446c', accent: '#f3bd3c' },
   'kid-river': { kid: true, skin: '#c98c5c', hair: '#4a2d1c', style: 'curls', cloth: '#3f7fd0', trim: '#2a5a9c', accent: '#f4ead2' },

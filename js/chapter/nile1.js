@@ -1,9 +1,10 @@
 /* The What If Atlas: the Nile, chapter 1, The River. The rules and the order of play.
  * TAG: CHAPTER-NILE1
  * Words live in js/data/nile1.js, pictures in js/art/. The numbers that balance the game are in RULES. */
-import { h, svg } from '../core/dom.js';
+import { h } from '../core/dom.js';
 import { icon } from '../art/icons.js';
-import { crowdDefs, family, person } from '../art/people.js';
+import { person } from '../art/people.js';
+import { picture } from '../art/studio.js';
 import { fullMap, mapBoard } from '../art/map.js';
 import { valley, FIELDS } from '../art/valley.js';
 import { board } from '../art/board.js';
@@ -216,7 +217,7 @@ async function share(s, { basket, store }) {
 const year = n => async s => {
   const g = giveTiles(s.g), flood = g.floods[n - 1], title = `Year ${n} of 3`;
   if (g.years[n - 1]) return n === 2 && s.ask(T.QUESTIONS.years);   // came back after the harvest: only the question is left
-  const map = board(g.site, s.p.who), v = valley({ lake: g.site === 'faiyum', who: s.p.who });
+  const map = board(g.site, s.p.who), v = valley({ lake: g.site === 'faiyum' });
   const diagram = () => { v.homes(homes(g)); s.show(h('div', { class: 'scene' }, h('div', { class: 'when' }, title), v.el, stats(g))); };
   map.huts(g.huts);
   if (g.idea === 'ditch') { v.ditch(); map.ditch(); }
@@ -303,9 +304,9 @@ const year = n => async s => {
   });
   const fish = g.site === 'faiyum' ? RULES.fish : 0, crop = Math.floor(mud * RULES.mudField + dry * RULES.dryField);
   const need = g.families * RULES.eats, start = g.stored, total = start + crop + fish;
-  const row = (pic, text, amount) => h('li', {}, icon(pic), h('span', {}, text), h('b', {}, amount));
+  const row = (pic, text, amount) => h('li', {}, picture(pic), h('span', {}, text), h('b', {}, amount));
   s.say(T.YEAR.harvest, 'face-happy');
-  const sums = h('ul', { class: 'sums' }, row('wheat', 'Wheat from your fields', '+' + crop), fish ? row('fish', 'Fish from the lake', '+' + fish) : null, start ? row('pit', 'Saved from before', '+' + start) : null, row('family', `Food for ${g.families} ${g.families === 1 ? 'family' : 'families'}`, '−' + need));
+  const sums = h('ul', { class: 'sums' }, row('wheat_bundle', 'Wheat from your fields', '+' + crop), fish ? row('fish', 'Fish from the lake', '+' + fish) : null, start ? row('store_room_half_full', 'Saved from before', '+' + start) : null, row('nile_family_1', `Food for ${g.families} ${g.families === 1 ? 'family' : 'families'}`, '−' + need));
   await new Promise(r => s.acts(sums, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food')));
   map.clear();
 
@@ -334,7 +335,7 @@ const year = n => async s => {
       const less = h('button', { class: 'step', type: 'button', 'aria-label': 'One family fewer', onclick: () => set(joined - 1) }, '−'), more = h('button', { class: 'step', type: 'button', 'aria-label': 'One family more', onclick: () => set(joined + 1) }, '+');
       const set = k => { joined = k; num.textContent = k; less.disabled = k <= 0; more.disabled = k >= most; say.textContent = `New families: ${k}. Food to save: ${g.stored - k * RULES.welcome}`; [...waiting.children].forEach((f, i) => f.classList.toggle('in', i < k)); };
       // The families who want to join. Each one steps forward when it is chosen
-      const waiting = h('div', { class: 'waiting', role: 'img', 'aria-label': `Families who want to join: ${most}` }, Array.from({ length: most }, (_, i) => svg(`<svg viewBox="0 0 150 116">${i ? '' : `<defs>${crowdDefs(['face-happy'], s.p.who)}</defs>`}${family(g.families + i, 75, 106, 98)}</svg>`)));
+      const waiting = h('div', { class: 'waiting', role: 'img', 'aria-label': `Families who want to join: ${most}` }, Array.from({ length: most }, (_, i) => picture(`nile_family_${(g.families + i) % 6 + 1}`, 'walk', 'guest')));
       set(0);
       s.acts(waiting, h('div', { class: 'stepper' }, less, num, more), say, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(); } } }, 'That’s my choice'));
     });
@@ -349,7 +350,7 @@ const year = n => async s => {
 
 // --- THE BIG IDEA: one change to history, by vote in a group ---------------------------------------------
 async function idea(s) {
-  const g = giveTiles(s.g), v = valley({ lake: g.site === 'faiyum', who: s.p.who }), map = board(g.site, s.p.who), all = g.players.map(player);
+  const g = giveTiles(s.g), v = valley({ lake: g.site === 'faiyum' }), map = board(g.site, s.p.who), all = g.players.map(player);
   v.homes(homes(g));
   s.show(h('div', { class: 'scene' }, v.el, stats(g)));
   await s.tell(T.IDEA.intro, 'face-talk', all.length > 1 ? 'Let’s vote' : 'See the ideas');
@@ -439,7 +440,7 @@ async function journal(s) {
 // --- 8. THE END ------------------------------------------------------------------------------------------------------
 async function end(s) {
   const g = s.g;
-  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, person('farmer-father', { face: 'face-happy' }), g.players.map(player).map(p => person(p.who, { face: 'face-happy', label: p.name })), person('farmer-mother', { face: 'face-happy' })),
+  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, picture('farmer_man', 'cheer', 'person'), g.players.map(player).map(p => person(p.who, { face: 'face-happy', label: p.name })), picture('farmer_woman', 'cheer', 'person')),
     h('h1', {}, 'Chapter 1 complete'), stats(g)));
   await s.tell({ 6: 'You did it! You know the secret of the Nile: the mud! See you in the next chapter.', 8: 'Well done! You found the secret of the Nile: a river that brings its own rich soil. Play again, make different choices, and see what changes.' }, 'face-happy', 'Close the book');
 }

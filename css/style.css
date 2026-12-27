@@ -212,12 +212,13 @@ main { flex: 1; width: 100%; }
 .land.share { min-height: 300px; background: #f3cf7f; }                       /* shrinks to fit above the words, so nothing is covered */
 .sharing [data-spot] { cursor: grab; touch-action: none; }
 .sharing text { font-family: Grandstander, Andika, sans-serif; fill: var(--ink); }
-.hop { animation: hop .5s ease-out; }
-@keyframes hop { 40% { transform: translateY(-16px); } }
-.arrive { animation: arrive .8s ease-out; }
+.film { animation: frames 1s infinite; }                       /* js/art/studio.js sets the time and the number of frames */
+.film.once { animation-iteration-count: 1; animation-fill-mode: both; }
+@keyframes frames { to { transform: translateX(var(--to)); } }
+.arrive { animation: arrive 1.2s linear; }
 @keyframes arrive { from { transform: translateX(-46px); opacity: 0; } }
 .waiting { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
-.waiting svg { flex: 0 1 104px; opacity: .35; transform: scale(.86); transform-origin: 50% 100%; transition: .25s; }
+.waiting svg { flex: 0 1 112px; height: 96px; opacity: .35; transform: scale(.86); transform-origin: 50% 100%; transition: .25s; }
 .waiting .in { opacity: 1; transform: none; }
 
 /* ---- 9 POTS ---- */
