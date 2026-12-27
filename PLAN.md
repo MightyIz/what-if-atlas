@@ -21,6 +21,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Sitting | About 20 minutes, maybe longer once everything works |
 | Money | Iz may want to monetize it at some point |
 | First build | The Nile, chapter 1 only: settle, farm the flood soil, do the experiment, compare the two timelines. Children try it before more is made (2026-12-27) |
+| Chapter 1 contents | The flood soil experiment, the two timelines, a short journal and Sage questions, at all four levels: ages 6, 8, 10 and 12. Place cards, the passport, the mystery and the other experiments wait for later (2026-12-27) |
 | Code | A fresh start. Small useful parts of Civ Iz, such as tap to update, can be copied in, but the two games never share code (2026-12-27) |
 | Art | Reuse the Wise Old Sage from Civ Iz as the host of the book. The Nile, its people and the maps are drawn new in Iz's cartoon studio (2026-12-27) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
@@ -143,7 +144,7 @@ A quick hands-on experiment unlocks each technology, and doing it well makes it 
 1. **What gets built first?** Answered 2026-12-27: the Nile, chapter 1 only. See Decided.
 2. **Does it start from Civ Iz code?** Answered 2026-12-27: a fresh start that borrows small parts. See Decided.
 3. **Does it reuse Civ Iz art?** Answered 2026-12-27: only the Sage. See Decided.
-4. **Which experiments, levels and teaching ideas stay?**
+4. **Which experiments, levels and teaching ideas stay?** Answered 2026-12-27: a core set for chapter 1, with all four levels. The other ideas stay suggested for later. See Decided.
 5. **Do the Civ Iz rules in `CLAUDE.md` carry over as they are?** Partly answered 2026-12-27: versions, tap to update, pushing and the changelog are decided. The rest of that list is still open.
 
 ## Facts to check
