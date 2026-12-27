@@ -14,6 +14,41 @@ export function spot(name, lon, lat) {
   return [(x - m.x0) * m.k, (y - m.y0) * m.k];
 }
 
+/** A map that fills the whole screen, edge to edge. Each place has a pin and its name, and either can be tapped.
+ * focus: [west, south, east, north] is always in view, clear of the card. places: [{ id, name, at, side: 'left' | 'right' | 'above' }]. */
+export function fullMap(name, { places, labels = [], focus, alt, onPick }) {
+  const m = maps[name], pct = at => { const [x, y] = spot(name, ...at); return `left:${x / m.w * 100}%;top:${y / m.h * 100}%`; };
+  const pins = {}, chips = {};
+  const board = h('div', { class: 'sheet' }, h('img', { src: `assets/map/${name}.svg`, alt, draggable: 'false' }),
+    labels.map(l => h('span', { class: 'label on-' + l.kind, style: pct(l.at) }, l.name)),
+    places.map(p => pins[p.id] = h('span', { class: 'pin', style: pct(p.at), 'aria-hidden': 'true', onclick: () => pick(p.id) })),
+    places.map(p => chips[p.id] = h('button', { class: `chip side-${p.side}`, type: 'button', style: pct(p.at), 'aria-pressed': 'false', onclick: () => pick(p.id) }, p.name)));
+  const el = h('div', { class: 'atlas' }, board);
+  let locked = false;
+  const pick = id => { if (!locked) onPick(id); };
+  /** Sizes the map so it covers the screen and the focus sits in the part the card leaves free. */
+  function fit() {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    const beside = W >= 960 && W > H, freeW = W - (beside ? 420 : 0), freeH = H - (beside ? 0 : Math.min(330, H * .5));
+    const [x0, y0] = spot(name, focus[0], focus[3]), [x1, y1] = spot(name, focus[2], focus[1]);
+    const k = Math.max(Math.min(freeW / (x1 - x0), freeH / (y1 - y0)), W / m.w, H / m.h);
+    const keep = (v, room) => Math.min(0, Math.max(room, v));
+    const left = keep(freeW / 2 - (x0 + x1) / 2 * k, W - m.w * k), top = keep(freeH / 2 - (y0 + y1) / 2 * k, H - m.h * k);
+    board.style.cssText = `width:${m.w * k}px;height:${m.h * k}px;left:${left}px;top:${top}px`;
+    // A sea's name shows only when all of it fits
+    const all = el.getBoundingClientRect();
+    for (const l of board.querySelectorAll('.label')) { const b = l.getBoundingClientRect(); l.style.visibility = b.left < all.left || b.right > all.right || b.top < all.top || b.bottom > all.bottom ? 'hidden' : ''; }
+  }
+  new ResizeObserver(fit).observe(el);
+  return {
+    el,
+    /** Highlights one place and no other. Pass null for none. */
+    select(id) { for (const k in chips) { chips[k].setAttribute('aria-pressed', String(k === id)); pins[k].classList.toggle('on', k === id); } },
+    lock() { locked = true; },
+  };
+}
+
 /** places: [{ id, name, at: [lon, lat], chip: [dx, dy] in % of the map }]. onPick(id) runs on a tap. */
 export function mapBoard(name, { places = [], labels = [], alt, onPick } = {}) {
   const m = maps[name];
@@ -23,7 +58,7 @@ export function mapBoard(name, { places = [], labels = [], alt, onPick } = {}) {
   board.style.setProperty('--shape', m.w / m.h);
   for (const l of labels) {
     const [x, y] = spot(name, ...l.at);
-    board.append(h('span', { class: 'label ' + (l.kind || ''), style: `left:${x / m.w * 100}%;top:${y / m.h * 100}%` }, l.name));
+    board.append(h('span', { class: 'label on-' + l.kind, style: `left:${x / m.w * 100}%;top:${y / m.h * 100}%` }, l.name));
   }
   const chips = {};
   for (const p of places) {

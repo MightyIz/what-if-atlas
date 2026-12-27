@@ -4,7 +4,7 @@
 
 A game for ages 6 to 12 that teaches geography, history and science. Players step into real places and times, change what happens, then compare their version with the real one.
 
-**Now playable:** the Nile, chapter 1, *The River* (v01.0002).
+**Now playable:** the Nile, chapter 1, *The River* (v01.0003).
 
 ## Run it
 

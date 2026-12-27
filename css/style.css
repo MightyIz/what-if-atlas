@@ -1,6 +1,6 @@
 /* The What If Atlas: all styles.
  * TAG: STYLE
- * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP,
+ * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP, 7B FULL-SCREEN MAP,
  * 8 VALLEY, 8B PLAYABLE MAP, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE */
 
 /* ---- 1 BASICS ---- */
@@ -80,7 +80,8 @@ main { flex: 1; width: 100%; }
 .toggle[aria-checked=true] i::after { transform: translateX(26px); }
 
 /* ---- 6 PLAY LAYOUT: picture on top, Sage below. Side by side on wide screens ---- */
-.play { display: flex; flex-direction: column; }
+.play { display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; }
+.play textarea { -webkit-user-select: text; user-select: text; }
 .show { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; }
 .show > * { width: 100%; }
 .panel { background: var(--page); border-top: 5px solid var(--ink); padding: 12px 14px calc(18px + env(safe-area-inset-bottom)); }
@@ -117,13 +118,40 @@ main { flex: 1; width: 100%; }
 .show .map { position: relative; width: min(100%, max(calc(54dvh * var(--shape)), 250px)); border: 5px solid var(--ink); border-radius: var(--round); overflow: hidden; background: #4fb3d9; }
 .map img, .over { position: absolute; inset: 0; width: 100%; height: 100%; }
 .label { position: absolute; transform: translate(-50%, -50%); font-weight: 700; font-size: 15px; line-height: 1.1; text-align: center; pointer-events: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; }
-.label.sea { color: #0b3d63; font-style: italic; text-shadow: none; max-width: 6em; }
+.label.on-sea { color: #0b3d63; font-style: italic; text-shadow: none; max-width: 6em; }
 .chip { position: absolute; transform: translate(-50%, -50%); min-height: 44px; min-width: 44px; padding: 5px 11px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-size: 17px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 0 var(--ink); }
 .chip.yes { background: var(--leaf); }
 .chip.no { background: #d8d2c2; }
 .bob { animation: bob 1.6s ease-in-out infinite alternate; }
 @keyframes bob { to { transform: translateY(-9px); } }
 
+
+/* ---- 7B FULL-SCREEN MAP: the map fills the screen, and the Sage's panel is a card on top ---- */
+.play.full { position: relative; min-height: 460px; }
+.full .show { position: absolute; inset: 0; padding: 0; overflow: hidden; }
+.atlas { position: absolute; inset: 0; overflow: hidden; background: #4fb3d9; }
+.sheet { position: absolute; }
+.sheet img { width: 100%; height: 100%; display: block; }
+.pin { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); cursor: pointer; }
+.pin::before, .pin::after { content: ''; position: absolute; inset: 13px; border: 3px solid var(--ink); border-radius: 50%; background: var(--clay); }
+.pin.on::before { inset: 9px; background: var(--wheat); border-width: 4px; }
+.pin.on::after { inset: 2px; background: none; border: 5px solid #fff; animation: ring 1.3s ease-out infinite; }
+@keyframes ring { from { transform: scale(.6); } to { transform: scale(1.5); opacity: 0; } }
+.chip.side-left { transform: translate(calc(-100% - 14px), -50%); }
+.chip.side-right { transform: translate(14px, -50%); }
+.chip.side-above { transform: translate(-50%, calc(-100% - 14px)); }
+.sheet .chip[aria-pressed=true] { z-index: 1; box-shadow: 0 3px 0 var(--ink), 0 0 0 5px #fff, 0 0 0 8px var(--ink); }
+.full .panel { position: absolute; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 560px; max-height: calc(100% - 20px); overflow-y: auto; margin: 0 auto; padding: 12px 14px 16px; border: 5px solid var(--ink); border-radius: 24px; box-shadow: 0 8px 22px #0005; }
+.full .talk { margin-bottom: 0; }
+.full .sage { width: 54px; height: 54px; }
+.full .words { font-size: 17px; line-height: 1.35; margin: 0; }
+.full .head:not(:empty) + .talk .hear { position: absolute; top: 13px; right: 66px; }
+.full .acts:not(:empty) { margin-top: 10px; }
+.head:not(:empty) { display: flex; align-items: center; justify-content: space-between; margin: -4px -6px 4px 0; }
+.head h2 { margin: 0; font-size: 26px; }
+.shut { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ebdfba; font-weight: 700; }
+.gift { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+.gift .icon { width: 34px; height: 34px; }
 
 /* ---- 8 VALLEY ---- */
 .scene { position: relative; max-width: 900px; }
@@ -226,6 +254,9 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
   .show { flex: 1.5; overflow-y: auto; padding: 18px; }
   .show .map { width: min(100%, calc((100dvh - 110px) * var(--shape))); }
   .panel { flex: 1; max-width: 480px; border-top: 0; border-left: 5px solid var(--ink); padding: 22px 20px; overflow-y: auto; }
+  .full .panel { left: auto; right: 18px; bottom: 18px; width: 390px; max-width: none; flex: none; padding: 16px 18px 20px; }
+  .full .sage { width: 90px; height: 90px; }
+  .full .words { font-size: 20px; }
   .talk { flex-direction: column; align-items: center; }
   .bubble { width: 100%; }
   .cards.n2, .cards.n4 { grid-template-columns: 1fr; }

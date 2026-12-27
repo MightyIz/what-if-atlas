@@ -4,7 +4,7 @@
 import { h } from '../core/dom.js';
 import { icon } from '../art/icons.js';
 import { person } from '../art/people.js';
-import { mapBoard } from '../art/map.js';
+import { fullMap, mapBoard } from '../art/map.js';
 import { valley, FIELDS } from '../art/valley.js';
 import { board } from '../art/board.js';
 import { pot, SOILS } from '../art/pots.js';
@@ -81,28 +81,29 @@ async function river(s) {
 }
 
 // --- 2. WHERE TO SETTLE --------------------------------------------------------------------
+/** The map fills the screen. Tapping a town highlights it and pulls up its card, in place of the card before. */
 async function settle(s) {
-  let picked;
-  const board = mapBoard('egypt', {
+  let settled;
+  const chosen = new Promise(r => { settled = r; });
+  const map = fullMap('egypt', {
     alt: 'A map of Egypt. A thin green strip follows the Nile through the desert and spreads into a wide delta by the sea.',
-    labels: [{ name: 'Mediterranean Sea', at: [29.4, 31.62], kind: 'sea' }, { name: 'Red Sea', at: [34.55, 26.2], kind: 'sea' }, { name: 'Delta', at: [31.05, 30.95], kind: 'land' }],
-    places: Object.entries(T.SITES).map(([id, p]) => ({ id, ...p })), onPick: id => picked?.(id),
+    labels: [{ name: 'Mediterranean Sea', at: [29.2, 32], kind: 'sea' }, { name: 'Red Sea', at: [35.5, 25.6], kind: 'sea' }, { name: 'Delta', at: [31.1, 31.05], kind: 'land' }],
+    places: Object.entries(T.SITES).map(([id, p]) => ({ id, ...p })), focus: [27.6, 26.5, 33.2, 31.4],
+    onPick: id => {
+      const place = T.SITES[id], town = id !== 'desert';
+      if (!town) s.g.triedDesert = true;
+      map.select(id);
+      s.card({
+        title: place.name, words: town && s.level === 12 ? place.gift : place.say, face: town ? 'face-happy' : 'face-sad', onClose: () => map.select(null),
+        body: town ? [s.level < 12 ? h('p', { class: 'gift' }, icon(place.icon), place.gift) : '', h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.lock(); s.acts(); settled(id); } } }, 'Settle here')] : [],
+      });
+    },
   });
-  s.show(board.el);
+  s.full();
+  s.show(map.el);
   s.say(T.SETTLE);
-  for (;;) {
-    const id = await new Promise(r => { picked = r; }), place = T.SITES[id];
-    if (id !== 'desert') {
-      s.say(s.level === 12 ? place.gift : place.say, 'face-happy');
-      const go = await s.pick([{ id: 'yes', label: 'Settle here', note: s.level === 12 ? null : place.gift, icon: 'hut' }, { id: 'no', label: 'Look around more', icon: 'sun' }]);
-      if (go === 'yes') { s.g.site = id; board.lock(); board.mark(id, 'yes'); return s.save(); }
-      s.say('Tap another place on the map.');
-      continue;
-    }
-    board.mark('desert', 'no');
-    s.g.triedDesert = true;
-    s.say(place.say, 'face-sad');
-  }
+  s.g.site = await chosen;
+  s.save();
 }
 
 // --- THE PLAYABLE MAP: the board fills the screen, with the village's numbers on top ------------------------

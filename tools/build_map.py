@@ -28,7 +28,7 @@ INK = '#1b1b1b'
 
 # --- MAPS: one entry per map in the game -------------------------------------
 MAPS = {
-    'egypt': dict(box=(27.7, 23.75, 35.1, 31.95), zoom=8, width=1000, smooth=3.0,
+    'egypt': dict(box=(24.6, 21.6, 39, 33), zoom=8, width=1946, smooth=3.0,
                   bands=[(250, '#efc678'), (500, '#dfa65c'), (900, '#c4814a'), (1400, '#a3643f')],
                   land='#f7dc97', peak=720, gap=52, glyph=1.0, dunes=True, flood=True,
                   rivers=['Nile', 'Rosetta Branch', 'Damietta Branch'], river=9, min_area=60),
@@ -265,15 +265,15 @@ def build(name, m):
                 continue
             taken.append((x, y)); got.append((x, y))
         return sorted(got, key=lambda p: p[1])
-    for x, y in place(lambda x, y, r, c: soft[r, c] > m['peak'], m['gap'] * .72, 9000):
+    for x, y in place(lambda x, y, r, c: soft[r, c] > m['peak'], m['gap'] * .72, 26000 if m['dunes'] else 9000):
         s = m['glyph'] * min(1.35, .7 + soft[int(y / 2), int(x / 2)] / (m['peak'] * 3.2))
         marks.append(f'<g transform="translate({x:.0f} {y:.0f}) scale({s:.2f})"><path d="{MOUNTAIN[0]}" fill="#b97845" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/><path d="{MOUNTAIN[1]}" fill="#8d5632"/></g>')
     if m['dunes']:
-        for x, y in place(lambda x, y, r, c: soft[r, c] < 420 and x < W * .55, 66, 900):
+        for x, y in place(lambda x, y, r, c: soft[r, c] < 420 and x < proj(31.8, 27)[0], 66, 3000):
             marks.append(f'<path transform="translate({x:.0f} {y:.0f})" d="M-17 5Q-8 -8 0 -4Q8 -1 17 5M2 -3Q-1 1 1 5" fill="none" stroke="#c08a45" stroke-width="3.2" stroke-linecap="round"/>')
     if flood:
         inside = flood.difference(river.buffer(9))
-        for x, y in place(lambda x, y, r, c: True, 30, 5000, inside):
+        for x, y in place(lambda x, y, r, c: True, 30, 16000, inside):
             marks.append(f'<g transform="translate({x:.0f} {y:.0f}) scale(.8)"><path d="M0 10Q-2 0 1 -8" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><path d="M1 -8Q-8 -15 -12 -6M1 -8Q8 -16 13 -6M1 -8Q-1 -17 -8 -17M1 -8Q3 -17 10 -17" fill="none" stroke="#2f6b23" stroke-width="4.5" stroke-linecap="round"/></g>')
     o.append('<g id="marks">' + ''.join(marks) + '</g></svg>')
 

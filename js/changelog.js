@@ -3,6 +3,13 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0003", "date": "2026-12-27", "notes": [
+    "Choosing where to live is now one big map that fills the screen, with the town names on it.",
+    "Tap a town to light it up and see its card. Tap another and the first card closes and the new one opens.",
+    "No more 'Look around more' button. Close a card with the X to see the whole map.",
+    "The map of Egypt is bigger, and shows more of the real desert, the Red Sea and the mountains.",
+    "Fixed: the word Delta had a blue box behind it on the map.",
+  ] },
   { "v": "v01.0002", "date": "2026-12-27", "notes": [
     "A new map to play on! See your land from above, in tiles, like a Civ game.",
     "Pick the exact tile for every hut: up on a hill, down by the water, or out in the desert.",

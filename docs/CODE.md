@@ -16,7 +16,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `ART-LOAD` | `js/art/people.js` | Loads the characters and changes their faces |
 | `ART-ICONS` | `js/art/icons.js` | Little pictures for buttons and cards |
-| `ART-MAP` | `js/art/map.js` | Map board, map buttons, the running flood |
+| `ART-MAP` | `js/art/map.js` | Map board, the full-screen map with its pins, the running flood |
 | `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
 | `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
 | `ART-POTS` | `js/art/pots.js` | The soil experiment's pots |

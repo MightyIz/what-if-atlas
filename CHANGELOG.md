@@ -3,6 +3,14 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0003 (2026-12-27)
+
+- Choosing where to live is now one big map that fills the screen, with the town names on it.
+- Tap a town to light it up and see its card. Tap another and the first card closes and the new one opens.
+- No more 'Look around more' button. Close a card with the X to see the whole map.
+- The map of Egypt is bigger, and shows more of the real desert, the Red Sea and the mountains.
+- Fixed: the word Delta had a blue box behind it on the map.
+
 ## v01.0002 (2026-12-27)
 
 - A new map to play on! See your land from above, in tiles, like a Civ game.

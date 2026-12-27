@@ -8,7 +8,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), SHOTS = process.argv[2];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const SCREENS = { iphone: [390, 844], small: [375, 667], ipad: [820, 1180], wide: [1180, 820] };
+const SCREENS = { iphone: [390, 744], small: [375, 667], ipad: [820, 1180], wide: [1180, 820] };
 const RUNS = [
   { name: 'level 6', screen: 'iphone', levels: [6], site: 'Merimde', home: 'high', idea: 'ditch' },
   { name: 'level 8', screen: 'small', levels: [8], site: 'Faiyum lake', home: 'bank', idea: 'move', desertFirst: true, rebuild: 'bank' },
@@ -39,7 +39,7 @@ const problems = [];
       const r = await page.evaluate(() => {
         const small = [...document.querySelectorAll('button, a, input, textarea, summary, .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
           .filter(([, b]) => b.width && (b.width < 43.5 || b.height < 43.5) ).filter(([e]) => e.tagName !== 'A').map(([e, b]) => `${e.className.baseVal ?? e.className ?? ''}#${e.id} ${e.textContent.slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
-        const chips = [...document.querySelectorAll('.chip')].map(e => e.getBoundingClientRect()), map = document.querySelector('.map')?.getBoundingClientRect();
+        const chips = [...document.querySelectorAll('.chip')].map(e => e.getBoundingClientRect()), map = document.querySelector('.map, .atlas')?.getBoundingClientRect();
         const clash = chips.some((a, i) => chips.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)), cut = map && chips.some(c => c.left < map.left || c.right > map.right || c.top < map.top || c.bottom > map.bottom);
         const odd = document.body.innerText.match(/.{0,20}(\[object|undefined|NaN|\bnull\b).{0,20}/)?.[0];
         return { odd, wide: document.documentElement.scrollWidth - innerWidth, small, clash, cut };
@@ -86,9 +86,18 @@ const problems = [];
       await pass(); await look('river');                                                      // 1 the river
       await page.locator('.chip', { hasText: 'Big lake' }).click(); await page.locator('.chip', { hasText: 'Mountains' }).click();
       await page.locator('.acts .big').waitFor(); await look('flood'); await big(); await big(); await answer();
-      await pass(); await look('settle');                                                     // 2 settle
-      if (t.desertFirst) await page.locator('.chip', { hasText: 'Open desert' }).click();
-      await page.locator('.chip', { hasText: t.site }).click(); await card('yes');
+      await pass(); await page.waitForFunction(() => document.querySelector('.sheet')?.style.width); await look('settle');                                                     // 2 settle
+      for (const name of ['Open desert', 'Badari', 'Merimde', 'Faiyum lake', t.site]) {        // every town is one tap away from the last
+        if (name === 'Open desert' && !t.desertFirst) continue;
+        await page.locator('.chip', { hasText: name }).click();
+        await page.locator('.head h2', { hasText: name }).waitFor();
+        if (await page.locator('.chip[aria-pressed="true"]').count() !== 1 || await page.locator('.pin.on').count() !== 1) bad(`${name}: exactly one town should be highlighted`);
+        await page.waitForTimeout(300); await look('town-' + name.split(' ')[0].toLowerCase());
+        const hidden = await page.evaluate(() => { const p = document.querySelector('.panel').getBoundingClientRect(); return [...document.querySelectorAll('.chip, .pin')].some(e => { const b = e.getBoundingClientRect(); return b.left < p.right && b.right > p.left && b.bottom > p.top && b.top < p.bottom; }); });
+        if (hidden) bad(`${name}: the card covers a town`);
+      }
+      await page.locator('.shut').click(); if (await page.locator('.panel').isVisible() || await page.locator('.chip[aria-pressed="true"]').count()) bad('the card did not close');
+      await page.locator('.chip', { hasText: t.site }).click(); await big();
       await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await big();   // 3 build
       await pass(); await look('soil'); await card(t.wrong ? 'sand' : 'mud');                 // 4 soil
       if (t.levels.length === 1 ? t.levels[0] >= 10 : false) await card(0);

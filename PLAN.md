@@ -26,6 +26,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Art | Reuse the Wise Old Sage from Civ Iz as the host of the book. The Nile, its people and the maps are drawn new in Iz's cartoon studio (2026-12-27) |
 | Maps | Use the real map for the terrain, drawn as a cartoon, so players get an idea of the real place (2026-12-27) |
 | Playable map | Building houses, the flood, the mud and planting crops all happen on a playable map in the style of Civilization Revolution. Players choose where each house goes, hills included. Every diagram stays, and the game cuts from it back to the map. Keep all the content, and keep the map fun (2026-12-27) |
+| Choosing a town | One map fills the whole screen, with town names. Tapping a town highlights it and pulls up its card. Tapping another closes that card and opens the new one, with no extra button to press (2026-12-27) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |

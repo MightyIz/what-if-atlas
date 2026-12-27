@@ -33,16 +33,16 @@ export const RIVER = {
 
 // --- 2. WHERE TO SETTLE ---------------------------------------------------------------
 export const SITES = {
-  merimde: { name: 'Merimde', at: [30.85, 30.317], chip: [-14, -4], gift: 'Wide, flat land. A normal flood covers 8 fields, not 6.',
-    say: { 6: 'You picked the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'You settle at the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'You settle at the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches two more fields.' },
+  merimde: { name: 'Merimde', at: [30.85, 30.317], side: 'left', icon: 'wheat', gift: 'Wide, flat land. A normal flood covers 8 fields, not 6.',
+    say: { 6: 'This is the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'This is the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'This is the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches two more fields.' },
     real: 'People really did farm at Merimde, in about 5000 to 4000 BC. They grew wheat and barley and lived in small round huts.', fact: 'merimde' },
-  faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], chip: [-13, 8], gift: 'Fish! Your village gets 2 extra baskets of food each year.',
-    say: { 6: 'You picked the lake. Splash! It is full of fish to eat.', 8: 'You settle by a big lake that rises with the Nile. There are plenty of fish, so you get extra food every year.', 10: 'You settle beside the Faiyum lake, which is joined to the Nile and rises with it. Fishing gives you extra food every year.' },
+  faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], side: 'left', icon: 'fish', gift: 'Fish! Your village gets 2 extra baskets of food each year.',
+    say: { 6: 'This is the lake. Splash! It is full of fish to eat.', 8: 'This big lake rises with the Nile. There are plenty of fish, so you would get extra food every year.', 10: 'The Faiyum lake is joined to the Nile and rises with it. Fishing here would give you extra food every year.' },
     real: 'People really did farm by this lake, more than 6,000 years ago. They ate lots of fish, and kept grain in pits lined with basketwork.', fact: 'faiyum' },
-  badari: { name: 'Badari', at: [31.415, 26.993], chip: [21, -2], gift: 'A narrow valley, where the water rises higher. Even a low flood covers 4 fields, not 2.',
-    say: { 6: 'You picked the long, thin valley. The water climbs high here!', 8: 'You settle in the narrow valley. The flood has less room to spread out, so the water rises higher.', 10: 'You settle where the valley is narrow. The flood cannot spread far, so it rises higher. That could help you, or hurt you.' },
+  badari: { name: 'Badari', at: [31.415, 26.993], side: 'right', icon: 'water', gift: 'A narrow valley, where the water rises higher. Even a low flood covers 4 fields, not 2.',
+    say: { 6: 'This is the long, thin valley. The water climbs high here!', 8: 'The valley is narrow here. The flood has less room to spread out, so the water rises higher.', 10: 'The valley is narrow here. The flood cannot spread far, so it rises higher. That could help you, or hurt you.' },
     real: 'The first farmers we know of in southern Egypt lived around Badari, in about 4400 to 4000 BC. They lived in small villages of light huts.', fact: 'badari' },
-  desert: { name: 'Open desert', at: [28.7, 27.4], chip: [9, 8],
+  desert: { name: 'Open desert', at: [28.7, 27.4], side: 'above',
     say: { 6: 'Oh no, it is so dry here! There is no water to drink. Let’s go back and find the river.', 8: 'There used to be more rain here, but it is fading away. Your wells are drying up. The village must move toward the Nile. Pick again!', 10: 'Long ago this land had more rain. Now the rains are fading, and people are leaving for the Nile. Your village has to do the same. Choose again.', 12: 'From about 5300 BC the rains here faded and people moved toward the Nile. Your village runs out of water and must do the same. Choose again.' }, fact: 'desert' },
 };
 export const SETTLE = {

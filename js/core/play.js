@@ -19,12 +19,12 @@ export function makeStage(g, me) {
   const show = h('section', { class: 'show' }), words = h('p', { class: 'words', 'aria-live': 'polite' }), acts = h('div', { class: 'acts' });
   const sage = person('sage', { bust: true, label: 'The Wise Old Sage' });
   const again = h('button', { class: 'hear', type: 'button', 'aria-label': 'Read this to me', onclick: () => speak(words.textContent) }, icon('speaker'));
-  const panel = h('section', { class: 'panel' }, h('div', { class: 'talk' }, h('div', { class: 'sage' }, sage), h('div', { class: 'bubble' }, words, again)), acts);
+  const head = h('div', { class: 'head' }), panel = h('section', { class: 'panel' }, head, h('div', { class: 'talk' }, h('div', { class: 'sage' }, sage), h('div', { class: 'bubble' }, words, again)), acts);
   $('app').className = 'play';
   $('app').replaceChildren(show, panel);
 
   // Reading aloud waits a moment, so that a question's choices are read out together with it
-  let saying;
+  let saying, cards = 0;
   const readOut = text => { clearTimeout(saying); if (isReading()) saying = setTimeout(() => alive() && speak(text), 60); };
   const s = {
     g, alive,
@@ -39,8 +39,21 @@ export function makeStage(g, me) {
     say(w, face = 'face') {
       if (!alive()) return;
       words.textContent = s.t(w); setFace(sage, face); acts.replaceChildren();
+      head.replaceChildren(); panel.hidden = false;
       panel.scrollTop = 0;
       readOut(words.textContent);
+    },
+    /** The picture fills the screen, and the Sage's panel becomes a card on top of it. Lasts until the step ends. */
+    full() { if (alive()) $('app').classList.add('full'); },
+    /** Closes the card that is open and pulls up a new one. Nothing opens if another card is asked for first. */
+    async card({ title, words: w, face, body = [], onClose }) {
+      const mineToo = ++cards;
+      if (!calm() && !panel.hidden) await panel.animate({ transform: 'translateY(40px)', opacity: 0 }, { duration: 130, easing: 'ease-in' }).finished;
+      if (!alive() || mineToo !== cards) return;
+      s.say(w, face);
+      head.replaceChildren(h('h2', {}, title), h('button', { class: 'shut', type: 'button', 'aria-label': 'Close this card', onclick: () => { cards++; hush(); panel.hidden = true; onClose?.(); } }, '✕'));
+      s.acts(...body);
+      if (!calm()) panel.animate([{ transform: 'translateY(70px)', opacity: 0 }, {}], { duration: 240, easing: 'cubic-bezier(.2, 1.2, .4, 1)' });
     },
     /** Changes the Sage's words and keeps the buttons that are showing. */
     react(w, face = 'face') { if (alive()) { words.textContent = s.t(w); setFace(sage, face); readOut(words.textContent); } },
