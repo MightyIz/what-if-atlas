@@ -60,6 +60,33 @@ const problems = [];
       for (const tile of m) { if (!await page.locator('.acts .big:disabled').count()) break; const hit = page.locator(`.hit[data-tile="${tile}"]:not([aria-label^="Hut"])`); if (await hit.count()) await hit.click(); }
       if (await page.locator('.acts .big:disabled').count()) bad('could not place every hut');
     };
+    // Shares the food by touch: one piece to a family, one offered to a full family, one taken back, and the rest by tapping
+    const shareFood = async y => {
+      await page.waitForFunction(() => document.querySelector('.sharing') || /neighbors/.test(document.querySelector('.words')?.textContent));
+      if (!await page.locator('.sharing').count()) await big();
+      await page.locator('.sharing').waitFor(); await page.waitForTimeout(process.env.MOTION ? 500 : 30); await look('share' + y);
+      const cdp = await ctx.newCDPSession(page), send = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
+      const count = async id => +(await page.locator(`[data-spot="${id}"]`).getAttribute('aria-label')).match(/: (\d+)/)[1];
+      const mid = async id => { const b = await page.locator(`[data-spot="${id}"]`).boundingBox(), panel = await page.locator('.panel').boundingBox(); return { x: b.x + b.width / 2, y: b.y + (b.y + b.height > panel.y && panel.x < b.x + b.width ? Math.min(b.height, panel.y - b.y) : b.height) * .55 }; };
+      const drag = async (a, b, shot) => {
+        const p = await mid(a), q = await mid(b);
+        await send('touchStart', p); for (let i = 1; i <= 5; i++) await send('touchMove', { x: p.x + (q.x - p.x) * i / 5, y: p.y + (q.y - p.y) * i / 5 });
+        if (shot) await look(shot);
+        await send('touchEnd');
+      };
+      const all = async () => await count('basket') + await count('store') + (await Promise.all((await page.locator('[aria-label^="Family"]').all()).map(async (_, i) => count(i)))).reduce((a, b) => a + b, 0);
+      const total = await all(), had = await count('basket');
+      if (had) { await drag('basket', 0, 'drag-food' + y); if (await count(0) !== 1 || await count('basket') !== had - 1) bad('dragging food to a family did not work'); }
+      if (had > 2) {
+        await drag('basket', 0); await drag('basket', 0); if (await count(0) !== 2) bad('a full family took more food');
+        const s = await count('store'); await drag(0, 'store'); if (await count(0) !== 1 || await count('store') !== s + 1) bad('food could not be taken back from a family');
+        await drag('store', 0); if (await count(0) !== 2 || await count('store') !== s) bad('food could not be taken out of the store room');
+      }
+      if (await page.locator('.ghost').count()) bad('food was left in the air');
+      for (let i = 0; i < 40 && await page.locator('.acts .big:disabled').count(); i++) await page.locator(`[data-spot="${await count('basket') ? 'basket' : 'store'}"]`).click();
+      if (await all() !== total) bad('food was lost or made while sharing');
+      await look('shared' + y); await big(); await page.locator('.sharing').waitFor({ state: 'detached' });
+    };
     // Drags a hut by touch: to a free tile, onto the river (it goes back), and home again
     const dragHuts = async () => {
       const cdp = await ctx.newCDPSession(page), spots = () => page.locator('.hit[aria-label^="Hut"]').evaluateAll(a => a.map(e => +e.dataset.tile));
@@ -145,7 +172,7 @@ const problems = [];
         await page.locator('.scene').waitFor(); await look('grow' + y); await big();
         await page.locator('.acts .big', { hasText: 'Cut it all' }).waitFor(); await look('ripe' + y);
         await page.locator('.board .hit').first().click(); await big();
-        await page.locator('.sums').waitFor(); await look('harvest' + y); await big();
+        await page.locator('.sums').waitFor(); await look('harvest' + y); await big(); await shareFood(y);
         for (;;) {                                                                               // messages, and maybe welcome a family
           await page.waitForTimeout(80);
           const s = await page.evaluate(() => JSON.parse(localStorage['whatif.games'] || '{}')), g = Object.values(s)[0];

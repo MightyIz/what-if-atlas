@@ -3,6 +3,15 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0005 (2026-12-27)
+
+- People! Every hut has its own family, and farmers work in the fields. New families walk in when you welcome them.
+- A big food basket at harvest time. Drag each piece of food to a hungry family or into the store room.
+- Changed your mind? Take food back from a family or the store room and put it somewhere else.
+- In a bad year, take food out of the store room to feed everyone.
+- The river is alive in the side view: rolling waves, splashes, drifting mud, a duck and swaying reeds.
+- Wheat is now counted in bundles, so it matches what comes out of the basket.
+
 ## v01.0004 (2026-12-27)
 
 - Changed your mind? Drag a new hut to another spot on the map. The tile lights up where it will land.

@@ -1,12 +1,13 @@
 /* The What If Atlas: the Nile, chapter 1, The River. The rules and the order of play.
  * TAG: CHAPTER-NILE1
  * Words live in js/data/nile1.js, pictures in js/art/. The numbers that balance the game are in RULES. */
-import { h } from '../core/dom.js';
+import { h, svg } from '../core/dom.js';
 import { icon } from '../art/icons.js';
-import { person } from '../art/people.js';
+import { crowdDefs, family, person } from '../art/people.js';
 import { fullMap, mapBoard } from '../art/map.js';
 import { valley, FIELDS } from '../art/valley.js';
 import { board } from '../art/board.js';
+import { shareScene } from '../art/share.js';
 import { pot, SOILS } from '../art/pots.js';
 import { player, savePlayer } from '../core/store.js';
 import { speak } from '../core/voice.js';
@@ -16,10 +17,10 @@ import * as T from '../data/nile1.js';
 
 export const RULES = {
   families: 3, maxFamilies: 6,
-  eats: 2,                                   // baskets each family eats a year
+  eats: 2,                                   // pieces of food each family eats a year
   plots: 2, maxPlots: 10,                    // fields each family plants, and the most a village can
-  mudField: 2, dryField: .5,                 // baskets from one field
-  welcome: 3,                                // baskets to welcome a new family
+  mudField: 2, dryField: .5,                 // bundles of wheat from one field
+  welcome: 3,                                // pieces of food to welcome a new family
   reach: { normal: 3, high: 5, low: 1 },     // how far up the land each flood comes: levels 1 to 5, two fields in each
   ditch: 2,                                  // extra levels a ditch waters
   fish: 2, trade: 3, help: 5,
@@ -42,7 +43,7 @@ export function reach(g, flood, ditch = true) {
 export const homes = g => g.huts.map(t => kindOf(g.site, t));
 /** Fields to plant: two for each family, and up to two fewer when huts are far away in the desert. */
 export const plots = g => Math.max(2, Math.min(RULES.maxPlots, g.families * RULES.plots) - Math.min(2, homes(g).filter(k => k === 'desert').length));
-/** Baskets lost: up to half of what is saved, by how many of the huts the water reached. */
+/** Food lost: up to half of what is saved, by how many of the huts the water reached. */
 export const spoiled = (g, hit) => Math.ceil(g.stored / 2 * hit / g.huts.length);
 /** Games saved by v01.0001 knew only one kind of place. This gives those villages tiles to stand on. */
 export function giveTiles(g) {
@@ -107,7 +108,7 @@ async function settle(s) {
 }
 
 // --- THE PLAYABLE MAP: the board fills the screen, with the village's numbers on top ------------------------
-const badges = g => [['family', g.families, 'families'], ['pit', g.stored, 'saved baskets'], ['star', g.stars, 'stars']].map(([pic, n, name]) => h('span', { role: 'img', 'aria-label': `${n} ${name}` }, icon(pic), h('b', {}, n)));
+const badges = g => [['family', g.families, 'families'], ['pit', g.stored, 'pieces of saved food'], ['star', g.stars, 'stars']].map(([pic, n, name]) => h('span', { role: 'img', 'aria-label': `${n} ${name}` }, icon(pic), h('b', {}, n)));
 function openMap(s, map, title) {
   const hud = h('div', { class: 'stats' }, badges(s.g));
   s.show(h('div', { class: 'land' }, map.el, h('div', { class: 'hud' }, hud, title && h('div', { class: 'when' }, title))));
@@ -117,7 +118,7 @@ function openMap(s, map, title) {
 /** The player taps a tile for each new hut. A new hut can be dragged to
  * another tile, or tapped to pick it up again. */
 async function placeHuts(s, map, count, { words, where = null, done = 'Build here' }) {
-  const g = s.g, old = [...g.huts], fresh = [], who = s.p.who;
+  const g = s.g, old = [...g.huts], fresh = [];
   let last = null;                                             // the kind of place the Sage talked about last
   if (!count) return;
   s.say(words, 'face-talk');
@@ -126,7 +127,7 @@ async function placeHuts(s, map, count, { words, where = null, done = 'Build her
     const show = moved => {
       const k = count - fresh.length;
       g.huts = [...old, ...fresh];
-      map.huts(g.huts, { fresh: moved, who });
+      map.huts(g.huts, { fresh: moved });
       left.textContent = (k ? `Huts left to build: ${k}.` : 'All built!') + (fresh.length ? ' Drag a hut to move it.' : '');
       go.disabled = k > 0;
       const free = buildable(g.site, where).filter(t => !old.includes(t));
@@ -148,7 +149,7 @@ async function placeHuts(s, map, count, { words, where = null, done = 'Build her
 
 // --- 3. WHERE TO BUILD: look at the diagram, then place each hut on the map ------------------------------------
 async function home(s) {
-  const g = s.g, v = valley({ lake: g.site === 'faiyum' }), map = board(g.site);
+  const g = s.g, v = valley({ lake: g.site === 'faiyum' }), map = board(g.site, s.p.who);
   g.huts = [];
   v.spots(T.HOMES.map((o, i) => ({ id: o.id, n: i + 1 })));
   s.show(v.el);
@@ -193,13 +194,31 @@ async function soil(s) {
   await s.ask(T.QUESTIONS.soil);
 }
 
+/** The food basket. Nobody can finish while a family is hungry and there is still food. */
+async function share(s, { basket, store }) {
+  const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big', type: 'button' });
+  const show = extra => {
+    const k = scene.hungry(), stuck = scene.outOfFood();
+    note.textContent = (extra ? s.t(extra) + ' ' : '') + (k && stuck ? 'All the food is gone.' : k ? `Hungry families: ${k}` : scene.left() ? 'Everyone is fed!' : 'Everyone is fed, and the rest is stored!');
+    go.textContent = !k && scene.left() ? 'Store the rest' : 'Done sharing';
+    go.disabled = k > 0 && !stuck;
+  };
+  const scene = shareScene({ families: s.g.families, basket, store, eats: RULES.eats, who: s.p.who, onChange: () => show(), onFull: () => show(s.level < 12 && T.YEAR.full) });
+  s.show(h('div', { class: 'land share' }, scene.el));
+  s.say(T.YEAR.share, 'face-talk');
+  await new Promise(done => {
+    go.onclick = async () => { if (!s.alive()) return; go.disabled = true; scene.lock(); await scene.storeRest(s.wait); await s.wait(500); s.acts(); done(); };
+    s.acts(note, go); show();
+  });
+}
+
 // --- 5. THREE YEARS: flood, plant, harvest, save. Diagrams show why, and the map is where it is played ------------
 const year = n => async s => {
   const g = giveTiles(s.g), flood = g.floods[n - 1], title = `Year ${n} of 3`;
   if (g.years[n - 1]) return n === 2 && s.ask(T.QUESTIONS.years);   // came back after the harvest: only the question is left
-  const map = board(g.site), v = valley({ lake: g.site === 'faiyum' });
+  const map = board(g.site, s.p.who), v = valley({ lake: g.site === 'faiyum', who: s.p.who });
   const diagram = () => { v.homes(homes(g)); s.show(h('div', { class: 'scene' }, h('div', { class: 'when' }, title), v.el, stats(g))); };
-  map.huts(g.huts, { who: s.p.who });
+  map.huts(g.huts);
   if (g.idea === 'ditch') { v.ditch(); map.ditch(); }
 
   // The flood season: the diagram shows how high, then the map shows how far
@@ -290,17 +309,19 @@ const year = n => async s => {
   await new Promise(r => s.acts(sums, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food')));
   map.clear();
 
-  let left = total - need, gone = 0, helped = false;
-  if (left < 0 && g.idea === 'trade') { helped = true; left += RULES.help; }
+  // Share it out: every piece is dragged from the basket to a family or the store room
+  let left = total - need, gone = 0;
+  const helped = left < 0 && g.idea === 'trade';
+  if (helped) { left += RULES.help; await s.tell(T.YEAR.helped, 'face-happy'); }
+  await share(s, { basket: [...Array(crop + (helped ? RULES.help : 0)).fill('wheat'), ...Array(fish).fill('fish')], store: start });
   if (left < 0) {
     gone = Math.min(g.families - 1, Math.ceil(-left / RULES.eats));
     g.families -= gone; left = 0;
   }
   if (gone) g.huts = g.huts.slice(0, g.families);
-  g.stored = left; refresh(); map.huts(g.huts);
+  g.stored = left; map.huts(g.huts); refresh = openMap(s, map, title);
   if (gone) await s.tell(T.YEAR.short, 'face-sad');
-  else if (helped) await s.tell({ 6: 'You were short of food, but your neighbors remembered you. They bring baskets to share!', 8: 'There was not enough to eat, but the neighbors you helped bring you food. Kindness came back!' }, 'face-happy');
-  else if (crop + fish < need) await s.tell(T.YEAR.saved, 'face-happy');
+  else if (!helped && crop + fish < need) await s.tell(T.YEAR.saved, 'face-happy');
 
   // Save it, or grow the village
   let joined = 0;
@@ -311,9 +332,11 @@ const year = n => async s => {
     await new Promise(done => {
       const num = h('b', { class: 'num' }), say = h('p', { class: 'left' });
       const less = h('button', { class: 'step', type: 'button', 'aria-label': 'One family fewer', onclick: () => set(joined - 1) }, '−'), more = h('button', { class: 'step', type: 'button', 'aria-label': 'One family more', onclick: () => set(joined + 1) }, '+');
-      const set = k => { joined = k; num.textContent = k; less.disabled = k <= 0; more.disabled = k >= most; say.textContent = `New families: ${k}. Baskets to save: ${g.stored - k * RULES.welcome}`; };
+      const set = k => { joined = k; num.textContent = k; less.disabled = k <= 0; more.disabled = k >= most; say.textContent = `New families: ${k}. Food to save: ${g.stored - k * RULES.welcome}`; [...waiting.children].forEach((f, i) => f.classList.toggle('in', i < k)); };
+      // The families who want to join. Each one steps forward when it is chosen
+      const waiting = h('div', { class: 'waiting', role: 'img', 'aria-label': `Families who want to join: ${most}` }, Array.from({ length: most }, (_, i) => svg(`<svg viewBox="0 0 150 116">${i ? '' : `<defs>${crowdDefs(['face-happy'], s.p.who)}</defs>`}${family(g.families + i, 75, 106, 98)}</svg>`)));
       set(0);
-      s.acts(h('div', { class: 'stepper' }, icon('family'), less, num, more), say, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(); } } }, 'That’s my choice'));
+      s.acts(waiting, h('div', { class: 'stepper' }, less, num, more), say, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(); } } }, 'That’s my choice'));
     });
     g.families += joined; g.stored -= joined * RULES.welcome; refresh();
     await placeHuts(s, map, joined, { words: T.PLACE.welcome });
@@ -326,14 +349,14 @@ const year = n => async s => {
 
 // --- THE BIG IDEA: one change to history, by vote in a group ---------------------------------------------
 async function idea(s) {
-  const g = giveTiles(s.g), v = valley({ lake: g.site === 'faiyum' }), map = board(g.site), all = g.players.map(player);
+  const g = giveTiles(s.g), v = valley({ lake: g.site === 'faiyum', who: s.p.who }), map = board(g.site, s.p.who), all = g.players.map(player);
   v.homes(homes(g));
   s.show(h('div', { class: 'scene' }, v.el, stats(g)));
   await s.tell(T.IDEA.intro, 'face-talk', all.length > 1 ? 'Let’s vote' : 'See the ideas');
   const options = T.IDEA.options, off = [];
   if (homes(g).every(k => k === 'high')) off.push('move');
   if (g.stored < RULES.trade) off.push('trade');
-  const cards = options.map(o => ({ ...o, note: off.includes(o.id) ? (o.id === 'move' ? 'You already live there' : `You need ${RULES.trade} saved baskets`) : o.note }));
+  const cards = options.map(o => ({ ...o, note: off.includes(o.id) ? (o.id === 'move' ? 'You already live there' : `You need ${RULES.trade} saved bundles`) : o.note }));
   const votes = {};
   for (const p of all) {
     s.say(all.length > 1 ? `${p.name}, what do you vote for?` : 'Which big idea will you try?');
@@ -356,7 +379,7 @@ async function idea(s) {
   }
   const low = g.huts.filter(t => kindOf(g.site, t) !== 'high').length;
   if (win === 'move') g.huts = g.huts.filter(t => kindOf(g.site, t) === 'high');
-  map.huts(g.huts, { who: s.p.who });
+  map.huts(g.huts);
   openMap(s, map);
   if (win === 'move') await placeHuts(s, map, low, { words: T.PLACE.move, where: 'high', done: 'We have moved' });
   await s.tell({ 6: 'You did it! You changed history!', 8: `Your village ${options.find(o => o.id === win).did}. You just changed history!` }, 'face-happy');
@@ -372,7 +395,7 @@ export function compare(g) {
     { pic: 'mud', title: 'The soil', mine: `You tested the soil. Your guess was ${SOILS[g.guess].name.toLowerCase()}, and flood mud grew the best wheat.`, real: 'Real farmers planted in the wet mud after each flood. They called their country Kemet, the “black land”.', facts: ['sowing', 'kemet', 'soil'] },
     { pic: 'water', title: 'The bad year', mine: bad ? `${bad} ${bad === 1 ? 'family' : 'families'} had to leave when food ran out.` : low?.helped ? 'The low flood left you short, but neighbors shared their food.' : 'Your village made it through the low flood without losing anyone.', real: 'Low floods could bring hunger, and very high floods could wreck villages. Saving grain mattered.', facts: ['badfloods', 'faiyum'] },
     { pic: big.icon, title: 'The big idea', mine: `Your village ${big.did}.`, real: big.real, facts: [big.fact] },
-    { pic: 'star', title: 'What came next', mine: `After 3 years you had ${g.families} ${g.families === 1 ? 'family' : 'families'} and ${g.stored} saved baskets.`, real: 'Villages grew into towns. Egypt became one country in about 3150 BC. The Nile flooded every summer until a big dam stopped it in 1970.', facts: ['king', 'dam'] },
+    { pic: 'star', title: 'What came next', mine: `After 3 years you had ${g.families} ${g.families === 1 ? 'family' : 'families'} and ${g.stored} ${g.stored === 1 ? 'piece' : 'pieces'} of saved food.`, real: 'Villages grew into towns. Egypt became one country in about 3150 BC. The Nile flooded every summer until a big dam stopped it in 1970.', facts: ['king', 'dam'] },
   ];
 }
 async function timelines(s) {

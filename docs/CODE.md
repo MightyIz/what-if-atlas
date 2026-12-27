@@ -13,12 +13,14 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-SAVE` | `js/core/store.js` | Players, games and journals, kept on the device |
 | `CORE-UPDATE` | `js/core/update.js` | Tap the version to update |
 | `CORE-VOICE` | `js/core/voice.js` | Reading aloud |
+| `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
-| `ART-LOAD` | `js/art/people.js` | Loads the characters and changes their faces |
+| `ART-LOAD` | `js/art/people.js` | Loads the characters, changes their faces, and makes the families |
 | `ART-ICONS` | `js/art/icons.js` | Little pictures for buttons and cards |
 | `ART-MAP` | `js/art/map.js` | Map board, the full-screen map with its pins, the running flood |
 | `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
 | `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
+| `ART-SHARE` | `js/art/share.js` | The food basket, hungry families and store room |
 | `ART-POTS` | `js/art/pots.js` | The soil experiment's pots |
 | `CHAPTER-NILE1` | `js/chapter/nile1.js` | Chapter 1: the order of play and its `RULES` numbers |
 | `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |

@@ -3,6 +3,14 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0005", "date": "2026-12-27", "notes": [
+    "People! Every hut has its own family, and farmers work in the fields. New families walk in when you welcome them.",
+    "A big food basket at harvest time. Drag each piece of food to a hungry family or into the store room.",
+    "Changed your mind? Take food back from a family or the store room and put it somewhere else.",
+    "In a bad year, take food out of the store room to feed everyone.",
+    "The river is alive in the side view: rolling waves, splashes, drifting mud, a duck and swaying reeds.",
+    "Wheat is now counted in bundles, so it matches what comes out of the basket.",
+  ] },
   { "v": "v01.0004", "date": "2026-12-27", "notes": [
     "Changed your mind? Drag a new hut to another spot on the map. The tile lights up where it will land.",
     "Let go somewhere a hut can't stand, and it goes back to where it was.",

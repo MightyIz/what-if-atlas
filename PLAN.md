@@ -28,6 +28,10 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Playable map | Building houses, the flood, the mud and planting crops all happen on a playable map in the style of Civilization Revolution. Players choose where each house goes, hills included. Every diagram stays, and the game cuts from it back to the map. Keep all the content, and keep the map fun (2026-12-27) |
 | Choosing a town | One map fills the whole screen, with town names. Tapping a town highlights it and pulls up its card. Tapping another closes that card and opens the new one, with no extra button to press (2026-12-27) |
 | Moving huts | Players can drag a hut to a new location while building, because children change their minds (2026-12-27) |
+| People | Adding families shows people, not just huts (2026-12-27) |
+| Sharing food | A food basket in the middle of the screen. Players drag each piece of food out of it to a store room or a family (2026-12-27) |
+| River | The side view of the flood has an animated river (2026-12-27) |
+| New graphics | Claude writes a request to copy and paste, and Iz makes the graphics in the studio (2026-12-27) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |

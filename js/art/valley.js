@@ -4,6 +4,7 @@
  * Fields are numbered 0 (lowest, by the river) to 4 (highest, by the desert). */
 import { svg, calm } from '../core/dom.js';
 import { iconShape } from './icons.js';
+import { crowdDefs, family } from './people.js';
 
 const INK = '#1b1b1b', W = 1000, H = 720;
 export const FIELDS = 5;
@@ -23,12 +24,24 @@ const wheat = (x, y, good) => [-42, -21, 0, 21, 42].map((dx, k) => {
       : `<ellipse cx="13" cy="${-hgt}" rx="4" ry="7" fill="${c}" stroke="${INK}" stroke-width="3"/>`) + '</g>';
 }).join('');
 
-export function valley({ lake = false } = {}) {
+/** One layer of the river: a wavy top that slides sideways forever. Each wave is 120 wide, so a slide of 120 joins up. */
+const wave = (cls, y, high, fill, foam) => { const top = `M-260 ${y}` + `q30 ${-high} 60 0t60 0`.repeat(13); return `<g class="flow ${cls}"><path d="${top}V1100H-260Z" fill="${fill}"/>${foam ? `<path d="${top}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>` : ''}</g>`; };
+/** Things carried along under the water: light streaks, and specks of the mud the flood brings. */
+const adrift = () => [[40, 40], [260, 62], [470, 36], [690, 58], [880, 44]].map(([x, d], i) => `<g class="drift" style="animation-delay:${-i * 1.7}s"><path d="M${x} ${RIVER + d}q12 -9 24 0t24 0" fill="none" stroke="#bfe9f7" stroke-width="5" stroke-linecap="round"/><circle cx="${x + 90}" cy="${RIVER + d - 12}" r="6" fill="#7a5233"/><circle cx="${x + 120}" cy="${RIVER + d + 9}" r="4.500" fill="#7a5233"/><circle cx="${x + 64}" cy="${RIVER + d + 22}" r="4" fill="#7a5233"/></g>`).join('');
+/** A bundle of reeds and a duck ride on the surface. A flood carries them further in, but never past the edge of the water. */
+const riders = () => `<g class="ride" data-carry=".2"><g class="bob"><g class="rock"><path d="M20 ${RIVER + 2}h64M26 ${RIVER - 7}h52M24 ${RIVER + 10}h56" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M20 ${RIVER + 2}h64M26 ${RIVER - 7}h52M24 ${RIVER + 10}h56" stroke="#8dbb4a" stroke-width="6" stroke-linecap="round"/></g></g></g>`
+  + `<g class="ride" data-carry=".75"><g class="bob later"><g class="rock">${line(`M8 ${RIVER - 6}Q2 ${RIVER + 14} 30 ${RIVER + 14}Q62 ${RIVER + 14} 70 ${RIVER - 14}Q54 ${RIVER - 4} 38 ${RIVER - 10}Q36 ${RIVER - 38} 16 ${RIVER - 38}Q0 ${RIVER - 36} 2 ${RIVER - 22}Q4 ${RIVER - 14} 8 ${RIVER - 6}Z`, 4.5, '#b98a5a')}${line(`M3 ${RIVER - 28}L-14 ${RIVER - 22}L3 ${RIVER - 18}Z`, 4, '#f3a13c')}<circle cx="14" cy="${RIVER - 28}" r="3.500" fill="${INK}"/></g></g></g>`;
+/** Drops that leap up where the water meets the land. Shown only while the water moves. */
+const splash = () => `<g class="splash">${[[150, 0], [190, .25], [250, .5], [330, .15], [420, .4], [520, .1], [610, .55], [720, .3], [830, .6], [930, .2]].map(([x, d]) => `<path class="leap" style="animation-delay:${-d}s" d="M${x} ${RIVER - 22}q-9 14 0 18q9 -4 0 -18Z" fill="#8fd6ec" stroke="${INK}" stroke-width="3"/>`).join('')}</g>`;
+
+/** who: the player whose character stands with the first family. */
+export function valley({ lake = false, who } = {}) {
   const right = i => i === FIELDS - 1 ? W + 10 : X0 + (i + 1) * FW;
   let ground = `M-10 ${H + 10}V640H120Q150 640 160 ${top(0)}`;
   for (let i = 0; i < FIELDS; i++) ground += `H${right(i) - 12}Q${right(i)} ${top(i)} ${right(i)} ${top(i) - 14}` + (i < FIELDS - 1 ? `V${top(i + 1)}` : '');
   ground += `V${H + 10}Z`;
   const el = svg(`<svg class="valley" viewBox="0 0 ${W} ${H}" role="img" aria-label="The river, five fields that step up from it, and the desert">
+    <defs>${crowdDefs(['face-happy'], who)}</defs>
     <rect width="${W}" height="${H}" fill="#a5dcf2"/>
     <circle cx="140" cy="110" r="52" fill="#ffd75e" stroke="${INK}" stroke-width="5"/>
     <g class="cloud"><path d="M330 120Q300 118 306 92Q314 70 342 78Q352 44 390 50Q424 56 424 84Q460 82 456 108Q450 122 430 120Z" fill="#fff" stroke="${INK}" stroke-width="5"/></g>
@@ -37,8 +50,8 @@ export function valley({ lake = false } = {}) {
     <path d="M-10 420Q120 372 300 400Q470 420 560 352Q690 300 830 342Q930 372 1010 356V640H-10Z" fill="#f3cf7f" stroke="${INK}" stroke-width="5"/>
     <path d="M-10 468Q200 424 420 440Q640 452 1010 420V640H-10Z" fill="#8ac653" stroke="${INK}" stroke-width="5"/>
     <g id="v-homes"></g><g id="v-pit"></g>
-    <g id="v-water"><rect x="-20" y="${RIVER}" width="${W + 40}" height="400" fill="#4fb3d9"/><path d="M-20 ${RIVER}q15 -12 30 0${'t30 0'.repeat(34)}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
-    <g class="reeds">${[24, 46, 68, 92].map((x, i) => line(`M${x} 650Q${x - 4} ${590 + i % 2 * 14} ${x + (i % 2 ? 8 : -6)} ${540 + i % 2 * 18}`, 6) + `<path d="M${x} 650Q${x - 4} ${590 + i % 2 * 14} ${x + (i % 2 ? 8 : -6)} ${540 + i % 2 * 18}" stroke="#4d8a2c" stroke-width="3" fill="none"/>`).join('')}</g>
+    <g id="v-water">${wave('slow', RIVER - 9, 20, '#8fd6ec')}${riders()}${wave('fast', RIVER, 16, '#4fb3d9', true)}${adrift()}${splash()}</g>
+    <g class="reeds">${[24, 46, 68, 92].map((x, i) => line(`M${x} 650Q${x - 4} ${590 + i % 2 * 14} ${x + (i % 2 ? 8 : -6)} ${540 + i % 2 * 18}`, 6) + `<path d="M${x} 650Q${x - 4} ${590 + i % 2 * 14} ${x + (i % 2 ? 8 : -6)} ${540 + i % 2 * 18}" stroke="#4d8a2c" stroke-width="3" fill="none"/>`).map((r, i) => `<g class="sway" style="animation-delay:${-i * .4}s">${r}</g>`).join('')}</g>
     <path d="${ground}" fill="#e8bd6c" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
     <g fill="#c99a4a">${Array.from({ length: 26 }, (_, i) => `<circle cx="${200 + (i * 137) % 780}" cy="${634 + (i * 53) % 74}" r="4"/>`).join('')}</g>
     <g id="v-ditch"></g><g id="v-fields"></g><g id="v-fish"></g></svg>`);
@@ -63,13 +76,15 @@ export function valley({ lake = false } = {}) {
     water(n, wait) {
       water.style.transition = calm() ? 'none' : 'transform 2.2s ease-in-out';
       water.style.transform = `translateY(${LEVELS[n] - RIVER}px)`;
-      return wait(calm() ? 30 : 2300);
+      el.querySelectorAll('.ride').forEach(r => { r.style.transition = water.style.transition; r.style.transform = `translateX(${n * FW * r.dataset.carry}px)`; });
+      el.classList.add('moving');
+      return wait(calm() ? 30 : 2300).then(() => el.classList.remove('moving'));
     },
     mud(n) { fields.forEach((f, i) => { f.mud = i < n; f.sown = f.grown = false; }); drawFields(); },
     sow(i, v = true) { fields[i].sown = v; drawFields(); },
     grow() { fields.forEach(f => { f.grown = f.sown; }); drawFields(); },
     /** One hut for each kind of place in the list, such as ['high', 'high', 'bank']. */
-    homes(kinds) { const used = {}; q('#v-homes').innerHTML = kinds.map(k => HOMES[k][used[k] = (used[k] ?? -1) + 1]).filter(Boolean).sort((a, b) => a[1] - b[1]).map(([x, y]) => at(x, y, 1.35, 'hut')).join(''); },
+    homes(kinds) { const used = {}; q('#v-homes').innerHTML = kinds.map(k => HOMES[k][used[k] = (used[k] ?? -1) + 1]).filter(Boolean).map(([x, y], i) => ({ x, y, i })).sort((a, b) => a.y - b.y).map(({ x, y, i }) => at(x, y, 1.35, 'hut') + family(i, x, y + 12, 50)).join(''); },
     /** Three spots to choose from, each a big tap target. */
     spots(list) { q('#v-homes').innerHTML = list.map(({ id, n }) => { const [x, y] = { bank: [300, 455], high: [715, 336], desert: [915, 262] }[id]; return `<g>${at(x, y, 1.35, 'hut')}<circle cx="${x + 46}" cy="${y - 66}" r="27" fill="#d8483e" stroke="${INK}" stroke-width="5"/><text x="${x + 46}" y="${y - 54}" text-anchor="middle" font-size="36" font-weight="800" fill="#fff" font-family="Grandstander,Andika,sans-serif">${n}</text></g>`; }).join(''); },
     ditch() { q('#v-ditch').innerHTML = `<path d="M150 ${top(0) + 16}L${X0 + 3 * FW} ${top(2) + 52}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M150 ${top(0) + 16}L${X0 + 3 * FW} ${top(2) + 52}" stroke="#4fb3d9" stroke-width="12" stroke-linecap="round"/>`; },

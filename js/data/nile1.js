@@ -36,7 +36,7 @@ export const SITES = {
   merimde: { name: 'Merimde', at: [30.85, 30.317], side: 'left', icon: 'wheat', gift: 'Wide, flat land. A normal flood covers 8 fields, not 6.',
     say: { 6: 'This is the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'This is the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'This is the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches two more fields.' },
     real: 'People really did farm at Merimde, in about 5000 to 4000 BC. They grew wheat and barley and lived in small round huts.', fact: 'merimde' },
-  faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], side: 'left', icon: 'fish', gift: 'Fish! Your village gets 2 extra baskets of food each year.',
+  faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], side: 'left', icon: 'fish', gift: 'Fish! Your village gets 2 extra pieces of food each year.',
     say: { 6: 'This is the lake. Splash! It is full of fish to eat.', 8: 'This big lake rises with the Nile. There are plenty of fish, so you would get extra food every year.', 10: 'The Faiyum lake is joined to the Nile and rises with it. Fishing here would give you extra food every year.' },
     real: 'People really did farm by this lake, more than 6,000 years ago. They ate lots of fish, and kept grain in pits lined with basketwork.', fact: 'faiyum' },
   badari: { name: 'Badari', at: [31.415, 26.993], side: 'right', icon: 'water', gift: 'A narrow valley, where the water rises higher. Even a low flood covers 4 fields, not 2.',
@@ -122,18 +122,21 @@ export const YEAR = {
     12: 'The water is down. Plant your fields.',
   },
   dry: { 6: 'That field is dry sand. Remember the pots! Look for dark mud.', 8: 'That field got no mud this year. Think back to the experiment.' },
-  harvest: { 6: 'Harvest time! Count your food.', 8: 'Harvest season, called Shemu! Time to cut the wheat and count the baskets.', 10: 'Shemu, the harvest season. Each muddy field gives 2 baskets. It takes 2 dry fields to fill just 1.' },
-  spare: { 6: 'You have food left over! You can save it, or invite a new family to live with you.', 8: 'You have grain left over. Save it in a pit for a bad year, or use 3 baskets to welcome a new family who can farm more fields.', 10: 'You have a surplus: more food than you need. Store it for a bad year, or spend 3 baskets to welcome a new family. More farmers can plant more fields, but they also eat more.', 12: 'You have a surplus. Store it, or spend 3 baskets on each new family. More families plant more and eat more. You do not know what the next flood will bring.' },
+  harvest: { 6: 'Harvest time! Count your food.', 8: 'Harvest season, called Shemu! Time to cut the wheat and count the food.', 10: 'Shemu, the harvest season. Each muddy field gives 2 bundles of wheat. It takes 2 dry fields to give just 1.' },
+  share: { 6: 'Drag food to each family. Then fill the store room!', 8: 'Each family needs 2 pieces of food. Drag them out of the basket, then store the rest.', 10: 'Each family needs 2 pieces a year. If the basket runs out, use the store room. Store what is left.', 12: 'Each family needs 2 pieces a year. Share the food, and store what is left.' },
+  full: { 6: 'They are full! Try someone else.', 8: 'That family has enough. Who else is hungry?' },
+  helped: { 6: 'You were short of food, but your neighbors remembered you. They put more in your basket!', 8: 'There was not enough to eat, but the neighbors you helped add food to your basket. Kindness came back!' },
+  spare: { 6: 'You have food left over! You can save it, or invite a new family to live with you.', 8: 'You have grain left over. Save it in a pit for a bad year, or use 3 bundles to welcome a new family who can farm more fields.', 10: 'You have a surplus: more food than you need. Store it for a bad year, or spend 3 bundles to welcome a new family. More farmers can plant more fields, but they also eat more.', 12: 'You have a surplus. Store it, or spend 3 bundles on each new family. More families plant more and eat more. You do not know what the next flood will bring.' },
   short: { 6: 'There is not enough food. A family has to go and look for more. Next time, save some!', 8: 'There is not enough to eat. Some of your people leave to look for food. Saved grain would have helped.', 10: 'The food runs out, and some of your people have to leave. Stored grain is what carries a village through a year like this.' },
   saved: { 6: 'Phew! You had food saved. Everyone can eat!', 8: 'The harvest was small, but your saved grain feeds everyone. Well planned!', 10: 'The harvest was too small, but your stored grain made up the difference.' },
 };
-/** When water reaches huts: how many huts, how many there were, and how many baskets were lost. */
+/** When water reaches huts: how many huts, how many there were, and how much food was lost. */
 export const WASHED = (huts, all, lost) => {
   const some = huts === 1 ? 'one of your huts' : `${huts} of your huts`, which = huts === all ? 'every hut' : some, it = huts === 1 ? 'it' : 'them';
   return {
     6: `Oh no! The water got into ${which}${lost ? ' and spoiled some food' : ''}! We will build ${it} again.`,
-    8: `The flood pours through ${which}!${lost ? ` ${lost} saved ${lost === 1 ? 'basket is' : 'baskets are'} ruined.` : ''} When the water goes down, you can build ${it} again.`,
-    10: `The flood washes away ${which}.${lost ? ` You lose ${lost} stored ${lost === 1 ? 'basket' : 'baskets'} of grain.` : ''} You will have to rebuild when the water goes down. Is there a safer place?`,
+    8: `The flood pours through ${which}!${lost ? ` ${lost} saved ${lost === 1 ? 'bundle is' : 'bundles are'} ruined.` : ''} When the water goes down, you can build ${it} again.`,
+    10: `The flood washes away ${which}.${lost ? ` You lose ${lost} stored ${lost === 1 ? 'bundle' : 'bundles'} of grain.` : ''} You will have to rebuild when the water goes down. Is there a safer place?`,
     12: `The flood washes away ${which}.${lost ? ` Stored grain lost: ${lost}.` : ''} You will have to rebuild.`,
   };
 };
@@ -152,7 +155,7 @@ export const IDEA = {
       did: 'dug a ditch to lead river water to more fields', real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BC. Your village did it almost 2,000 years earlier!', fact: 'ditch' },
     { id: 'move', label: 'Move to high ground', note: 'Keep huts and grain above any flood', icon: 'hill',
       did: 'moved every hut to high ground', real: 'Later towns in the delta were built on natural high places. In the flood they looked like islands.', fact: 'high' },
-    { id: 'trade', label: 'Share with neighbors', note: 'Give 3 baskets now. They help you if you go hungry', icon: 'share',
+    { id: 'trade', label: 'Share with neighbors', note: 'Give 3 bundles of wheat now. They help you if you go hungry', icon: 'share',
       did: 'made friends with the next village by sharing food', real: 'Over many years, villages along the Nile grew more connected. In about 3150 BC, Egypt became one country under one king.', fact: 'king' },
   ],
 };
