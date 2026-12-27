@@ -1,0 +1,153 @@
+# The What If Atlas: game plan
+
+Written 2026-12-27 from the brainstorm in the Civ Iz project.
+
+- **Decided** is what Iz said.
+- **Suggested** is what Claude proposed. Iz has seen these ideas but has not approved them.
+- **Open** still needs an answer.
+
+## Decided
+
+| Topic | Iz's decision |
+| --- | --- |
+| Name | The What If Atlas |
+| Separate game | Completely separate from Civ Iz, with its own project and repository |
+| Subjects | Geography, history and sciences |
+| Changing history | Players can change history, then compare it with what really happened |
+| People | Leaders of all kinds, not just rulers |
+| Civil rights | A scenario on the spread of the civil rights movement, and others like it |
+| Modes | Both solo and playing together |
+| Device | One shared device |
+| Sitting | About 20 minutes, maybe longer once everything works |
+| Money | Iz may want to monetize it at some point |
+
+The game is for ages 6 to 12.
+
+Iz's starting idea was to teach geography and history together, perhaps with historic scenarios in real geography.
+
+## Suggested
+
+### The main idea
+
+- **The lesson has to help you succeed.** Players skip pop-up facts, but they remember the Alps if crossing them cost half their army.
+- **Look:** the title screen is a big old book kept by a Wise Old Sage. Each scenario is a page, and each player fills in their own copy.
+- **Tagline:** Change history. Then find out what really happened.
+
+### Three kinds of scenario
+
+- **Builders**, such as the Nile
+- **Explorers**, such as the Silk Road
+- **Changemakers**, such as the civil rights movement
+
+### First build
+
+The Nile came first in the suggestions, then Montgomery, so that Montgomery gets the care it deserves. The first build would have:
+
+- a "Who's playing?" screen
+- chapter 1 of the Nile, with its experiment
+- the two timelines
+- a short journal
+- solo and together modes
+
+Children try it before chapters 2 and 3 are made.
+
+### The Nile, in chapters
+
+Each chapter takes about 20 minutes and saves at the end.
+
+1. **The River:** settle, farm the flood soil, and see how floods leave rich soil for crops.
+2. **The Builders:** quarry stone, float it down the river and raise the Great Pyramid. The experiment is moving heavy blocks.
+3. **The Queen:** Cleopatra faces Rome. Pick allies, and trade or fight.
+
+### Civil rights
+
+Players grow a movement instead of an army, and the map shows it spreading city by city. **Courage, supporters, attention and unity** replace attack and defense.
+
+- **Montgomery, 1955:** keep a bus boycott going by organizing carpools and keeping spirits up.
+- **Greensboro, 1960:** four students sit down at a lunch counter, and the idea spreads across the South.
+- **Freedom Rides, 1961:** plan the bus routes and face real danger without fighting back.
+- **Birmingham and Washington, 1963:** young people marched too.
+- **Selma, 1965:** walk to Montgomery, and see the Voting Rights Act follow.
+
+Handle with care:
+
+- "What if" changes the strategy, such as where to march or who to ask for help. Players always work for justice, never for the other side.
+- Be truthful at each age: "unfair laws" at 6, and more of the violence and its cost at 12.
+- Include lesser-known people, such as Claudette Colvin.
+
+### More scenario ideas
+
+- **Rulers and generals:** All Roads Lead to Rome (Caesar), How Far Can You Go? (Alexander), One China (Qin Shi Huang), Riders of the Steppe (Genghis Khan), City on a Lake (Montezuma), Hannibal in the Alps
+- **Explorers and travelers:** the Silk Road, Vikings, Lewis and Clark
+- **Changemakers:** Harriet Tubman, Votes for Women, Gandhi's Salt March, Nelson Mandela
+- **Science leaders:** John Snow mapping cholera, Katherine Johnson's math for spaceflight, Wangari Maathai planting trees
+
+Conquerors such as Genghis Khan need a telling that is truthful and right for children.
+
+### Science through experiments
+
+A quick hands-on experiment unlocks each technology, and doing it well makes it cheaper. Each could end with a "try it at home" card.
+
+| Unlocks | Experiment | Science |
+| --- | --- | --- |
+| Bronze | Mix copper and tin to find the strongest blend | Materials |
+| Wheel | Drag a stone, then roll it on logs | Friction |
+| Masonry | Build an arch that holds weight | Forces |
+| Mathematics | Set a catapult's angle to hit a target | Motion |
+| Sailing | Load a boat until it floats too low, then catch the wind | Buoyancy |
+| Granary | Keep grain dry so it doesn't spoil | Biology |
+| Farming the Nile | See how floods leave rich soil | Earth science |
+
+### Ways to teach
+
+- **Two timelines:** the ending shows "Your Egypt" beside "Real Egypt" and asks why they turned out differently.
+- **Journal:** players record what they changed and why. The youngest pick pictures and a word or two, and the oldest write a paragraph.
+- **Wise Old Sage:** answer a question for a reward. A wrong answer gets a hint, not a punishment.
+- **Real places:** find the Nile, the Alps or the Great Pyramid to collect a card.
+- **Passport:** a stamp for each region, with a blank map to fill in from memory.
+- **Mystery:** a thief steals a treasure from history, and clues lead across the map.
+
+### Levels
+
+| Age | What it is like |
+| --- | --- |
+| 6 | Picture questions, text read aloud, an easy rival |
+| 8 | Find it on the map, simple facts |
+| 10 | Why did they build there? |
+| 12 | Harder choices, causes and effects, no hints |
+
+### Sharing one device
+
+- **Solo:** each player taps their own character to open their level, passport and journal. Saves are separate, so nobody can wreck someone else's game.
+- **Together:** players share one game and each has a job, such as explorer, builder, scientist or general. Questions match whoever's turn it is.
+- A "Pass to…" screen shows whose turn is next. Turns last about a minute, and everyone votes on big decisions.
+
+### If it is sold
+
+- No ads and no loot boxes. The first scenario is free, then families pay once for more packs.
+- Homeschool families and teachers could be buyers too, with printable journals and lesson guides.
+- Keep names and journals on the device and collect nothing, because children's privacy laws are strict.
+- Use original art, words and rules.
+- Get a proper trademark check on the name. Only a quick web search has been done. It found no game with this name, and the closest was a children's activity book, *The Book of What If...?*
+- Get legal advice before using Dr. King's speeches or likeness, or those of other modern figures.
+
+## Open
+
+1. **What gets built first?** The Nile is suggested. Iz has not chosen.
+2. **Does it start from Civ Iz code?** Claude suggested building from it, and Iz answered "completely separate". That may mean a separate game that reuses useful code, or a fresh start. No code has been copied.
+3. **Does it reuse Civ Iz art?** The Sage and leaders such as Cleopatra are already drawn there.
+4. **Which experiments, levels and teaching ideas stay?**
+5. **Do the Civ Iz rules in `CLAUDE.md` carry over as they are?**
+
+## Facts to check
+
+**Every fact in this plan came from memory and is unchecked**, including the dates, people and science above. Check each one before it goes in the game. These specific claims also came up in the brainstorm:
+
+- The Nile's current carries boats north, and the wind helps them sail south.
+- Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.
+- Nile chapters 2 and 3 are about 2,500 years apart.
+- The Montgomery bus boycott lasted 381 days.
+- The Selma to Montgomery march was 54 miles.
+- Claudette Colvin was 15 when she refused to give up her seat, before Rosa Parks did.
+- Votes for women came down to one vote in Tennessee.
+- Tenochtitlan was built on an island, with causeways and floating gardens.
