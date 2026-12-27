@@ -8,6 +8,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Versions use the form v01.xxxx, so the first one is v01.0001. (2026-12-27)
 - The version shows on the upper part of the screen, and tapping it updates the game. (2026-12-27)
 - Push every update to the GitHub repository. (2026-12-27)
+- GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas`. (2026-12-27)
 - Keep the changelog up to date with every change. (2026-12-27)
 - Keep all code clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big. (2026-12-27)
 

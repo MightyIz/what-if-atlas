@@ -24,6 +24,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Code | A fresh start. Small useful parts of Civ Iz, such as tap to update, can be copied in, but the two games never share code (2026-12-27) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
+| Backup | GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas` (2026-12-27) |
 | Code organization | All code is clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big (2026-12-27) |
 
 The game is for ages 6 to 12.
