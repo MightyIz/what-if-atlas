@@ -14,7 +14,16 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Art is drawn new in Iz's cartoon studio, except the Wise Old Sage, who is reused from Civ Iz. (2026-12-27)
 - Every change that Iz can see gets a new version, and changelog entries are in plain words. (2026-12-27)
 - The version sits at the top left of the main screen. (2026-12-27)
+- Maps use real geography, drawn as cartoon terrain. (2026-12-27)
+- Building houses, the flood, the mud and planting crops are played on a tile map in the style of Civilization Revolution. Keep every diagram and all the content, and cut from each diagram back to the map. (2026-12-27)
+- Choosing a place is one full-screen map with town names. Tapping a town highlights it and opens its card, and tapping another swaps the card. (2026-12-27)
 - The repository stays private. (2026-12-27)
 - Design and test for iPhone and iPad: touch first, 44px targets. (2026-12-27)
 - Check every historical, geographic and scientific fact against a reliable source before it goes in the game, and record the source. The facts in `PLAN.md` have not been checked. (2026-12-27)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
+
+## Working on the code
+
+- Start with `docs/CODE.md`. Every file has a `TAG:` at the top, and that page lists them all.
+- For each change Iz can see, add an entry at the top of `js/changelog.js`, run `npm run docs`, then `npm test`.
+- New facts go in `js/data/facts.js` with a source before they go in the game.

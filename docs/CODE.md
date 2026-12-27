@@ -1,0 +1,43 @@
+# Code map
+
+Every file starts with a `TAG:` line. Search for the tag to jump to it. The game is plain JavaScript modules with nothing to build.
+
+| Tag | File | What it does |
+| --- | --- | --- |
+| `PAGE` | `index.html` | The page: top bar, version button, what's new box |
+| `STYLE` | `css/style.css` | All styles, in numbered sections |
+| `MAIN` | `js/main.js` | Starts the game and moves between screens |
+| `SCREENS` | `js/screens.js` | Title, who's playing, new player, journal |
+| `CHANGELOG` | `js/changelog.js` | Every version. The first entry is the game's version |
+| `CORE-PLAY` | `js/core/play.js` | Runs a chapter: the Sage, buttons, questions, turns, saving |
+| `CORE-SAVE` | `js/core/store.js` | Players, games and journals, kept on the device |
+| `CORE-UPDATE` | `js/core/update.js` | Tap the version to update |
+| `CORE-VOICE` | `js/core/voice.js` | Reading aloud |
+| `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
+| `ART-LOAD` | `js/art/people.js` | Loads the characters and changes their faces |
+| `ART-ICONS` | `js/art/icons.js` | Little pictures for buttons and cards |
+| `ART-MAP` | `js/art/map.js` | Map board, the full-screen map with its pins, the running flood |
+| `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
+| `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
+| `ART-POTS` | `js/art/pots.js` | The soil experiment's pots |
+| `CHAPTER-NILE1` | `js/chapter/nile1.js` | Chapter 1: the order of play and its `RULES` numbers |
+| `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |
+| `DATA-LAND` | `js/data/land.js` | The tiles of each village's land, and which flood reaches them |
+| `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
+| `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the villagers and players into `assets/art/` |
+| `MAP-BUILD` | `tools/build_map.py` | Builds the maps into `assets/map/` |
+| `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
+| `TESTS` | `tests/play.cjs` | Plays the whole game and checks it |
+
+`assets/art/sage.svg` is the Wise Old Sage from Civ Iz, copied from Iz's cartoon studio.
+
+## Common changes
+
+- **Change words:** `js/data/nile1.js`.
+- **Make it easier or harder:** `RULES` in `js/chapter/nile1.js`.
+- **Change a village's land:** the letter grids in `js/data/land.js`.
+- **Add a chapter:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, and start it from `js/main.js`.
+
+## Publishing
+
+The playable copy is a private Claude artifact holding `index.html`, `css/`, `js/` and `assets/`. After publishing a new version, set `v` in its database document `meta/latest` to the new version number, so that tapping the version finds it.

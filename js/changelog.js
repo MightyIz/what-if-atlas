@@ -1,0 +1,32 @@
+/* The What If Atlas: every version, newest first, in plain words.
+ * TAG: CHANGELOG
+ * The first entry's number IS the game's version. After changing this file, run
+ * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
+export const CHANGELOG = [
+  { "v": "v01.0003", "date": "2026-12-27", "notes": [
+    "Choosing where to live is now one big map that fills the screen, with the town names on it.",
+    "Tap a town to light it up and see its card. Tap another and the first card closes and the new one opens.",
+    "No more 'Look around more' button. Close a card with the X to see the whole map.",
+    "The map of Egypt is bigger, and shows more of the real desert, the Red Sea and the mountains.",
+    "Fixed: the word Delta had a blue box behind it on the map.",
+  ] },
+  { "v": "v01.0002", "date": "2026-12-27", "notes": [
+    "A new map to play on! See your land from above, in tiles, like a Civ game.",
+    "Pick the exact tile for every hut: up on a hill, down by the water, or out in the desert.",
+    "Watch the flood spread across your map, leave mud behind, and wash away huts that are too low. Then build them again somewhere safer.",
+    "Plant your wheat on the map, and tap it to cut it at harvest time.",
+    "New families, moving uphill and digging a ditch all happen on the map too.",
+    "Merimde, the Faiyum lake and Badari each have their own map, with the river or lake on the side where it really is.",
+    "All the pictures, questions, facts and the experiment are still here. The story now cuts between them and the map.",
+  ] },
+  { "v": "v01.0001", "date": "2026-12-27", "notes": [
+    "The first playable version: the Nile, chapter 1, The River.",
+    "Cartoon maps of Egypt and the whole Nile, drawn from the real coast, river and mountains.",
+    "Choose where your village settles, farm through three floods, and make one big change to history.",
+    "Do the flood soil experiment, then see Your Egypt beside Real Egypt.",
+    "Four levels, for ages 6, 8, 10 and 12, with a journal and questions from the Wise Old Sage.",
+    "Play alone, or together by passing one iPhone or iPad around.",
+    "Tap the version at the top left to update the game and see what's new.",
+  ] },
+];
+export const VERSION = CHANGELOG[0].v;
