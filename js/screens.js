@@ -1,0 +1,70 @@
+/* The What If Atlas: the screens outside a chapter: title, who's playing, new player, journal.
+ * TAG: SCREENS */
+import { h, $ } from './core/dom.js';
+import { icon } from './art/icons.js';
+import { person, AVATARS } from './art/people.js';
+import * as store from './core/store.js';
+
+const put = (cls, ...els) => { $('app').className = cls; $('app').replaceChildren(...els.flat().filter(Boolean)); scrollTo(0, 0); };
+const big = (text, onclick, attrs = {}) => h('button', { class: 'big', type: 'button', onclick, ...attrs }, text);
+const plain = (text, onclick) => h('button', { class: 'plain', type: 'button', onclick }, text);
+
+export function title({ onOpen }) {
+  put('title', h('div', { class: 'cover' },
+    h('img', { class: 'backdrop', src: 'assets/map/egypt.svg', alt: '' }),
+    h('div', { class: 'plate' }, h('h1', {}, 'The What If Atlas'), h('p', {}, 'Change history. Then find out what really happened.'), big('Open the book', onOpen)),
+    h('div', { class: 'keeper' }, person('sage', { face: 'face-happy', label: 'The Wise Old Sage' }))));
+}
+
+export function who({ onPlay, onNew, onJournal }) {
+  const all = store.players(), chosen = [];
+  const go = h('div', { class: 'go' });
+  const update = () => {
+    for (const b of grid.querySelectorAll('[data-player]')) b.setAttribute('aria-pressed', String(chosen.includes(b.dataset.player)));
+    if (!chosen.length) return go.replaceChildren(h('p', {}, all.length ? 'Tap your character. Tap more than one to play together.' : 'Add a player to begin.'));
+    const saved = store.game(chosen), busy = saved && saved.step > 0;
+    go.replaceChildren(big(busy ? 'Keep playing' : chosen.length > 1 ? 'Play together' : 'Play', () => onPlay([...chosen], false)),
+      ...(busy ? [plain('Start over', e => { if (e.target.dataset.sure) onPlay([...chosen], true); else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this game'; } })] : []),
+      ...(chosen.length === 1 ? [plain('My journal', () => onJournal(chosen[0]))] : []));
+  };
+  const grid = h('div', { class: 'people' }, all.map(p => h('button', { type: 'button', 'data-player': p.id, onclick: () => {
+    const i = chosen.indexOf(p.id);
+    if (i >= 0) chosen.splice(i, 1); else if (chosen.length < 4) chosen.push(p.id);
+    update();
+  } }, person(p.who, { bust: true }), h('b', {}, p.name), h('small', {}, `Level ${p.level}`))),
+    h('button', { type: 'button', class: 'add', onclick: onNew }, h('i', {}, '+'), h('b', {}, 'New player')));
+  update();
+  put('leaf who', h('h1', {}, 'Who’s playing?'), grid, go, store.canSave ? null : h('p', { class: 'small' }, 'This browser is not letting the game save, so progress will be lost when you close it.'));
+}
+
+const LEVELS = [[6, 'Picture questions, read aloud'], [8, 'Simple facts and hints'], [10, 'Ask why things happen'], [12, 'Harder choices, no hints']];
+export function newPlayer({ onDone, onBack }) {
+  let who = AVATARS[0], level = 6, read = true;
+  const name = h('input', { id: 'pname', maxlength: 14, autocomplete: 'off', placeholder: 'A nickname is fine' });
+  const reading = h('button', { type: 'button', class: 'toggle', role: 'switch', 'aria-checked': 'true', onclick: () => { read = !read; paint(); } }, icon('speaker'), h('span', {}, 'Read to me'), h('i', {}));
+  const faces = h('div', { class: 'faces', role: 'group', 'aria-label': 'Character' }, AVATARS.map((a, i) => h('button', { type: 'button', 'data-who': a, 'aria-label': `Character ${i + 1}`, onclick: () => { who = a; paint(); } }, person(a, { bust: true }))));
+  const levels = h('div', { class: 'levels', role: 'group', 'aria-label': 'Level' }, LEVELS.map(([n, note]) => h('button', { type: 'button', 'data-level': n, onclick: () => { level = n; read = n === 6; paint(); } }, h('b', {}, `Age ${n}`), h('small', {}, note))));
+  const paint = () => {
+    for (const b of faces.children) b.setAttribute('aria-pressed', String(b.dataset.who === who));
+    for (const b of levels.children) b.setAttribute('aria-pressed', String(+b.dataset.level === level));
+    reading.setAttribute('aria-checked', String(read));
+  };
+  paint();
+  put('leaf new', h('h1', {}, 'New player'), h('h2', {}, 'Pick your character'), faces, h('label', { for: 'pname' }, 'Name'), name, h('h2', {}, 'Pick a level'), levels, reading,
+    h('div', { class: 'go' }, big('Join the game', () => {
+      const n = name.value.trim() || `Player ${store.players().length + 1}`;
+      store.savePlayer({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, who, level, read, journal: [] });
+      onDone();
+    }), plain('Back', onBack)), h('p', { class: 'small' }, 'Names and journals stay on this device.'));
+}
+
+export function journal(id, { onBack }) {
+  const p = store.player(id), pages = p.journal || [];
+  put('leaf book', h('h1', {}, `${p.name}’s journal`),
+    pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.picture && icon(e.picture, e.picture),
+      e.word && h('p', {}, `My village was ${e.word}.`), e.changed && h('p', {}, e.changed), e.why && h('p', {}, e.why), e.text && h('p', {}, e.text),
+      h('small', {}, `We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
+    h('div', { class: 'go' }, big('Back', onBack), plain('Remove this player', e => {
+      if (e.target.dataset.sure) { store.removePlayer(id); onBack(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this player and journal'; }
+    })));
+}

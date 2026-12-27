@@ -1,0 +1,98 @@
+/* The What If Atlas: runs a chapter one step at a time.
+ * TAG: CORE-PLAY
+ * A chapter is a list of steps, and each step is an async function that gets a Stage. The game
+ * saves after every step. Leaving stops the run: anything still waiting simply never continues. */
+import { h, $, calm } from './dom.js';
+import { icon } from '../art/icons.js';
+import { person, setFace } from '../art/people.js';
+import { player, saveGame } from './store.js';
+import { speak, hush, isReading, setReading } from './voice.js';
+
+let run = 0;
+export const stopRun = () => { run++; hush(); };
+
+/** Picks the words for a level: the player's own, or the next younger one. */
+export const forLevel = (words, level) => typeof words === 'string' ? words : words[[12, 10, 8, 6].find(a => a <= level && words[a] !== undefined)];
+
+export function makeStage(g, me) {
+  const mine = me, alive = () => mine === run;
+  const show = h('section', { class: 'show' }), words = h('p', { class: 'words', 'aria-live': 'polite' }), acts = h('div', { class: 'acts' });
+  const sage = person('sage', { bust: true, label: 'The Wise Old Sage' });
+  const again = h('button', { class: 'hear', type: 'button', 'aria-label': 'Read this to me', onclick: () => speak(words.textContent) }, icon('speaker'));
+  const panel = h('section', { class: 'panel' }, h('div', { class: 'talk' }, h('div', { class: 'sage' }, sage), h('div', { class: 'bubble' }, words, again)), acts);
+  $('app').className = 'play';
+  $('app').replaceChildren(show, panel);
+
+  // Reading aloud waits a moment, so that a question's choices are read out together with it
+  let saying;
+  const readOut = text => { clearTimeout(saying); if (isReading()) saying = setTimeout(() => alive() && speak(text), 60); };
+  const s = {
+    g, alive,
+    get p() { return player(g.players[g.turn % g.players.length]); },
+    get level() { return s.p.level; },
+    t: w => forLevel(w, s.level),
+    save() { if (alive()) saveGame(g); },
+    /** Waits, and never comes back if the player has left. */
+    wait: ms => new Promise(r => setTimeout(() => alive() && r(), ms)),
+    show(...els) { if (alive()) { show.replaceChildren(...els); scrollTo(0, 0); } },
+    face(f) { setFace(sage, f); },
+    say(w, face = 'face') {
+      if (!alive()) return;
+      words.textContent = s.t(w); setFace(sage, face); acts.replaceChildren();
+      panel.scrollTop = 0;
+      readOut(words.textContent);
+    },
+    acts(...els) { if (alive()) acts.replaceChildren(...els); },
+    /** One big button. Resolves on a tap. */
+    next: (label = 'Next') => new Promise(r => s.acts(h('button', { class: 'big', type: 'button', onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(); } } }, label))),
+    async tell(w, face, label) { s.say(w, face); await s.next(label); },
+    /** Picture cards. options: [{ id, label, note, icon }]. Resolves with the id. */
+    pick: (options, { off = [] } = {}) => new Promise(r => {
+      readOut([words.textContent, ...options.filter(o => !off.includes(o.id)).map(o => o.label + '.')].join(' '));
+      s.acts(h('div', { class: 'cards n' + options.length }, options.map(o =>
+      h('button', { class: 'card', type: 'button', 'data-id': o.id, disabled: off.includes(o.id), onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(o.id); } } },
+        o.icon && icon(o.icon), h('span', {}, h('b', {}, o.label), o.note && h('small', {}, o.note))))));
+    }),
+    /** A question from the Sage. A wrong answer gets a hint (except at level 12) and another try. */
+    async ask(q) {
+      q = q[s.level];
+      const options = q.o.map(([label, pic], i) => ({ id: i, label, icon: pic })).sort(() => Math.random() - .5), off = [];
+      s.say(q.q, 'face-talk');
+      for (;;) {
+        const got = await s.pick(options, { off });
+        if (got === 0) break;
+        off.push(got);
+        s.say(s.level === 12 ? 'Not quite. Think again.' : `Not quite. Here’s a hint: ${q.hint} ${q.q}`, 'face-surprised');
+      }
+      if (!off.length) g.stars++;
+      s.save();
+      s.say(q.yes + (off.length ? '' : ' You earn a star!'), 'face-happy');
+      if (!off.length) s.show(h('div', { class: 'prize' + (calm() ? '' : ' pop') }, icon('star', 'A star'), h('p', {}, `Stars: ${g.stars}`)));
+      await s.next();
+    },
+    /** In a group game, shows whose turn is next. */
+    async pass(who, job) {
+      setReading(!!who.read);
+      if (g.players.length < 2) return;
+      s.show(h('div', { class: 'passing' }, person(who.who, { face: 'face-happy', label: who.name }), h('h1', {}, `Pass to ${who.name}`), h('p', {}, `You are the ${job}.`)));
+      s.say(`${who.name}, it’s your turn! You are the ${job}.`, 'face-happy');
+      await s.next('I’m ready');
+    },
+  };
+  return s;
+}
+
+export async function playChapter(g, steps, onDone) {
+  const me = ++run;
+  while (me === run && g.step < steps.length) {
+    const step = steps[g.step], s = makeStage(g, me);
+    if (step.job) await s.pass(s.p, step.job);
+    else setReading(!!s.p.read);
+    await step.run(s);
+    if (me !== run) return;
+    g.step++;
+    if (step.job) g.turn++;
+    s.save();
+  }
+  if (me === run) onDone(g);
+}
