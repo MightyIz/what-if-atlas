@@ -3,6 +3,10 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0007", "date": "2026-12-27", "notes": [
+    "The farmers and the village child now match the Nile families, with bare feet.",
+    "The farmer woman's hoe is now all wood.",
+  ] },
   { "v": "v01.0006", "date": "2026-12-27", "notes": [
     "New art from Iz's cartoon studio! Six Nile families, two farmers and a village child, all moving.",
     "Hungry families hold their tummies, and jump for joy when they are fed.",

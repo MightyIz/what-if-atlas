@@ -3,6 +3,11 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0007 (2026-12-27)
+
+- The farmers and the village child now match the Nile families, with bare feet.
+- The farmer woman's hoe is now all wood.
+
 ## v01.0006 (2026-12-27)
 
 - New art from Iz's cartoon studio! Six Nile families, two farmers and a village child, all moving.

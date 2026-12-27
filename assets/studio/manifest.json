@@ -115,7 +115,7 @@
    "name": "Farmer man",
    "key": "farmer_man",
    "kind": "character",
-   "about": "A cheerful farmer in a linen kilt with a short brown beard, holding a flint sickle.",
+   "about": "A cheerful barefoot farmer with brown skin and a short dark beard, in a linen kilt, holding a flint sickle. Matches the Nile families.",
    "folder": "character/farmer_man",
    "frameSize": 320,
    "anchor": {
@@ -163,7 +163,7 @@
    "name": "Farmer woman",
    "key": "farmer_woman",
    "kind": "character",
-   "about": "A cheerful farmer woman in a cream linen dress with an auburn bun, holding a wooden hoe.",
+   "about": "A cheerful barefoot farmer woman with brown skin and a dark bun, in a cream linen dress, holding an all-wood hoe. Matches the Nile families.",
    "folder": "character/farmer_woman",
    "frameSize": 320,
    "anchor": {
@@ -173,12 +173,12 @@
    "cell": {
     "x": 96,
     "y": 33,
-    "w": 188,
-    "h": 274
+    "w": 178,
+    "h": 269
    },
    "sheet": {
-    "w": 2256,
-    "h": 1096
+    "w": 2136,
+    "h": 1076
    },
    "animations": [
     {
@@ -499,7 +499,7 @@
    "name": "Village child",
    "key": "village_child",
    "kind": "character",
-   "about": "A cheerful village child in a linen tunic with a rope belt and a brown bowl haircut, drawn from the side for a side-scroller.",
+   "about": "A cheerful barefoot village child with brown skin and a dark bowl haircut, in a linen tunic with a rope belt. Matches the Nile families.",
    "folder": "character/village_child",
    "frameSize": 320,
    "anchor": {
@@ -510,11 +510,11 @@
     "x": 108,
     "y": 46,
     "w": 117,
-    "h": 252
+    "h": 251
    },
    "sheet": {
     "w": 1170,
-    "h": 1008
+    "h": 1004
    },
    "animations": [
     {
