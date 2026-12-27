@@ -11,6 +11,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas`. (2026-12-27)
 - Keep the changelog up to date with every change. (2026-12-27)
 - Keep all code clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big. (2026-12-27)
+- Art is drawn new in Iz's cartoon studio, except the Wise Old Sage, who is reused from Civ Iz. (2026-12-27)
 
 ## Carried over from Civ Iz
 
@@ -20,7 +21,6 @@ These come from Civ Iz and Iz has not confirmed them for this game. They are a s
 - The version sits at the top left of the main screen.
 - The repository stays private.
 - Iz mostly plays on an iPhone: touch first, 44px targets.
-- Art comes from Iz's cartoon studio, not placeholder art.
 
 ## Suggested working rules
 
