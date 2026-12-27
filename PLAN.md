@@ -20,6 +20,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Device | One shared device |
 | Sitting | About 20 minutes, maybe longer once everything works |
 | Money | Iz may want to monetize it at some point |
+| First build | The Nile, chapter 1 only: settle, farm the flood soil, do the experiment, compare the two timelines. Children try it before more is made (2026-12-27) |
 
 The game is for ages 6 to 12.
 
@@ -41,7 +42,7 @@ Iz's starting idea was to teach geography and history together, perhaps with his
 
 ### First build
 
-The Nile came first in the suggestions, then Montgomery, so that Montgomery gets the care it deserves. The first build would have:
+Iz chose chapter 1 of the Nile as the first build (see Decided). Still suggested: Montgomery comes next, so that it gets the care it deserves, and the first build has:
 
 - a "Who's playing?" screen
 - chapter 1 of the Nile, with its experiment
@@ -133,7 +134,7 @@ A quick hands-on experiment unlocks each technology, and doing it well makes it 
 
 ## Open
 
-1. **What gets built first?** The Nile is suggested. Iz has not chosen.
+1. **What gets built first?** Answered 2026-12-27: the Nile, chapter 1 only. See Decided.
 2. **Does it start from Civ Iz code?** Claude suggested building from it, and Iz answered "completely separate". That may mean a separate game that reuses useful code, or a fresh start. No code has been copied.
 3. **Does it reuse Civ Iz art?** The Sage and leaders such as Cleopatra are already drawn there.
 4. **Which experiments, levels and teaching ideas stay?**
