@@ -38,6 +38,7 @@ export const FACTS = {
   faiyum: ['Farmers lived beside the Faiyum lake more than 6,000 years ago. They kept wheat and barley in pits lined with basketwork, and ate a great deal of fish.', S.pmc, S.wikiK],
   lake: ['The Faiyum lake was joined to the Nile and rose each year with the flood.', S.pmc],
   badari: ['The first farmers known in southern Egypt lived around Badari, in about 4400 to 4000 BC, in small villages of light huts.', S.uclB, S.wikiB],
+  banks: ['Merimde stood on the western edge of the delta, Kom K and Kom W on the northern side of the Faiyum lake, and Badari is on the east bank of the Nile. The playable maps face the same way.', S.wikiM, S.pmc, S.wikiB],
   narrow: ['Where the Nile valley is narrower, the flood could rise higher.', S.livius],
   desert: ['The Sahara used to get more rain. From about 5300 BC the rains faded, and people moved toward the Nile.', S.sahara],
   high: ['In the delta, towns were built on natural high places that became islands in the flood.', S.carnegie],

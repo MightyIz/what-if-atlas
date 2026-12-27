@@ -53,14 +53,10 @@ export function valley({ lake = false } = {}) {
       return `<g data-field="${i}">`
         + (f.mud ? `<path d="M${x} ${y + 3}H${x + w}V${y + 24}Q${x + w * .75} ${y + 34} ${x + w / 2} ${y + 25}T${x} ${y + 26}Z" fill="#5a3a28" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` : '')
         + (f.sown && !f.grown ? [-36, -12, 12, 36].map(d => line(`M${mid(i) + d} ${y}v-14m0 2q-9 0 -10 -9m10 7q9 0 10 -9`, 4)).join('') : '')
-        + (f.grown ? `<g class="grow">${wheat(mid(i), y + 2, f.mud)}</g>` : '')
-        + `<rect class="hit" x="${X0 + i * FW - 8}" y="${y - 150}" width="${FW}" height="250" rx="14"/></g>`;
+        + (f.grown ? `<g class="grow">${wheat(mid(i), y + 2, f.mud)}</g>` : '') + '</g>';
     }).join('');
   };
   drawFields();
-  let tapped = null;
-  el.addEventListener('click', e => { const g = e.target.closest('[data-field]'); if (g && tapped) tapped(+g.dataset.field); });
-
   return {
     el, fields,
     /** Raise or lower the water until it covers this many fields (0 is the usual river). */
@@ -72,12 +68,10 @@ export function valley({ lake = false } = {}) {
     mud(n) { fields.forEach((f, i) => { f.mud = i < n; f.sown = f.grown = false; }); drawFields(); },
     sow(i, v = true) { fields[i].sown = v; drawFields(); },
     grow() { fields.forEach(f => { f.grown = f.sown; }); drawFields(); },
-    clear() { fields.forEach(f => { f.mud = f.sown = f.grown = false; }); drawFields(); },
-    homes(where, families) { q('#v-homes').innerHTML = !where ? '' : HOMES[where].slice(0, Math.max(1, Math.min(6, families))).sort((a, b) => a[1] - b[1]).map(([x, y]) => at(x, y, 1.35, 'hut')).join(''); },
+    /** One hut for each kind of place in the list, such as ['high', 'high', 'bank']. */
+    homes(kinds) { const used = {}; q('#v-homes').innerHTML = kinds.map(k => HOMES[k][used[k] = (used[k] ?? -1) + 1]).filter(Boolean).sort((a, b) => a[1] - b[1]).map(([x, y]) => at(x, y, 1.35, 'hut')).join(''); },
     /** Three spots to choose from, each a big tap target. */
     spots(list) { q('#v-homes').innerHTML = list.map(({ id, n }) => { const [x, y] = { bank: [300, 455], high: [715, 336], desert: [915, 262] }[id]; return `<g>${at(x, y, 1.35, 'hut')}<circle cx="${x + 46}" cy="${y - 66}" r="27" fill="#d8483e" stroke="${INK}" stroke-width="5"/><text x="${x + 46}" y="${y - 54}" text-anchor="middle" font-size="36" font-weight="800" fill="#fff" font-family="Grandstander,Andika,sans-serif">${n}</text></g>`; }).join(''); },
     ditch() { q('#v-ditch').innerHTML = `<path d="M150 ${top(0) + 16}L${X0 + 3 * FW} ${top(2) + 52}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M150 ${top(0) + 16}L${X0 + 3 * FW} ${top(2) + 52}" stroke="#4fb3d9" stroke-width="12" stroke-linecap="round"/>`; },
-    onField(fn) { tapped = fn; el.classList.toggle('picking', !!fn); },
-    hint(on) { el.classList.toggle('hinting', on); el.querySelectorAll('[data-field]').forEach((g, i) => g.classList.toggle('good', on && fields[i].mud && !fields[i].sown)); },
   };
 }

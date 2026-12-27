@@ -1,7 +1,7 @@
 /* The What If Atlas: all styles.
  * TAG: STYLE
  * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP,
- * 8 VALLEY, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE */
+ * 8 VALLEY, 8B PLAYABLE MAP, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE */
 
 /* ---- 1 BASICS ---- */
 :root { color-scheme: light; --ink: #1b1b1b; --river: #17588c; --deep: #0f3f66; --page: #fff8e3; --wheat: #ffc93c; --clay: #d8483e; --leaf: #7cc04b; --line: 4px solid var(--ink); --round: 18px; }
@@ -129,13 +129,36 @@ main { flex: 1; width: 100%; }
 .scene { position: relative; max-width: 900px; }
 .valley { display: block; width: 100%; max-height: 66dvh; border: 5px solid var(--ink); border-radius: var(--round); background: #a5dcf2; }
 .when { position: absolute; right: 14px; top: 14px; z-index: 1; padding: 6px 14px; background: var(--page); border: 3px solid var(--ink); border-radius: 30px; font-size: 18px; font-weight: 800; }
-.hit { fill: transparent; }
-.picking .hit { cursor: pointer; fill: #ffffff30; stroke: #fff; stroke-width: 5; stroke-dasharray: 14 12; }
-.hinting .good .hit { stroke: var(--wheat); stroke-width: 10; stroke-dasharray: none; }
 .cloud { animation: drift 14s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translateX(90px); } }
 .grow { animation: grow 1.3s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes grow { from { transform: scaleY(.05); } }
+
+/* ---- 8B PLAYABLE MAP: fills the picture side of the screen, edge to edge ---- */
+.show:has(.land) { overflow: hidden; padding: 0; align-items: stretch; }
+.land { position: relative; overflow: hidden; background: #4fb3d9; min-height: min(114vw, 660px); animation: cut .45s ease-out; }
+.board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hud { position: absolute; inset: 6px 8px auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
+.hud .stats { margin: 0; gap: 6px; flex-wrap: nowrap; }
+.hud .stats span { padding-right: 10px; }
+.hud .when { position: static; font-size: 16px; padding: 5px 12px; white-space: nowrap; }
+.wash { opacity: 0; transition: opacity .7s; }
+.wash.on { opacity: 1; }
+.mark { fill: #ffffff2b; stroke: #fff; stroke-width: 4; stroke-dasharray: 12 9; }
+.mark.good { stroke: var(--wheat); stroke-width: 8; stroke-dasharray: none; }
+.mark.full { fill: none; }
+.hit { fill: transparent; cursor: pointer; }
+.hit:focus-visible { outline: none; stroke: #0a84ff; stroke-width: 7; stroke-dasharray: none; }
+.drop { animation: drop .45s cubic-bezier(.3, 1.5, .5, 1); }
+.float { animation: float 1.3s ease-out forwards; pointer-events: none; }
+.float text { font: 800 36px Grandstander, sans-serif; fill: #fff; stroke: var(--ink); stroke-width: 7; paint-order: stroke; }
+/* On phones the Sage's buttons stay in view while the map scrolls behind them */
+@media (max-width: 599px) { .show:has(.land) + .panel { position: sticky; bottom: 0; z-index: 2; } }
+@keyframes cut { from { transform: scale(1.12); opacity: 0; } }
+@keyframes drop { from { transform: translateY(-90px); opacity: 0; } }
+@keyframes float { 70% { opacity: 1; } to { transform: translateY(-70px); opacity: 0; } }
+.places b, .places small { display: block; font-size: 17px; line-height: 1.25; }
+.places small { font-size: 15px; }
 
 /* ---- 9 POTS ---- */
 .pots { display: flex; justify-content: center; gap: 10px; max-width: 760px; }
@@ -184,7 +207,7 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 #toast.on { transform: translate(-50%, 0); opacity: 1; }
 
 /* ---- 12B SMALL PHONES ---- */
-@media (max-height: 700px) and (max-width: 599px) { .show .map { width: max(calc(46dvh * var(--shape)), 240px); } .chip { font-size: 15px; padding: 5px 8px; } }
+@media (max-height: 700px) and (max-width: 599px) { .show .map { width: max(calc(46dvh * var(--shape)), 240px); } .chip { font-size: 15px; padding: 5px 8px; } .sage { width: 62px; height: 62px; } .words { font-size: 17px; line-height: 1.35; } .talk { margin-bottom: 8px; } .big { min-height: 50px; } }
 
 /* ---- 13 IPAD AND WIDE ---- */
 @media (min-width: 700px) {
@@ -210,4 +233,4 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
   .plate { align-self: center; margin: 24px 0 24px 70px; }
   .keeper { width: 44%; height: 74%; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } .float { display: none; } }

@@ -42,6 +42,8 @@ export function makeStage(g, me) {
       panel.scrollTop = 0;
       readOut(words.textContent);
     },
+    /** Changes the Sage's words and keeps the buttons that are showing. */
+    react(w, face = 'face') { if (alive()) { words.textContent = s.t(w); setFace(sage, face); readOut(words.textContent); } },
     acts(...els) { if (alive()) acts.replaceChildren(...els); },
     /** One big button. Resolves on a tap. */
     next: (label = 'Next') => new Promise(r => s.acts(h('button', { class: 'big', type: 'button', onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(); } } }, label))),

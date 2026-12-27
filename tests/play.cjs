@@ -11,9 +11,9 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const SCREENS = { iphone: [390, 844], small: [375, 667], ipad: [820, 1180], wide: [1180, 820] };
 const RUNS = [
   { name: 'level 6', screen: 'iphone', levels: [6], site: 'Merimde', home: 'high', idea: 'ditch' },
-  { name: 'level 8', screen: 'small', levels: [8], site: 'Faiyum lake', home: 'bank', idea: 'move', desertFirst: true },
+  { name: 'level 8', screen: 'small', levels: [8], site: 'Faiyum lake', home: 'bank', idea: 'move', desertFirst: true, rebuild: 'bank' },
   { name: 'level 10', screen: 'ipad', levels: [10], site: 'Badari', home: 'desert', idea: 'trade', wrong: true },
-  { name: 'level 12', screen: 'wide', levels: [12], site: 'Merimde', home: 'bank', idea: 'ditch' },
+  { name: 'level 12', screen: 'wide', levels: [12], site: 'Merimde', home: 'bank', idea: 'ditch', rebuild: 'high' },
   { name: 'together', screen: 'iphone', levels: [6, 10], site: 'Merimde', home: 'high', idea: 'ditch', together: true },
 ];
 const problems = [];
@@ -37,7 +37,7 @@ const problems = [];
     let n = 0;
     const look = async name => {
       const r = await page.evaluate(() => {
-        const small = [...document.querySelectorAll('button, a, input, textarea, summary, .picking .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
+        const small = [...document.querySelectorAll('button, a, input, textarea, summary, .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
           .filter(([, b]) => b.width && (b.width < 43.5 || b.height < 43.5) ).filter(([e]) => e.tagName !== 'A').map(([e, b]) => `${e.className.baseVal ?? e.className ?? ''}#${e.id} ${e.textContent.slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
         const chips = [...document.querySelectorAll('.chip')].map(e => e.getBoundingClientRect()), map = document.querySelector('.map')?.getBoundingClientRect();
         const clash = chips.some((a, i) => chips.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)), cut = map && chips.some(c => c.left < map.left || c.right > map.right || c.top < map.top || c.bottom > map.bottom);
@@ -53,6 +53,14 @@ const problems = [];
     };
     const big = () => page.locator('.acts .big:enabled').click();
     const card = id => page.locator(`.acts .card[data-id="${id}"]`).click();
+    // Taps tiles of one kind until no hut is left to place
+    const huts = async kind => {
+      await page.locator('.board.picking').waitFor();
+      const m = await page.evaluate(async ([kind, site]) => { const m = await import('./js/data/land.js'); return m.buildable(site, kind); }, [kind, { Merimde: 'merimde', 'Faiyum lake': 'faiyum', Badari: 'badari' }[t.site]]);
+      for (const tile of m) { if (!await page.locator('.acts .big:disabled').count()) break; const hit = page.locator(`.hit[data-tile="${tile}"]:not([aria-label^="Hut"])`); if (await hit.count()) await hit.click(); }
+      if (await page.locator('.acts .big:disabled').count()) bad('could not place every hut');
+    };
+    const state = () => page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'] || '{}'))[0]);
     const words = () => page.locator('.words').textContent();
     const pass = async () => { if (t.together) { await page.locator('.passing').waitFor(); await look('pass'); await big(); await page.locator('.passing').waitFor({ state: 'detached' }); } };
     const answer = async () => { await page.locator('.acts .cards').waitFor(); await look('question'); if (t.wrong) { await card(1); if (!/hint/i.test(await words())) bad('no hint after a wrong answer'); } await card(0); await big(); };
@@ -81,7 +89,7 @@ const problems = [];
       await pass(); await look('settle');                                                     // 2 settle
       if (t.desertFirst) await page.locator('.chip', { hasText: 'Open desert' }).click();
       await page.locator('.chip', { hasText: t.site }).click(); await card('yes');
-      await pass(); await page.locator('.acts .cards').waitFor(); await look('build'); await card(t.home); await big();   // 3 build
+      await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await big();   // 3 build
       await pass(); await look('soil'); await card(t.wrong ? 'sand' : 'mud');                 // 4 soil
       if (t.levels.length === 1 ? t.levels[0] >= 10 : false) await card(0);
       if (await page.locator('.acts .card').count()) await card(0);
@@ -92,21 +100,31 @@ const problems = [];
         if (y === 3) {
           await pass(); await big(); await look('idea');
           for (const _ of t.levels) await card(t.idea);
-          await big();
+          if (t.idea === 'ditch') { await look('ditch'); await big(); }
+          if (t.idea === 'move') { await huts('high'); await look('move'); await big(); }
+          await page.locator('.land').waitFor(); await big();
+          if (t.idea === 'move') await page.waitForTimeout(60);
         }
-        await pass(); await big(); await page.locator('.acts .big').waitFor(); await look('flood' + y); await big();
-        while (!await page.locator('.picking').count()) { if (await page.locator('.acts .big:enabled').count()) await big(); await page.waitForTimeout(60); }
+        await pass(); await page.locator('.land').waitFor(); await look('map' + y); await big();
+        await page.locator('.scene').waitFor(); await page.locator('.acts .big').waitFor(); await look('flood' + y); await big();
+        await page.locator('.land').waitFor(); await page.locator('.acts .big').waitFor(); await look('mapflood' + y); await big();
+        while (!await page.locator('.board.picking').count()) { if (await page.locator('.acts .big:enabled').count()) { if (await page.locator('.scene').count()) await look('mud' + y); await big(); } await page.waitForTimeout(60); }
+        if (/Huts left/.test(await page.locator('.left').textContent())) { await look('rebuild' + y); await huts(t.rebuild || t.home); await big(); await page.locator('.left', { hasText: 'Fields' }).waitFor(); }
         await look('plant' + y);
-        for (let f = 0; f < 5 && await page.locator('.acts .big:disabled').count(); f++) await page.locator(`[data-field="${f}"] .hit`).click();
-        await page.waitForTimeout(80); await big(); await page.locator('.sums').waitFor(); await look('harvest' + y); await big();
+        const order = await page.evaluate(async site => { const m = await import('./js/data/land.js'); return m.everyTile.filter(x => m.kindOf(site, x) !== 'high' && m.kindOf(site, x)).sort((a, b) => m.level(site, a) - m.level(site, b)); }, { Merimde: 'merimde', 'Faiyum lake': 'faiyum', Badari: 'badari' }[t.site]);
+        for (const f of order) { if (!await page.locator('.acts .big:disabled').count()) break; const x = page.locator(`.hit[data-tile="${f}"]`); if (await x.count()) await x.click(); }
+        await look('sown' + y); await big();
+        await page.locator('.scene').waitFor(); await look('grow' + y); await big();
+        await page.locator('.acts .big', { hasText: 'Cut it all' }).waitFor(); await look('ripe' + y);
+        await page.locator('.board .hit').first().click(); await big();
+        await page.locator('.sums').waitFor(); await look('harvest' + y); await big();
         for (;;) {                                                                               // messages, and maybe welcome a family
           await page.waitForTimeout(80);
           const s = await page.evaluate(() => JSON.parse(localStorage['whatif.games'] || '{}')), g = Object.values(s)[0];
-          if (g.years.length >= y || !await page.locator('.scene').count()) break;
-          if (await page.locator('.stepper').count()) { await look('spare' + y); if (y === 1) await page.locator('.step').nth(1).click(); }
+          if (g.years.length >= y || !await page.locator('.land').count()) break;
+          if (await page.locator('.stepper').count()) { await look('spare' + y); if (y === 1) await page.locator('.step').nth(1).click(); await big(); if (y === 1) { await huts('high'); await look('welcome'); } }
           await big();
         }
-        if (await page.locator('.scene').count() && await page.locator('.acts .big').count()) await page.waitForTimeout(50);
         if (y === 2) await answer();
         if (y === 1) {                                                                          // leave, come back, reload
           const step = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games']))[0].step);
@@ -143,8 +161,21 @@ const problems = [];
 
   // The rules: check harvest reach for every place, flood and idea
   const page = await browser.newPage(); await page.goto(base);
-  const r = await page.evaluate(async () => { const m = await import('./js/chapter/nile1.js'); return [m.reach({ site: 'merimde' }, 'normal'), m.reach({ site: 'badari' }, 'low'), m.reach({ site: 'faiyum', idea: 'ditch' }, 'low'), m.reach({ site: 'merimde', idea: 'ditch' }, 'high'), m.planters({ families: 3, home: 'desert' }), m.planters({ families: 6, home: 'high' })]; });
-  if (r.join() !== '4,2,3,5,2,5') problems.push('rules: got ' + r.join());
+  const r = await page.evaluate(async () => { const m = await import('./js/chapter/nile1.js'); return [m.reach({ site: 'merimde' }, 'normal'), m.reach({ site: 'badari' }, 'low'), m.reach({ site: 'faiyum', idea: 'ditch' }, 'low'), m.reach({ site: 'merimde', idea: 'ditch' }, 'high'), m.reach({ site: 'faiyum', idea: 'ditch' }, 'low', false),
+    m.plots({ families: 3, site: 'merimde', huts: [0, 1, 7] }), m.plots({ families: 6, site: 'merimde', huts: [2] }), m.spoiled({ stored: 7, huts: [1, 2, 3] }, 3), m.spoiled({ stored: 6, huts: [1, 2, 3] }, 1),
+    m.homes(m.giveTiles({ site: 'badari', home: 'bank', families: 3 })).join('')]; });   // a game saved by v01.0001
+  if (r.join() !== '4,2,3,5,1,4,10,4,1,bankbankbank') problems.push('rules: got ' + r.join());
+  // The land: every village has two fields at each level, room on the hills for six huts, and fields the water can reach
+  const land = await page.evaluate(async () => {
+    const m = await import('./js/data/land.js'), out = [];
+    for (const site in m.LANDS) {
+      for (let n = 1; n <= 5; n++) if (m.everyTile.filter(t => m.level(site, t) === n).length !== 2) out.push(`${site}: level ${n} does not have two fields`);
+      if (m.buildable(site, 'high').length < 6) out.push(`${site}: too few hills`);
+      for (const t of m.everyTile.filter(t => m.level(site, t) < 9)) if (![t - m.COLS, t + m.COLS, t % m.COLS ? t - 1 : -1, (t + 1) % m.COLS ? t + 1 : -1].some(u => u >= 0 && u < m.COLS * m.ROWS && (/[wr]/.test(m.letter(site, u)) || m.level(site, u) < m.level(site, t)))) out.push(`${site}: water cannot reach tile ${t}`);
+    }
+    return out;
+  });
+  problems.push(...land);
   await browser.close(); server.close();
   if (problems.length) { console.log('\n' + problems.length + ' problems:\n' + problems.join('\n')); process.exit(1); }
   console.log('All checks passed.');

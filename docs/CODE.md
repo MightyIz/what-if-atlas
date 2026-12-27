@@ -18,9 +18,11 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `ART-ICONS` | `js/art/icons.js` | Little pictures for buttons and cards |
 | `ART-MAP` | `js/art/map.js` | Map board, map buttons, the running flood |
 | `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
+| `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
 | `ART-POTS` | `js/art/pots.js` | The soil experiment's pots |
 | `CHAPTER-NILE1` | `js/chapter/nile1.js` | Chapter 1: the order of play and its `RULES` numbers |
 | `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |
+| `DATA-LAND` | `js/data/land.js` | The tiles of each village's land, and which flood reaches them |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
 | `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the villagers and players into `assets/art/` |
 | `MAP-BUILD` | `tools/build_map.py` | Builds the maps into `assets/map/` |
@@ -33,6 +35,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 - **Change words:** `js/data/nile1.js`.
 - **Make it easier or harder:** `RULES` in `js/chapter/nile1.js`.
+- **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Add a chapter:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, and start it from `js/main.js`.
 
 ## Publishing

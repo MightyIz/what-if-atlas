@@ -3,6 +3,16 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0002 (2026-12-27)
+
+- A new map to play on! See your land from above, in tiles, like a Civ game.
+- Pick the exact tile for every hut: up on a hill, down by the water, or out in the desert.
+- Watch the flood spread across your map, leave mud behind, and wash away huts that are too low. Then build them again somewhere safer.
+- Plant your wheat on the map, and tap it to cut it at harvest time.
+- New families, moving uphill and digging a ditch all happen on the map too.
+- Merimde, the Faiyum lake and Badari each have their own map, with the river or lake on the side where it really is.
+- All the pictures, questions, facts and the experiment are still here. The story now cuts between them and the map.
+
 ## v01.0001 (2026-12-27)
 
 - The first playable version: the Nile, chapter 1, The River.

@@ -33,13 +33,13 @@ export const RIVER = {
 
 // --- 2. WHERE TO SETTLE ---------------------------------------------------------------
 export const SITES = {
-  merimde: { name: 'Merimde', at: [30.85, 30.317], chip: [-14, -4], gift: 'Wide, flat land. A normal flood covers 4 fields, not 3.',
-    say: { 6: 'You picked the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'You settle at the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'You settle at the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches one more field.' },
+  merimde: { name: 'Merimde', at: [30.85, 30.317], chip: [-14, -4], gift: 'Wide, flat land. A normal flood covers 8 fields, not 6.',
+    say: { 6: 'You picked the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'You settle at the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'You settle at the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches two more fields.' },
     real: 'People really did farm at Merimde, in about 5000 to 4000 BC. They grew wheat and barley and lived in small round huts.', fact: 'merimde' },
   faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], chip: [-13, 8], gift: 'Fish! Your village gets 2 extra baskets of food each year.',
     say: { 6: 'You picked the lake. Splash! It is full of fish to eat.', 8: 'You settle by a big lake that rises with the Nile. There are plenty of fish, so you get extra food every year.', 10: 'You settle beside the Faiyum lake, which is joined to the Nile and rises with it. Fishing gives you extra food every year.' },
     real: 'People really did farm by this lake, more than 6,000 years ago. They ate lots of fish, and kept grain in pits lined with basketwork.', fact: 'faiyum' },
-  badari: { name: 'Badari', at: [31.415, 26.993], chip: [21, -2], gift: 'A narrow valley, where the water rises higher. Even a low flood covers 2 fields, not 1.',
+  badari: { name: 'Badari', at: [31.415, 26.993], chip: [21, -2], gift: 'A narrow valley, where the water rises higher. Even a low flood covers 4 fields, not 2.',
     say: { 6: 'You picked the long, thin valley. The water climbs high here!', 8: 'You settle in the narrow valley. The flood has less room to spread out, so the water rises higher.', 10: 'You settle where the valley is narrow. The flood cannot spread far, so it rises higher. That could help you, or hurt you.' },
     real: 'The first farmers we know of in southern Egypt lived around Badari, in about 4400 to 4000 BC. They lived in small villages of light huts.', fact: 'badari' },
   desert: { name: 'Open desert', at: [28.7, 27.4], chip: [9, 8],
@@ -59,13 +59,21 @@ export const HOMES = [
   { id: 'high', label: 'On high ground', note: 'A climb, but close to the fields', icon: 'hill', real: 'on high ground by the fields',
     say: { 6: 'You build up on the hill. What a view!', 8: 'You build on high ground beside the fields. It is a climb, but you can see the whole river.' } },
   { id: 'desert', label: 'Far in the desert', note: 'Far from any flood, and far from the fields', icon: 'sand', real: 'far out in the desert',
-    say: { 6: 'You build far from the river. It is a long, hot walk!', 8: 'You build far from the river. The long walk means one family has no time to plant a field each year.' } },
+    say: { 6: 'You build far from the river. It is a long, hot walk!', 8: 'You build far from the river. The long walk leaves less time to farm, so you plant 1 or 2 fewer fields each year.' } },
 ];
 export const BUILD = {
   6: 'Now build your huts! Where should they go?',
   8: 'Time to build huts from sticks and reeds. Where should they go? Remember that the river rises every summer.',
   10: 'Time to build huts from sticks and reeds. Think about water, fields and the summer flood. Where should they go?',
   12: 'Choose where to build. Water, distance and danger all matter.',
+};
+
+/** On the playable map, where players choose a tile for every hut. */
+export const PLACE = {
+  start: { 6: 'This is your land! Tap where you want each hut.', 8: 'Here is your land, seen from above. Tap a tile for each hut. Hills, low land or desert: you choose.', 10: 'Here is your land, seen from above. Choose a tile for each hut. You can mix hills, low land and desert.', 12: 'Choose a tile for each hut.' },
+  again: { 6: 'Build your huts again! Where should they go?', 8: 'Time to rebuild. Tap a tile for each hut that washed away.', 12: 'Rebuild the huts you lost.' },
+  welcome: { 6: 'Your new friends need a hut. Tap a tile!', 8: 'Your new neighbors need somewhere to live. Tap a tile for each new hut.' },
+  move: { 6: 'Up we go! Tap the hills to move your huts.', 8: 'Time to move! Tap a hill for each hut.' },
 };
 
 // --- 4. THE FLOOD SOIL EXPERIMENT -------------------------------------------------------
@@ -101,9 +109,12 @@ export const YEAR = {
     high: { 6: 'Whoa! The water is very high! It covers everything!', 8: 'A huge flood! The water covers every field, and keeps rising.', 10: 'A very high flood. Every field is under water. That means plenty of mud, and plenty of danger.' },
     low: { 6: 'Uh oh. The river is very low this year.', 8: 'A low flood. The water hardly reaches the fields. There will not be much mud.', 10: 'A weak flood. Most fields stay dry, so they get no new mud. This is how hungry years began.' },
   },
-  damage: { bank: { 6: 'Oh no! The water got into your huts and spoiled some food!', 8: 'The flood pours through your huts by the water. Half of your saved grain is ruined!', 10: 'Your huts by the water are flooded, and half of your stored grain is ruined.' },
-    safe: { 6: 'Your huts are safe and dry. Good thinking!', 8: 'Your huts are safe above the water. Good planning!', 10: 'Your huts stay dry, well above the flood.' } },
-  ditch: { 6: 'Your ditch works! It brings water to more fields.', 8: 'Your ditch works! It leads water to 2 more fields.', 10: 'Your ditch carries the little water there is to 2 more fields.' },
+  damage: { safe: { 6: 'Your huts are safe and dry. Good thinking!', 8: 'Your huts are safe above the water. Good planning!', 10: 'Your huts stay dry, well above the flood.' } },
+  map: { 6: 'Look at your map! The water is covering the land. The hills stay dry!', 8: 'Here is the flood on your map. See how the hills stay dry, like islands?', 10: 'Here is the same flood on your map. Compare the low land with the hills.', 12: 'Here is the flood on your map. See which tiles it reached.' },
+  mud: { 6: 'Now the water goes down. Look! It left dark mud behind.', 8: 'The water sinks back into the river and leaves a fresh layer of dark mud on the fields.' },
+  cut: { 6: 'The wheat is ready! Tap it to cut it.', 8: 'The wheat is ripe! Tap each field to harvest it.' },
+  hill: { 6: 'No mud up here! Try the low land.', 8: 'The flood never reaches the hills, so there is no mud here. Try the low land.' },
+  ditch: { 6: 'Your ditch works! It brings water to more fields.', 8: 'Your ditch works! It leads water to 4 more fields.', 10: 'Your ditch carries the little water there is to 4 more fields.' },
   sow: {
     6: 'The water went down. Look at the dark mud! Tap where you want to plant.',
     8: 'The water has gone down and left dark, wet mud. This is the growing season. Tap the fields to plant your seeds.',
@@ -111,10 +122,20 @@ export const YEAR = {
     12: 'The water is down. Plant your fields.',
   },
   dry: { 6: 'That field is dry sand. Remember the pots! Look for dark mud.', 8: 'That field got no mud this year. Think back to the experiment.' },
-  harvest: { 6: 'Harvest time! Count your food.', 8: 'Harvest season, called Shemu! Time to cut the wheat and count the baskets.', 10: 'Shemu, the harvest season. Each muddy field gives 4 baskets. A dry field gives only 1.' },
-  spare: { 6: 'You have food left over! You can save it, or invite a new family to live with you.', 8: 'You have grain left over. Save it in a pit for a bad year, or use 3 baskets to welcome a new family who can farm another field.', 10: 'You have a surplus: more food than you need. Store it for a bad year, or spend 3 baskets to welcome a new family. More farmers can plant more fields, but they also eat more.', 12: 'You have a surplus. Store it, or spend 3 baskets on each new family. More families plant more and eat more. You do not know what the next flood will bring.' },
+  harvest: { 6: 'Harvest time! Count your food.', 8: 'Harvest season, called Shemu! Time to cut the wheat and count the baskets.', 10: 'Shemu, the harvest season. Each muddy field gives 2 baskets. It takes 2 dry fields to fill just 1.' },
+  spare: { 6: 'You have food left over! You can save it, or invite a new family to live with you.', 8: 'You have grain left over. Save it in a pit for a bad year, or use 3 baskets to welcome a new family who can farm more fields.', 10: 'You have a surplus: more food than you need. Store it for a bad year, or spend 3 baskets to welcome a new family. More farmers can plant more fields, but they also eat more.', 12: 'You have a surplus. Store it, or spend 3 baskets on each new family. More families plant more and eat more. You do not know what the next flood will bring.' },
   short: { 6: 'There is not enough food. A family has to go and look for more. Next time, save some!', 8: 'There is not enough to eat. Some of your people leave to look for food. Saved grain would have helped.', 10: 'The food runs out, and some of your people have to leave. Stored grain is what carries a village through a year like this.' },
   saved: { 6: 'Phew! You had food saved. Everyone can eat!', 8: 'The harvest was small, but your saved grain feeds everyone. Well planned!', 10: 'The harvest was too small, but your stored grain made up the difference.' },
+};
+/** When water reaches huts: how many huts, how many there were, and how many baskets were lost. */
+export const WASHED = (huts, all, lost) => {
+  const some = huts === 1 ? 'one of your huts' : `${huts} of your huts`, which = huts === all ? 'every hut' : some, it = huts === 1 ? 'it' : 'them';
+  return {
+    6: `Oh no! The water got into ${which}${lost ? ' and spoiled some food' : ''}! We will build ${it} again.`,
+    8: `The flood pours through ${which}!${lost ? ` ${lost} saved ${lost === 1 ? 'basket is' : 'baskets are'} ruined.` : ''} When the water goes down, you can build ${it} again.`,
+    10: `The flood washes away ${which}.${lost ? ` You lose ${lost} stored ${lost === 1 ? 'basket' : 'baskets'} of grain.` : ''} You will have to rebuild when the water goes down. Is there a safer place?`,
+    12: `The flood washes away ${which}.${lost ? ` Stored grain lost: ${lost}.` : ''} You will have to rebuild.`,
+  };
 };
 export const FLOODS = ['normal', 'high', 'low'];
 
@@ -127,7 +148,7 @@ export const IDEA = {
     12: 'Your village can manage one big project before the next flood, and you cannot know what that flood will be. Choose what you think matters most.',
   },
   options: [
-    { id: 'ditch', label: 'Dig a ditch', note: 'Lead water to 2 more fields', icon: 'ditch',
+    { id: 'ditch', label: 'Dig a ditch', note: 'Lead water to 4 more fields', icon: 'ditch',
       did: 'dug a ditch to lead river water to more fields', real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BC. Your village did it almost 2,000 years earlier!', fact: 'ditch' },
     { id: 'move', label: 'Move to high ground', note: 'Keep huts and grain above any flood', icon: 'hill',
       did: 'moved every hut to high ground', real: 'Later towns in the delta were built on natural high places. In the flood they looked like islands.', fact: 'high' },

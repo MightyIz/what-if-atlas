@@ -15,6 +15,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Every change that Iz can see gets a new version, and changelog entries are in plain words. (2026-12-27)
 - The version sits at the top left of the main screen. (2026-12-27)
 - Maps use real geography, drawn as cartoon terrain. (2026-12-27)
+- Building houses, the flood, the mud and planting crops are played on a tile map in the style of Civilization Revolution. Keep every diagram and all the content, and cut from each diagram back to the map. (2026-12-27)
 - The repository stays private. (2026-12-27)
 - Design and test for iPhone and iPad: touch first, 44px targets. (2026-12-27)
 - Check every historical, geographic and scientific fact against a reliable source before it goes in the game, and record the source. The facts in `PLAN.md` have not been checked. (2026-12-27)
