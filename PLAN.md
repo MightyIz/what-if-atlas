@@ -4,7 +4,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 
 - **Decided** is what Iz said.
 - **Suggested** is what Claude proposed. Iz has seen these ideas but has not approved them.
-- **Open** still needs an answer.
+- **Open** lists the questions Iz was asked, and whether each is answered.
 
 ## Decided
 
@@ -20,6 +20,16 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Device | One shared device |
 | Sitting | About 20 minutes, maybe longer once everything works |
 | Money | Iz may want to monetize it at some point |
+| First build | The Nile, chapter 1 only: settle, farm the flood soil, do the experiment, compare the two timelines. Children try it before more is made (2026-12-27) |
+| Chapter 1 contents | The flood soil experiment, the two timelines, a short journal and Sage questions, at all four levels: ages 6, 8, 10 and 12. Place cards, the passport, the mystery and the other experiments wait for later (2026-12-27) |
+| Code | A fresh start. Small useful parts of Civ Iz, such as tap to update, can be copied in, but the two games never share code (2026-12-27) |
+| Art | Reuse the Wise Old Sage from Civ Iz as the host of the book. The Nile, its people and the maps are drawn new in Iz's cartoon studio (2026-12-27) |
+| Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
+| Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
+| Screens | iPhone and iPad, touch first (2026-12-27) |
+| Working rules | The rules in `CLAUDE.md` all apply, including checking every fact and keeping real children's details out (2026-12-27) |
+| Backup | GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas` (2026-12-27) |
+| Code organization | All code is clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big (2026-12-27) |
 
 The game is for ages 6 to 12.
 
@@ -41,7 +51,7 @@ Iz's starting idea was to teach geography and history together, perhaps with his
 
 ### First build
 
-The Nile came first in the suggestions, then Montgomery, so that Montgomery gets the care it deserves. The first build would have:
+Iz chose chapter 1 of the Nile as the first build (see Decided). Still suggested: Montgomery comes next, so that it gets the care it deserves, and the first build has:
 
 - a "Who's playing?" screen
 - chapter 1 of the Nile, with its experiment
@@ -133,11 +143,13 @@ A quick hands-on experiment unlocks each technology, and doing it well makes it 
 
 ## Open
 
-1. **What gets built first?** The Nile is suggested. Iz has not chosen.
-2. **Does it start from Civ Iz code?** Claude suggested building from it, and Iz answered "completely separate". That may mean a separate game that reuses useful code, or a fresh start. No code has been copied.
-3. **Does it reuse Civ Iz art?** The Sage and leaders such as Cleopatra are already drawn there.
-4. **Which experiments, levels and teaching ideas stay?**
-5. **Do the Civ Iz rules in `CLAUDE.md` carry over as they are?**
+All five questions were answered on 2026-12-27.
+
+1. **What gets built first?** Answered 2026-12-27: the Nile, chapter 1 only. See Decided.
+2. **Does it start from Civ Iz code?** Answered 2026-12-27: a fresh start that borrows small parts. See Decided.
+3. **Does it reuse Civ Iz art?** Answered 2026-12-27: only the Sage. See Decided.
+4. **Which experiments, levels and teaching ideas stay?** Answered 2026-12-27: a core set for chapter 1, with all four levels. The other ideas stay suggested for later. See Decided.
+5. **Do the Civ Iz rules in `CLAUDE.md` carry over as they are?** Answered 2026-12-27: yes, with iPad added. See Decided.
 
 ## Facts to check
 
