@@ -210,7 +210,8 @@ main { flex: 1; width: 100%; }
 
 /* ---- 8C FOOD BASKET ---- */
 .land.share { min-height: 300px; background: #f3cf7f; }                       /* shrinks to fit above the words, so nothing is covered */
-.sharing [data-spot] { cursor: grab; touch-action: none; }
+.sharing [data-spot] { cursor: grab; touch-action: none; outline: none; }
+.sharing.keys [data-spot]:focus-visible { stroke: #0a84ff; stroke-width: 7; }
 .sharing text { font-family: Grandstander, Andika, sans-serif; fill: var(--ink); }
 .film { animation: frames 1s infinite; }                       /* js/art/studio.js sets the time and the number of frames */
 .film.once { animation-iteration-count: 1; animation-fill-mode: both; }

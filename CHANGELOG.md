@@ -3,6 +3,13 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0008 (2026-12-28)
+
+- The Sage now explains how to share the food: touch the basket, drag food to a family, then let go.
+- A moving hand shows how to drag. It comes back if you need a reminder.
+- When the basket is empty and someone is still hungry, the game tells you to drag food from the store room.
+- Fixed the blue box that stayed around a family after a tap.
+
 ## v01.0007 (2026-12-27)
 
 - The farmers and the village child now match the Nile families, with bare feet.

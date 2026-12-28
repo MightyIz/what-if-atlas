@@ -75,8 +75,15 @@ const problems = [];
         await send('touchEnd');
       };
       const all = async () => await count('basket') + await count('store') + (await Promise.all((await page.locator('[aria-label^="Family"]').all()).map(async (_, i) => count(i)))).reduce((a, b) => a + b, 0);
+      if (!/drag/i.test(await page.locator('.words').textContent())) bad('the food screen does not say how to drag');
+      const hand = () => page.evaluate(() => { const h = document.querySelector('#s-hand'); return h && { x: Math.round(h.getBoundingClientRect().x), seen: +getComputedStyle(h).opacity }; });
+      await page.locator('#s-hand').waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
+      const looks = [await hand()]; if (process.env.MOTION) for (let i = 0; i < 6; i++) { await page.waitForTimeout(300); looks.push(await hand()); }
+      if (!looks.some(l => l?.seen > .9)) bad('the hand that shows how to drag cannot be seen');
+      if (process.env.MOTION && new Set(looks.map(l => l?.x)).size < 3) bad('the hand that shows how to drag does not move');
       const total = await all(), had = await count('basket');
       if (had) { await drag('basket', 0, 'drag-food' + y); if (await count(0) !== 1 || await count('basket') !== had - 1) bad('dragging food to a family did not work'); }
+      if (had && await page.locator('#s-hand').count()) bad('the hand stayed after food was moved');
       if (had > 2) {
         await drag('basket', 0); await drag('basket', 0); if (await count(0) !== 2) bad('a full family took more food');
         const s = await count('store'); await drag(0, 'store'); if (await count(0) !== 1 || await count('store') !== s + 1) bad('food could not be taken back from a family');
@@ -84,6 +91,7 @@ const problems = [];
       }
       if (await page.locator('.ghost').count()) bad('food was left in the air');
       for (let i = 0; i < 40 && await page.locator('.acts .big:disabled').count(); i++) await page.locator(`[data-spot="${await count('basket') ? 'basket' : 'store'}"]`).click();
+      if (await page.evaluate(() => !!document.activeElement?.dataset?.spot)) bad('a tap left a focus box behind');
       if (await all() !== total) bad('food was lost or made while sharing');
       await look('shared' + y); await big(); await page.locator('.sharing').waitFor({ state: 'detached' });
     };

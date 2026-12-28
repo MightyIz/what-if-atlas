@@ -200,7 +200,7 @@ async function share(s, { basket, store }) {
   const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big', type: 'button' });
   const show = extra => {
     const k = scene.hungry(), stuck = scene.outOfFood();
-    note.textContent = (extra ? s.t(extra) + ' ' : '') + (k && stuck ? 'All the food is gone.' : k ? `Hungry families: ${k}` : scene.left() ? 'Everyone is fed!' : 'Everyone is fed, and the rest is stored!');
+    note.textContent = (extra ? s.t(extra) + ' ' : '') + (k && stuck ? 'All the food is gone.' : k ? `Hungry families: ${k}${scene.left() ? '' : '. Drag food from the store room!'}` : scene.left() ? 'Everyone is fed! Drag the rest to the store room, or tap the button.' : 'Everyone is fed, and the rest is stored!');
     go.textContent = !k && scene.left() ? 'Store the rest' : 'Done sharing';
     go.disabled = k > 0 && !stuck;
   };
