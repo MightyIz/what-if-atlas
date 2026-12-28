@@ -1,7 +1,7 @@
 /* The What If Atlas: all styles.
  * TAG: STYLE
  * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP, 7B FULL-SCREEN MAP,
- * 8 VALLEY, 8B PLAYABLE MAP, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE */
+ * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE */
 
 /* ---- 1 BASICS ---- */
 :root { color-scheme: light; --ink: #1b1b1b; --river: #17588c; --deep: #0f3f66; --page: #fff8e3; --wheat: #ffc93c; --clay: #d8483e; --leaf: #7cc04b; --line: 4px solid var(--ink); --round: 18px; }
@@ -157,6 +157,23 @@ main { flex: 1; width: 100%; }
 .scene { position: relative; max-width: 900px; }
 .valley { display: block; width: 100%; max-height: 66dvh; border: 5px solid var(--ink); border-radius: var(--round); background: #a5dcf2; }
 .when { position: absolute; right: 14px; top: 14px; z-index: 1; padding: 6px 14px; background: var(--page); border: 3px solid var(--ink); border-radius: 30px; font-size: 18px; font-weight: 800; }
+.flow { animation: flow 2.4s linear infinite; }
+.flow.slow { animation-duration: 4.5s; animation-direction: reverse; }
+@keyframes flow { to { transform: translateX(120px); } }
+.drift { animation: drift-by 9s linear infinite; }
+@keyframes drift-by { from { transform: translateX(-160px); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(240px); opacity: 0; } }
+.bob { animation: bob 5s ease-in-out infinite alternate; }
+.bob.later { animation-duration: 3.8s; animation-delay: -2s; }
+@keyframes bob { from { transform: translateX(-6px); } to { transform: translateX(44px); } }
+.rock { animation: rock 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes rock { from { transform: translateY(3px) rotate(-5deg); } to { transform: translateY(-6px) rotate(5deg); } }
+.sway { animation: sway 1.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.splash { opacity: 0; transition: opacity .3s; }
+.moving .splash { opacity: 1; }
+.leap { animation: leap .7s ease-out infinite; }
+@keyframes leap { from { transform: translateY(14px); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
+.moving .flow { animation-duration: 1.1s; }
 .cloud { animation: drift 14s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translateX(90px); } }
 .grow { animation: grow 1.3s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
@@ -177,6 +194,9 @@ main { flex: 1; width: 100%; }
 .mark.full { fill: none; }
 .hit { fill: transparent; cursor: pointer; }
 .hit:focus-visible { outline: none; stroke: #0a84ff; stroke-width: 7; stroke-dasharray: none; }
+.grab { cursor: grab; touch-action: none; }
+.ghost, .aim { pointer-events: none; }
+.aim { fill: #ffc93c80; stroke: var(--wheat); stroke-width: 8; }
 .drop { animation: drop .45s cubic-bezier(.3, 1.5, .5, 1); }
 .float { animation: float 1.3s ease-out forwards; pointer-events: none; }
 .float text { font: 800 36px Grandstander, sans-serif; fill: #fff; stroke: var(--ink); stroke-width: 7; paint-order: stroke; }
@@ -187,6 +207,19 @@ main { flex: 1; width: 100%; }
 @keyframes float { 70% { opacity: 1; } to { transform: translateY(-70px); opacity: 0; } }
 .places b, .places small { display: block; font-size: 17px; line-height: 1.25; }
 .places small { font-size: 15px; }
+
+/* ---- 8C FOOD BASKET ---- */
+.land.share { min-height: 300px; background: #f3cf7f; }                       /* shrinks to fit above the words, so nothing is covered */
+.sharing [data-spot] { cursor: grab; touch-action: none; }
+.sharing text { font-family: Grandstander, Andika, sans-serif; fill: var(--ink); }
+.film { animation: frames 1s infinite; }                       /* js/art/studio.js sets the time and the number of frames */
+.film.once { animation-iteration-count: 1; animation-fill-mode: both; }
+@keyframes frames { to { transform: translateX(var(--to)); } }
+.arrive { animation: arrive 1.2s linear; }
+@keyframes arrive { from { transform: translateX(-46px); opacity: 0; } }
+.waiting { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
+.waiting svg { flex: 0 1 112px; height: 96px; opacity: .35; transform: scale(.86); transform-origin: 50% 100%; transition: .25s; }
+.waiting .in { opacity: 1; transform: none; }
 
 /* ---- 9 POTS ---- */
 .pots { display: flex; justify-content: center; gap: 10px; max-width: 760px; }

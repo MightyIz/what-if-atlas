@@ -3,6 +3,34 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0007 (2026-12-27)
+
+- The farmers and the village child now match the Nile families, with bare feet.
+- The farmer woman's hoe is now all wood.
+
+## v01.0006 (2026-12-27)
+
+- New art from Iz's cartoon studio! Six Nile families, two farmers and a village child, all moving.
+- Hungry families hold their tummies, and jump for joy when they are fed.
+- A new food basket that wobbles, new wheat bundles, and a fish that flops when you pick it up.
+- The store room shows if it is empty, half full or full, and bounces when food goes in.
+- The basket stands in the middle with the store room beside it, so everything is bigger.
+- Farmers work in the fields and cheer when the wheat is tall.
+
+## v01.0005 (2026-12-27)
+
+- People! Every hut has its own family, and farmers work in the fields. New families walk in when you welcome them.
+- A big food basket at harvest time. Drag each piece of food to a hungry family or into the store room.
+- Changed your mind? Take food back from a family or the store room and put it somewhere else.
+- In a bad year, take food out of the store room to feed everyone.
+- The river is alive in the side view: rolling waves, splashes, drifting mud, a duck and swaying reeds.
+- Wheat is now counted in bundles, so it matches what comes out of the basket.
+
+## v01.0004 (2026-12-27)
+
+- Changed your mind? Drag a new hut to another spot on the map. The tile lights up where it will land.
+- Let go somewhere a hut can't stand, and it goes back to where it was.
+
 ## v01.0003 (2026-12-27)
 
 - Choosing where to live is now one big map that fills the screen, with the town names on it.

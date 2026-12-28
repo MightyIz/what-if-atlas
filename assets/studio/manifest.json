@@ -1,0 +1,691 @@
+{
+ "game": "The What If Atlas",
+ "made": "2026-12-27",
+ "studio": "1.18.0",
+ "graphics": [
+  {
+   "name": "Store room, empty",
+   "key": "store_room_empty",
+   "kind": "building",
+   "about": "An empty open-front reed and mud store hut with a thatched roof and an empty woven-basket grain pit.",
+   "folder": "building/store_room_empty",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 74,
+    "y": 65,
+    "w": 364,
+    "h": 403
+   },
+   "sheet": {
+    "w": 5096,
+    "h": 806
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Store room, full",
+   "key": "store_room_full",
+   "kind": "building",
+   "about": "A full open-front reed and mud store hut with a thatched roof, its woven grain basket piled high with wheat bundles.",
+   "folder": "building/store_room_full",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 54,
+    "y": 33,
+    "w": 411,
+    "h": 435
+   },
+   "sheet": {
+    "w": 5754,
+    "h": 870
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 16,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Store room, half full",
+   "key": "store_room_half_full",
+   "kind": "building",
+   "about": "An open-front reed and mud store hut with a thatched roof and a woven basket grain pit holding three wheat bundles, which bounces when a new bundle drops in.",
+   "folder": "building/store_room_half_full",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 54,
+    "y": 94,
+    "w": 368,
+    "h": 384
+   },
+   "sheet": {
+    "w": 5152,
+    "h": 768
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Farmer man",
+   "key": "farmer_man",
+   "kind": "character",
+   "about": "A cheerful barefoot farmer with brown skin and a short dark beard, in a linen kilt, holding a flint sickle. Matches the Nile families.",
+   "folder": "character/farmer_man",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 106,
+    "y": 49,
+    "w": 130,
+    "h": 248
+   },
+   "sheet": {
+    "w": 1560,
+    "h": 992
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "work",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 10,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Farmer woman",
+   "key": "farmer_woman",
+   "kind": "character",
+   "about": "A cheerful barefoot farmer woman with brown skin and a dark bun, in a cream linen dress, holding an all-wood hoe. Matches the Nile families.",
+   "folder": "character/farmer_woman",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 96,
+    "y": 33,
+    "w": 178,
+    "h": 269
+   },
+   "sheet": {
+    "w": 2136,
+    "h": 1076
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "work",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 10,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile family 1",
+   "key": "nile_family_1",
+   "kind": "character",
+   "about": "A Nile family of three in cream linen and bare feet, shown from the side: a father with a short beard, a mother with braids and a child with a side tuft.",
+   "folder": "character/nile_family_1",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 49,
+    "y": 24,
+    "w": 245,
+    "h": 273
+   },
+   "sheet": {
+    "w": 2940,
+    "h": 1092
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile family 2",
+   "key": "nile_family_2",
+   "kind": "character",
+   "about": "A Nile family seen from the side: a grandmother in a light blue headscarf and robe, and a bearded father carrying a baby in an orange sling, all barefoot in light blue clothes.",
+   "folder": "character/nile_family_2",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 56,
+    "y": 19,
+    "w": 213,
+    "h": 278
+   },
+   "sheet": {
+    "w": 2556,
+    "h": 1112
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile family 3",
+   "key": "nile_family_3",
+   "kind": "character",
+   "about": "A Nile family of four in peach linen, barefoot and seen from the side: father, mother and two girls, with bundles they carry when walking.",
+   "folder": "character/nile_family_3",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 31,
+    "y": 16,
+    "w": 266,
+    "h": 281
+   },
+   "sheet": {
+    "w": 3192,
+    "h": 1124
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile family 4",
+   "key": "nile_family_4",
+   "kind": "character",
+   "about": "A barefoot Nile family in light green linen, seen from the side: a white-bearded grandfather leaning on a wooden stick, a mother with long braids, and a small boy.",
+   "folder": "character/nile_family_4",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 49,
+    "y": 27,
+    "w": 245,
+    "h": 270
+   },
+   "sheet": {
+    "w": 2940,
+    "h": 1080
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile family 5",
+   "key": "nile_family_5",
+   "kind": "character",
+   "about": "The Nile family of four in sunny yellow clothes and bare feet: a bearded father, a mother with a bun, and twin toddlers, seen from the side.",
+   "folder": "character/nile_family_5",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 35,
+    "y": 24,
+    "w": 271,
+    "h": 274
+   },
+   "sheet": {
+    "w": 3252,
+    "h": 1096
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile family 6",
+   "key": "nile_family_6",
+   "kind": "character",
+   "about": "A barefoot Nile family of three in light purple clothes, seen from the side: a young father, a young mother with braids and a teenager.",
+   "folder": "character/nile_family_6",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 49,
+    "y": 24,
+    "w": 255,
+    "h": 273
+   },
+   "sheet": {
+    "w": 3060,
+    "h": 1092
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Village child",
+   "key": "village_child",
+   "kind": "character",
+   "about": "A cheerful barefoot village child with brown skin and a dark bowl haircut, in a linen tunic with a rope belt. Matches the Nile families.",
+   "folder": "character/village_child",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 108,
+    "y": 46,
+    "w": 117,
+    "h": 251
+   },
+   "sheet": {
+    "w": 1170,
+    "h": 1004
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "run",
+     "frames": 8,
+     "fps": 14,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 10,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Fish",
+   "key": "fish",
+   "kind": "item",
+   "about": "A cheerful striped Nile tilapia with a big window-eyed head that wags its tail at rest and flops around on the ground.",
+   "folder": "item/fish",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "cell": {
+    "x": 60,
+    "y": 200,
+    "w": 413,
+    "h": 288
+   },
+   "sheet": {
+    "w": 5782,
+    "h": 576
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "flop",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Wheat bundle",
+   "key": "wheat_bundle",
+   "kind": "item",
+   "about": "A golden wheat bundle tied with a red cord, with swaying grain heads.",
+   "folder": "item/wheat_bundle",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "cell": {
+    "x": 119,
+    "y": 77,
+    "w": 274,
+    "h": 391
+   },
+   "sheet": {
+    "w": 3836,
+    "h": 782
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Food basket",
+   "key": "food_basket",
+   "kind": "prop",
+   "about": "A big, wide, empty woven reed basket with a separate front wall so food can sit inside.",
+   "folder": "prop/food_basket",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 56,
+    "y": 219,
+    "w": 403,
+    "h": 253
+   },
+   "sheet": {
+    "w": 6448,
+    "h": 506
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "wobble",
+     "frames": 16,
+     "fps": 16,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Food basket front",
+   "key": "food_basket_front",
+   "kind": "prop",
+   "about": "Only the front wall of the food basket, drawn over the food inside it.",
+   "folder": "prop/food_basket_front",
+   "frameSize": 512,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "cell": {
+    "x": 56,
+    "y": 219,
+    "w": 403,
+    "h": 253
+   },
+   "sheet": {
+    "w": 6448,
+    "h": 506
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "wobble",
+     "frames": 16,
+     "fps": 16,
+     "loop": false
+    }
+   ]
+  }
+ ]
+}

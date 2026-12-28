@@ -3,6 +3,7 @@
 import { $, h, toast } from './core/dom.js';
 import { startUpdates } from './core/update.js';
 import { loadPeople } from './art/people.js';
+import { loadStudio } from './art/studio.js';
 import { loadMaps } from './art/map.js';
 import { icon } from './art/icons.js';
 import * as store from './core/store.js';
@@ -40,7 +41,7 @@ $('home').onclick = () => { showWho(); toast('Saved. Come back any time.'); };
 $('voice').onclick = () => { voice.setReading(!voice.isReading()); if (voice.isReading()) document.querySelector('.hear')?.click(); };
 voice.onChange(paintVoice); paintVoice();
 
-Promise.all([loadPeople(), loadMaps()]).then(() => {
+Promise.all([loadPeople(), loadStudio(), loadMaps()]).then(() => {
   // After an update the page reloads, so go straight back to the game that was open
   const ids = store.flag.get('playing');
   if (ids?.every(store.player) && store.game(ids)) play(ids); else showTitle();
