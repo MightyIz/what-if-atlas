@@ -22,6 +22,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Food is shared by dragging each piece out of a big basket to a family or the store room. (2026-12-27)
 - The side view of the flood has a moving river. (2026-12-27)
 - New graphics are requested from Iz's cartoon studio with a list Iz can copy and paste. (2026-12-27)
+- Replay value comes from endings to collect, shown in the journal, and floods that change from game to game. (2026-12-28)
 - The repository stays private. (2026-12-27)
 - Design and test for iPhone and iPad: touch first, 44px targets. (2026-12-27)
 - Check every historical, geographic and scientific fact against a reliable source before it goes in the game, and record the source. The facts in `PLAN.md` have not been checked. (2026-12-27)

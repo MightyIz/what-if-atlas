@@ -3,6 +3,13 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0009 (2026-12-28)
+
+- Endings to collect! Your village can turn into 8 different places, depending on what you choose and what the river does.
+- Your journal shows the endings you have found, and a What If clue for each one you have not.
+- The floods are a surprise in every game, so the same plan won't always work.
+- At the end, the Sage gives you a clue for another ending to try.
+
 ## v01.0008 (2026-12-28)
 
 - The Sage now explains how to share the food: touch the basket, drag food to a family, then let go.

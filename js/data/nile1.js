@@ -104,6 +104,8 @@ export const YEAR = {
     2: { 6: 'A new year! How high will the river go this time?', 8: 'A new year begins. No two floods are the same. How high this time?', 10: 'Year two. Every flood is different, and your village has to live with whatever comes.' },
     3: { 6: 'One more year. Here comes the river!', 8: 'The third year. Did you save some food? Here comes the river.', 10: 'The third and last year of this chapter. Your choices so far are about to be tested.' },
   },
+  /** Year 1 for someone who has played before. */
+  again: { 6: 'Summer is here again! But the river has a surprise. It will not do the same as last time!', 8: 'It is summer, the flood season. Last time does not tell you what comes now, because the floods are a surprise in every game!', 10: 'Summer: the flood season. The floods are different in every game, so last time’s plan may not work.', 12: 'The flood season. Expect different floods from last time.' },
   flood: {
     normal: { 6: 'The water is just right! It covers the low fields.', 8: 'A good flood! The water covers the lower fields, but not the high ones.', 10: 'A good flood: high enough to water the lower fields, and low enough to be safe.' },
     high: { 6: 'Whoa! The water is very high! It covers everything!', 8: 'A huge flood! The water covers every field, and keeps rising.', 10: 'A very high flood. Every field is under water. That means plenty of mud, and plenty of danger.' },
@@ -140,7 +142,8 @@ export const WASHED = (huts, all, lost) => {
     12: `The flood washes away ${which}.${lost ? ` Stored grain lost: ${lost}.` : ''} You will have to rebuild.`,
   };
 };
-export const FLOODS = ['normal', 'high', 'low'];
+/** How to say each flood in the story of a game. */
+export const FLOODS = { normal: 'a good flood', high: 'a very high flood', low: 'a low flood' };
 
 // --- THE BIG IDEA: the change to history --------------------------------------------------
 export const IDEA = {
@@ -158,6 +161,40 @@ export const IDEA = {
     { id: 'trade', label: 'Share with neighbors', note: 'Give 3 bundles of wheat now. They help you if you go hungry', icon: 'share',
       did: 'made friends with the next village by sharing food', real: 'Over many years, villages along the Nile grew more connected. In about 3150 BC, Egypt became one country under one king.', fact: 'king' },
   ],
+};
+
+// --- THE ENDINGS TO COLLECT ------------------------------------------------------------------
+// js/chapter/endings.js decides which one a village earns. `clue` is shown until it is found, and `real` after.
+export const ENDINGS = {
+  hill: { name: 'Hilltop Village', clue: 'What if every hut stands on a hill when a very high flood comes?', fact: 'high',
+    say: { 6: 'Your village is up high, safe and dry. The river cannot reach you!', 8: 'Your whole village stands on the hills. The river can rise as high as it likes, and your huts stay dry.' },
+    real: 'In the delta, towns stood on natural high places. During a flood they looked like islands.' },
+  town: { name: 'Big River Town', clue: 'What if you welcome new families until you have 6?', fact: 'surplus',
+    say: { 6: 'Wow, so many families! Your village is a town now!', 8: 'Six families live here now! You used your extra food to grow, and your village became a town.' },
+    real: 'Spare food let some people do other jobs, such as making things and leading. That helped towns grow.' },
+  store: { name: 'The Great Storehouse', clue: 'What if you save at least 12 pieces of food?', fact: 'faiyum',
+    say: { 6: 'Look at all that food! Nobody will be hungry for a long time.', 8: 'Your store room is full to the top. Your village is ready for a bad year.' },
+    real: 'Farmers by the Faiyum lake kept wheat and barley in pits lined with basketwork.' },
+  green: { name: 'Village of Green Fields', clue: 'What if you dig a ditch to bring water to your fields?', fact: 'ditch',
+    say: { 6: 'Your ditch brings water to the fields. Everything is green!', 8: 'Your ditch leads river water to your fields. People will copy your clever idea!' },
+    real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BC. Some experts think it shows a ceremony.' },
+  friends: { name: 'Friends of the River', clue: 'What if you share food with your neighbors?', fact: 'king',
+    say: { 6: 'You shared, and you made friends! Two villages can help each other.', 8: 'You shared your food and made friends with the next village. Now you can help each other in hard years.' },
+    real: 'In about 3150 BC, Egypt became one country under one king.' },
+  again: { name: 'The Village That Came Back', clue: 'What if you build by the water, and build again after each flood?', fact: 'badfloods',
+    say: { 6: 'Splash! The water took your huts, but you built them again. You never gave up!', 8: 'The flood washed away hut after hut, and you built them all again. Your village never gives up!' },
+    real: 'Very high floods could wreck villages.' },
+  desert: { name: 'Village at the Desert Edge', clue: 'What if most of your huts are far out in the desert?', fact: 'desert',
+    say: { 6: 'You live far from the river, in the warm sand. It is a long walk to the fields!', 8: 'Your village stays far from the floods. The walk is long and the fields are fewer, but your huts are dry.' },
+    real: 'The desert used to get more rain. When the rains faded, people moved toward the Nile.' },
+  hungry: { name: 'The Hungry Years', clue: 'What if the river stays low and there is not enough food saved?', fact: 'badfloods',
+    say: { 6: 'The river was hard on you, and some friends had to leave. You were brave! Try a new plan next time.', 8: 'Food ran out, and some families had to leave. The ones who stayed were brave. What would you do differently?' },
+    real: 'Low floods left fields dry and could bring hunger. That is why saving grain mattered.' },
+};
+/** The Sage's last words. */
+export const END = {
+  done: { 6: 'You did it! You know the secret of the Nile: the mud!', 8: 'Well done! You found the secret of the Nile: a river that brings its own rich soil.' },
+  more: 'There are more endings to find.', all: 'And you have found every ending. You know this river better than anyone!',
 };
 
 // --- 6. TWO TIMELINES ---------------------------------------------------------------------
