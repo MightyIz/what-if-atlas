@@ -68,6 +68,7 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Add or change an ending:** the rule in `js/chapter/endings.js`, the words in `ENDINGS` in `js/data/nile1.js`, and the picture in `js/art/endings.js`.
 - **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
+- **Change the practice year:** `LEARN` (one step at a time) and `HOWTO` (the ? card) in `js/data/nile20.js`. The steps run in `plan` in `js/chapter/nile20.js`.
 - **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
 
 ## Publishing

@@ -3,6 +3,11 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0014", "date": "2026-12-29", "notes": [
+    "New to 20 Years on the Nile? Play a short practice year first. The Sage shows you each step, and nothing in it counts.",
+    "A ? button on the map shows how to play whenever you need it. You can play the practice year from there, too, and your game stays just as it was.",
+    "When the Sage tells you to tap a town, a moving hand now points to it.",
+  ] },
   { "v": "v01.0013", "date": "2026-12-29", "notes": [
     "How do you say Khufu? KOO-foo! The first time a name, a hard word or an Egyptian word comes up, the game shows how to say it.",
     "Underlined words can be tapped. Each one opens a page that says it out loud and tells you what it is.",

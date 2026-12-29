@@ -66,7 +66,7 @@ const problems = [];
         const box = e => e.getBoundingClientRect(), shown = e => e.offsetParent !== null || e.classList.contains('hit');
         const small = [...document.querySelectorAll('button:not(.w), textarea, summary, .hit')].filter(shown).map(e => [e, box(e)]).filter(([, b]) => b.width && (b.width < 43.5 || b.height < 43.5)).map(([e, b]) => `${e.className.baseVal ?? e.className} ${e.textContent.slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
         const map = document.querySelector('.egypt'), panel = document.querySelector('.panel'), p = panel && box(panel), plan = !!document.querySelector('.nile20.open') && !document.querySelector('.head')?.childElementCount;
-        const covered = plan ? [...document.querySelectorAll('.nile20 .hit')].filter(e => { const b = box(e); return b.left < -1 || b.right > innerWidth + 1 || (b.bottom > p.top + 3 && b.right > p.left && b.left < p.right) || b.top < box(document.querySelector('.hud')).top; }).map(e => e.dataset.place) : [];
+        const covered = plan && !document.querySelector('.learning') ? [...document.querySelectorAll('.nile20 .hit')].filter(e => { const b = box(e); return b.left < -1 || b.right > innerWidth + 1 || (b.bottom > p.top + 3 && b.right > p.left && b.left < p.right) || b.top < box(document.querySelector('.hud')).top; }).map(e => e.dataset.place) : [];
         return { odd: document.body.innerText.match(/.{0,20}(\[object|undefined|NaN|\bnull\b|\{\w+\}).{0,20}/)?.[0], wide: document.documentElement.scrollWidth - innerWidth, small, covered, scrolls: map && document.documentElement.scrollHeight - innerHeight > 1 };
       });
       if (r.odd) bad(`${name}: broken text: ${r.odd}`);
@@ -92,6 +92,21 @@ const problems = [];
       await look('sail'); const north = /north/.test(await page.locator('.words').textContent());
       await page.locator(`.acts [data-id="${north ? 'up' : 'down'}"]`).click(); await page.locator(`.acts [data-id="${north ? 'down' : 'up'}"]`).click(); await big();
     };
+    /** The practice year, with a few wrong turns on the way. */
+    const learn = async () => {
+      const tap = s => page.locator(s).last().click({ force: true }),   // force: the button to tap next never stops moving
+         told = async (re, name) => { await page.waitForFunction(r => new RegExp(r).test(document.querySelector('.words').textContent), re); await look('learn-' + name); };
+      await told('Egypt', 'look'); await big(); await told('Tap Memphis', 'tap');
+      await place('abydos'); await place('edfu'); await place('pyramid'); await told('Tap Memphis', 'still');
+      await place('memphis'); await told('Tap Bakery', 'bakery'); if (await page.locator('.town button:enabled').count() !== 1) bad('practice: more than one button works');
+      await tap('.shut'); await told('Memphis again', 'again'); await place('memphis'); await told('Tap Bakery', 'back');
+      await tap('[data-make=bakery]'); await told('Tap Brewery', 'brewery'); await tap('[data-make=brewery]'); await told('4 builders', 'builders');
+      for (let i = 0; i < 4; i++) await page.locator('.step').nth(1).click({ force: true });
+      await told('Tap Done', 'done'); await tap('.town .big'); await told('Abydos', 'drag');
+      await drag('memphis', 'abydos'); await told('Abydos', 'wrong-way'); await drag('abydos', 'memphis'); await told('[Tt]ap the grain', 'grain');
+      await tap('.shut'); await told('Abydos', 'closed'); await drag('abydos', 'memphis'); await tap('.acts [data-id=grain]');
+      await told('Tap Finish', 'finish'); await tap('.acts .big'); await told('4 stones', 'end'); await big();
+    };
     const ready = () => page.locator('.acts .big', { hasText: 'Finish year' }).waitFor();
     let boats = 0;
     const act = async a => {
@@ -113,7 +128,8 @@ const problems = [];
       await page.goto(base); await page.getByText('Open the book').click(); await page.locator('.add').click();
       await page.locator('#pname').fill('Tester'); await page.locator(`[data-level="${t.level}"]`).click(); await page.getByText('Join the game').click();
       await page.locator('[data-player]').click(); await look('pages'); await page.locator('[data-page=nile20] .big').click();
-      await look('intro'); await big(); await big();
+      await look('intro'); await big(); await big(); await look('ask');
+      if (t.level % 4 === 2) { await page.locator('[data-id=learn]').click(); await learn(); } else await page.locator('[data-id=skip]').click();
       for (let y = 1; y <= Math.min(20, process.env.YEARS || 20); y++) {
         await page.locator('.nile20').waitFor(); await page.locator('.acts button').first().waitFor(); if (y < 3) await look('flood'); 
         if ((await game()).year !== y) bad(`expected year ${y}`);
@@ -122,6 +138,10 @@ const problems = [];
           await page.waitForTimeout(process.env.MOTION ? 200 : 30);
         }
         await ready(); if (y < 4 || y % 6 === 0) await look('plan' + y);
+        if (y === 1 && t.level === 8) {                                              // practice from the ? button leaves the game as it was
+          const was = JSON.stringify(await game()); await page.locator('.help').click(); await look('howto'); await page.locator('.acts .big').click(); await learn(); await ready();
+          if (JSON.stringify(await game()) !== was) bad('the practice year changed the real game');
+        }
         if (y === 1) {                                                               // cards swap and close, and Undo takes a choice back
           await place('pyramid'); await look('pyramid'); await page.locator('.shut').click(); await ready();
           await place('edfu'); await look('site'); await page.locator('.shut').click(); await ready();

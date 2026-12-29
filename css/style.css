@@ -378,6 +378,13 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .town > .two { position: sticky; bottom: -12px; margin: 0 -4px -12px; padding: 8px 4px 14px; background: var(--page); }
 .scene svg { display: block; height: clamp(58px, 17vh - 62px, 130px); max-width: 100%; margin: 0 auto 4px; }
 .fed .icon { display: inline-block; width: 24px; height: 24px; margin: -4px 4px -4px 0; }
+.help { position: absolute; top: calc(100% + 6px); right: 0; width: 44px; height: 44px; padding: 0; border: 4px solid var(--ink); border-radius: 50%; background: var(--wheat); font: 800 24px/1 Grandstander, sans-serif; color: var(--ink); pointer-events: auto; }
+.learning .words button, .learning .head h2 button { pointer-events: none; text-decoration: none; }
+@media (max-width: 420px) { .years .head h2 { font-size: 22px; } }
+.howto li { font-size: 16px; line-height: 1.3; }
+.point:not(:disabled) { outline: 5px solid var(--wheat); outline-offset: 2px; background: #fff6cf; animation: point .9s ease-in-out infinite alternate; }
+.big.point:not(:disabled) { outline-color: #fff; background: var(--wheat); }
+@keyframes point { to { transform: scale(1.04); outline-offset: 6px; } }
 .two { display: flex; gap: 10px; }
 .undo { min-height: 56px; min-width: 84px; border: var(--line); border-radius: var(--round); background: #fff; font-weight: 700; }
 .undo:disabled { opacity: .45; }

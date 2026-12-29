@@ -15,6 +15,35 @@ export const INTRO = [
     10: 'You have 20 years. The Greek writer Herodotus was told that the real pyramid took 20 years. Every builder needs bread and beer, and every builder is one person who is not growing food.',
     12: 'You have 20 years, the time Herodotus was told the real one took. Builders eat but do not farm, so balance is everything. I will not give you tips, so watch your numbers.' },
 ];
+// --- Learning to play: a practice year, one thing at a time. `do` is what the player has to do next -------------------
+export const LEARN = {
+  ask: { 6: 'Do you want to practice first? I will show you how to play!', 8: 'Would you like a quick practice year first? I will show you what to do, one step at a time.' },
+  again: { 6: 'Tap Memphis again!', 8: 'Tap Memphis again to carry on.' },
+  steps: [
+    { do: 'next', say: { 6: 'This is your Egypt! Next to each town you see its people and its grain. Everyone eats 1 grain a year.', 8: 'This is your Egypt. Next to each town you see how many people live there, and how much grain they have. Everyone eats 1 grain a year.' } },
+    { do: 'tap', say: { 6: 'We need builders for the pyramid. Tap Memphis!', 8: 'The pyramid needs builders, and they live in Memphis. Tap Memphis!' } },
+    { do: 'bakery', town: true, say: { 6: 'Builders need bread. Tap Bakery!', 8: 'Builders need bread first. Tap Bakery to build one. It costs 4 grain.' } },
+    { do: 'brewery', town: true, say: { 6: 'They drink beer too. Tap Brewery!', 8: 'They are paid in beer, too. Tap Brewery. Now you can feed 4 builders.' } },
+    { do: 'worker', times: 4, town: true, say: { 6: 'Now tap + until you have 4 builders!', 8: 'Tap + until you have 4 builders. Each one stops farming, so keep some farmers for food.' } },
+    { do: 'close', town: true, say: { 6: 'Great! Tap Done.', 8: 'You have 4 builders with bread and beer. Tap Done.' } },
+    { do: 'drag', from: 'abydos', to: 'memphis', say: { 6: 'Memphis needs more grain. Put your finger on Abydos, drag to Memphis, and let go!', 8: 'Fewer farmers means less grain. Abydos has plenty! Touch Abydos, drag to Memphis, then let go.' } },
+    { do: 'grain', say: { 6: 'Tap the grain to put it on the boat!', 8: 'Choose what the boat carries. Tap the grain.' } },
+    { do: 'finish', say: { 6: 'You are ready! Tap Finish the year.', 8: 'That is all you need for one year. Tap Finish the year, and watch the pyramid.' } },
+  ],
+  end: { 6: 'You did it! Your builders put 4 stones on the pyramid. Now play for real!', 8: 'Your 4 builders added 4 stones, and everyone had food. Do that every year, a little bigger each time. Practice does not count, so nothing in your real game has changed.' },
+};
+/** The How to play card: [picture, words]. */
+export const HOWTO = {
+  say: { 6: 'Finish the pyramid in 20 years!', 8: 'Finish the pyramid within 20 years, and keep everyone fed.' },
+  rows: [
+    ['basket', { 6: 'Farmers grow grain. Everyone eats 1 a year.', 8: 'Farmers grow grain. Every person eats 1 grain a year.' }],
+    ['bread', { 6: 'Tap Memphis. Build a bakery and a brewery.', 8: 'Tap Memphis to build. One bakery and one brewery feed 4 builders.' }],
+    ['builder', { 6: 'Tap + to get more builders.', 8: 'Tap + to turn farmers into builders, and − to turn them back.' }],
+    ['boat', { 6: 'Drag from town to town to send a boat.', 8: 'Drag from one town to another to send grain, people or granite.' }],
+    ['granite', { 6: 'Get 6 pink stones from Elephantine.', 8: 'The top half needs 6 loads of granite. Pick stonecutters in Elephantine, then ship it to Memphis.' }],
+    ['stone', { 6: 'Then finish the year!', 8: 'Finish the year, and your builders add stones.' }],
+  ],
+};
 export const PLACE_NOTES = {
   memphis: { 6: 'This is the king’s city. The builders live here.', 8: 'The king’s city. Its real name meant “white walls”. Builders live here, close to the pyramid.', fact: 'memphis' },
   abydos: { 6: 'This is a very old town with good fields.', 8: 'One of the oldest towns in Egypt, with good fields. A huge brewery stood here long before the pyramids!', fact: 'abydos' },

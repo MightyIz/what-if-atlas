@@ -123,9 +123,15 @@ export function nileBoard(g, on, room) {
   el.addEventListener('click', tap);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e); } });
 
-  /** A hand shows how to drag a boat from one town to another. */
+  /** A hand shows how to drag a boat from one town to another, or, with one town, where to tap. */
   function demo(from, to) {
     keys = [from, to];
+    if (!to) {
+      const [x, y] = at[from];
+      q('#n-demo').innerHTML = `<g transform="translate(${x} ${y + u(4)})"><g id="n-hand"><g transform="scale(${u(.5)})">${HAND}</g></g></g>`;
+      if (!calm()) q('#n-hand').animate([{ transform: `translateY(${u(12)}px)` }, { transform: 'none', offset: .5 }, { transform: `translateY(${u(12)}px)` }], { duration: 1100, iterations: Infinity, easing: 'ease-in-out' });
+      return;
+    }
     const [[x0, y0], [x1, y1]] = [at[from], at[to]], way = `M${x0} ${y0}L${x1} ${y1}`, s = u(.5);
     q('#n-demo').innerHTML = [[9, '#fff'], [4, INK]].map(([w, c]) => `<path d="${way}" fill="none" stroke="${c}" stroke-width="${u(w)}" stroke-linecap="round" stroke-dasharray="${u(1)} ${u(12)}"/>`).join('') + `<g id="n-hand" transform="translate(${(x0 + x1) / 2} ${(y0 + y1) / 2})"><g transform="translate(0 ${-u(8)})">${boatArt(goesNorth(from, to), 50)}</g><g transform="scale(${s})">${HAND}</g></g>`;
     if (calm()) return;

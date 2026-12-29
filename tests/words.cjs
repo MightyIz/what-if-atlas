@@ -17,7 +17,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   }
   if (forVoice('King Khufu') !== 'King Koofoo') problems.push('the reading voice does not get help with Khufu');
   // Names that need no help, or (Lehner) have no source for how they are said
-  const EASY = 'Red Blue White Great Sea Pyramid Year Years King Greek English Real Mark Lehner Big River Town Village Fields Friends Hungry Land Many Hilltop Storehouse Green Desert Edge Hill Little Stone Almost Hard Won What If Atlas That Came Back Towns Sage Wise Old I BC The'.split(' ');
+  const EASY = 'Red Blue White Great Sea Pyramid Year Years King Greek English Real Mark Lehner Big River Town Village Fields Friends Hungry Land Many Hilltop Storehouse Green Desert Edge Hill Little Stone Almost Hard Won What If Atlas That Came Back Towns Bakery Brewery Done Finish Sage Wise Old I BC The'.split(' ');
   const strings = []; const walk = x => { if (typeof x === 'string') strings.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
   walk({ ...await import('../js/data/nile1.js') }); walk({ ...await import('../js/data/nile20.js') });
   for (const t of strings) for (const p of split(t)) if (!p.id) for (const m of p.text.matchAll(/(?<=[a-z,] )[A-Z][a-z]+/g)) if (!EASY.includes(m[0])) problems.push(`the name ${m[0]} has no page: ${t.slice(0, 70)}`);
@@ -53,7 +53,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
       await look('khufu');
       await page.evaluate(() => { window.said = []; }); await page.locator('.sayit').tap(); await page.waitForTimeout(1700); if ((await page.evaluate(() => said))[0] !== 'Koofoo') bad('Say it did not say Khufu: ' + await page.evaluate(() => said));
       await shut();
-      await page.locator('.acts .big').tap(); await page.locator('.acts .big').tap(); await page.locator('.nile20').waitFor();
+      await page.locator('.acts .big').tap(); await page.locator('.acts .big').tap(); await page.locator('[data-id=skip]').tap(); await page.locator('.nile20').waitFor();
       if ((await mine()).khufu !== 1) bad('Khufu was not kept in the book');
       // The book: found pages open, and the rest are question marks
       await page.waitForTimeout(100); await page.locator('#wordbook').tap(); if (await page.locator('#words .entry').count()) await page.getByText('All pages').tap();

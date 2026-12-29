@@ -3,6 +3,12 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0014 (2026-12-29)
+
+- New to 20 Years on the Nile? Play a short practice year first. The Sage shows you each step, and nothing in it counts.
+- A ? button on the map shows how to play whenever you need it. You can play the practice year from there, too, and your game stays just as it was.
+- When the Sage tells you to tap a town, a moving hand now points to it.
+
 ## v01.0013 (2026-12-29)
 
 - How do you say Khufu? KOO-foo! The first time a name, a hard word or an Egyptian word comes up, the game shows how to say it.

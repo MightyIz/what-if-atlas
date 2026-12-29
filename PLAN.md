@@ -80,6 +80,8 @@ v01.0010 (2026-12-29) added 20 Years on the Nile. These parts were Claude's choi
 - the Sage gives a tip for every step, except at level 12
 - the first boat each way asks whether the sail goes up or down, and year 4 has the damp sand test
 
+v01.0014 (2026-12-29): Iz asked for a small tutorial. It is a practice year in 20 Years on the Nile, offered before year 1 and from the ? button on the map. Nothing in it is saved. These parts were Claude's choices.
+
 ## Suggested
 
 ### The main idea
