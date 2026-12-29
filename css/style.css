@@ -1,7 +1,8 @@
 /* The What If Atlas: all styles.
  * TAG: STYLE
  * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP, 7B FULL-SCREEN MAP,
- * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE */
+ * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE,
+ * 13B ENDINGS, 14 PAGES OF THE BOOK, 15 20 YEARS ON THE NILE */
 
 /* ---- 1 BASICS ---- */
 :root { color-scheme: light; --ink: #1b1b1b; --river: #17588c; --deep: #0f3f66; --page: #fff8e3; --wheat: #ffc93c; --clay: #d8483e; --leaf: #7cc04b; --line: 4px solid var(--ink); --round: 18px; }
@@ -29,7 +30,7 @@ main { flex: 1; width: 100%; }
 #vdot { position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%; background: var(--wheat); border: 2px solid var(--ink); }
 #place { flex: 1; text-align: center; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 599px) { #place { visibility: hidden; } }
-#home { min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: #ffffff24; font-size: 15px; font-weight: 700; }
+#home { white-space: nowrap; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: #ffffff24; font-size: 15px; font-weight: 700; }
 #voice { width: 44px; height: 44px; padding: 7px; border: 0; border-radius: 12px; background: #ffffffd0; }
 #voice .icon { width: 30px; height: 30px; }
 
@@ -148,8 +149,8 @@ main { flex: 1; width: 100%; }
 .full .head:not(:empty) + .talk .hear { position: absolute; top: 13px; right: 66px; }
 .full .acts:not(:empty) { margin-top: 10px; }
 .head:not(:empty) { display: flex; align-items: center; justify-content: space-between; margin: -4px -6px 4px 0; }
-.head h2 { margin: 0; font-size: 26px; }
-.shut { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ebdfba; font-weight: 700; }
+.head h2 { margin: 0; padding-right: 54px; font-size: 26px; }
+.shut { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ebdfba; font-weight: 700; }
 .gift { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
 .gift .icon { width: 34px; height: 34px; }
 
@@ -268,7 +269,46 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 #toast { position: fixed; left: 50%; top: 64px; transform: translate(-50%, -130px); opacity: 0; max-width: calc(100% - 32px); padding: 12px 20px; background: var(--ink); color: #fff; border-radius: 14px; transition: .25s; pointer-events: none; z-index: 5; }
 #toast.on { transform: translate(-50%, 0); opacity: 1; }
 
+/* ---- 12A HARD WORDS AND THE ENCYCLOPEDIA ---- */
+.w { position: relative; display: inline; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline dotted 2px; text-underline-offset: 4px; cursor: pointer; }
+.w::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }   /* a full-size touch area around a small word */
+.label .w { pointer-events: auto; text-align: inherit; }
+.say { display: inline-block; line-height: 1.2; font-style: normal; font-weight: 700; font-size: .86em; color: #0d4f86; }
+.finale .say, .mine .say { color: inherit; }
+.head .say { font: 700 16px/1.2 Andika, sans-serif; }
+.acts { position: relative; z-index: 1; }
+.hear { z-index: 1; }
+@media (max-width: 599px) { .full .words { line-height: 1.28; } }
+[data-item] { cursor: pointer; }
+.hud .stats span { pointer-events: auto; }
+#wordbook { position: relative; flex: none; width: 44px; height: 44px; padding: 6px; border: 0; border-radius: 12px; background: #ffffffd0; color: var(--ink); }
+#wordbook .icon { display: block; width: 32px; height: 32px; }
+#wordbook > b { position: absolute; top: -4px; right: -5px; min-width: 21px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 12px; background: var(--wheat); font-size: 12px; line-height: 17px; text-align: center; }
+#wordbook.fresh { background: var(--wheat); animation: find .5s ease-out 2; }
+@keyframes find { 50% { transform: scale(1.18) rotate(-6deg); } }
+.letter { display: grid !important; place-items: center; font: 800 1.5em/1 Grandstander, sans-serif; color: var(--river); }
+.wtop { display: flex; align-items: center; justify-content: space-between; margin: -6px -6px 6px 0; }
+.wtop h1 { margin: 0; font-size: 30px; }
+.wtop .shut { margin-left: auto; }
+.entry { text-align: center; }
+.entry h1 { margin: 4px 0 10px; }
+.wpic .icon { width: 130px; height: 130px; margin: 0 auto; }
+.wpic .letter { font-size: 60px; }
+.sayit { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 18px 6px 12px; border: 3px solid var(--ink); border-radius: 30px; background: #cdebf7; font-size: 22px; font-weight: 700; text-align: left; }
+.sayit .icon { flex: none; width: 32px; height: 32px; }
+.what { margin: 14px 0; font-size: 20px; text-align: left; }
+.entry .small { text-align: left; }
+.wlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.wlist button, .lost { display: flex; align-items: center; gap: 8px; min-height: 60px; min-width: 0; padding: 6px 8px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; text-align: left; }
+.wlist .fresh { background: #ffe9a3; }
+.wlist .icon { flex: none; width: 38px; height: 38px; }
+.wlist span { min-width: 0; overflow-wrap: anywhere; }
+.wlist b, .wlist small { display: block; line-height: 1.2; }
+.wlist small { font-size: 14px; }
+.lost { justify-content: center; border-style: dashed; background: none; font: 800 26px Grandstander, sans-serif; opacity: .45; }
+
 /* ---- 12B SMALL PHONES ---- */
+@media (max-height: 700px) and (max-width: 599px) { .full .words { font-size: 16px; line-height: 1.22; } .full .gift { margin: 4px 0 8px; line-height: 1.2; } .full .panel { padding: 8px 12px 10px; } .full .acts:not(:empty) { margin-top: 4px; } .full .head:not(:empty) + .talk .hear { top: 9px; } }
 @media (max-height: 700px) and (max-width: 599px) { .show .map { width: max(calc(46dvh * var(--shape)), 240px); } .chip { font-size: 15px; padding: 5px 8px; } .sage { width: 62px; height: 62px; } .words { font-size: 17px; line-height: 1.35; } .talk { margin-bottom: 8px; } .big { min-height: 50px; } }
 
 /* ---- 13 IPAD AND WIDE ---- */
@@ -300,7 +340,7 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } .float { display: none; } }
 
-/* ---- 13 ENDINGS ---- */
+/* ---- 13B ENDINGS ---- */
 .ending { position: relative; border: var(--line); border-radius: var(--round); overflow: hidden; background: #cfdbe2; }
 .ending svg { display: block; width: 100%; height: auto; }
 .hidden-one > svg { filter: brightness(0); opacity: .22; }
@@ -315,3 +355,68 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .shelf h3 { margin: 6px 0 2px; font-size: 17px; line-height: 1.2; color: var(--ink); }
 .shelf p { margin: 0; font-size: 15px; line-height: 1.35; }
 .shelf article:not(.got) h3 { color: #5b6770; }
+
+/* ---- 14 PAGES OF THE BOOK: choosing what to play ---- */
+.pages { width: 100%; display: grid; gap: 14px; }
+.pages section { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 14px; border: var(--line); border-radius: var(--round); background: #fff; }
+.pages h2 { margin: 0; }
+.pages p { margin: 0; font-size: 16px; line-height: 1.3; }
+.pages section > button { grid-column: 1 / -1; margin-top: 6px; }
+.pages .icon { width: 58px; height: 58px; }
+
+/* ---- 15 20 YEARS ON THE NILE ---- */
+.egypt { position: absolute; inset: 0; min-height: 0; }
+.nile20 text { font-family: Grandstander, Andika, sans-serif; fill: var(--ink); }
+.nile20 .float text { fill: #fff; }
+.nile20 .hit { cursor: default; outline: none; }
+.nile20.open .hit { cursor: pointer; touch-action: none; }
+.nile20 .hit:focus-visible rect { stroke: #0a84ff; stroke-width: 6; }
+.nile20 .aim { pointer-events: none; }
+.pyramid svg { display: block; width: min(100%, 52vh, 460px); margin: 0 auto; }
+.play.years .panel { position: absolute; }                    /* the map screen in chapter 1 makes it sticky on phones */
+.play.years { overflow: hidden; }
+.town > .two { position: sticky; bottom: -12px; margin: 0 -4px -12px; padding: 8px 4px 14px; background: var(--page); }
+.scene svg { display: block; height: clamp(58px, 17vh - 62px, 130px); max-width: 100%; margin: 0 auto 4px; }
+.fed .icon { display: inline-block; width: 24px; height: 24px; margin: -4px 4px -4px 0; }
+.help { position: absolute; top: calc(100% + 6px); right: 0; width: 44px; height: 44px; padding: 0; border: 4px solid var(--ink); border-radius: 50%; background: var(--wheat); font: 800 24px/1 Grandstander, sans-serif; color: var(--ink); pointer-events: auto; }
+.learning .words button, .learning .head h2 button { pointer-events: none; text-decoration: none; }
+@media (max-width: 420px) { .years .head h2 { font-size: 22px; } }
+.howto li { font-size: 16px; line-height: 1.3; }
+.point:not(:disabled) { outline: 5px solid var(--wheat); outline-offset: 2px; background: #fff6cf; animation: point .9s ease-in-out infinite alternate; }
+.big.point:not(:disabled) { outline-color: #fff; background: var(--wheat); }
+@keyframes point { to { transform: scale(1.04); outline-offset: 6px; } }
+.two { display: flex; gap: 10px; }
+.undo { min-height: 56px; min-width: 84px; border: var(--line); border-radius: var(--round); background: #fff; font-weight: 700; }
+.undo:disabled { opacity: .45; }
+.job { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; }
+.job > div { flex: 1; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 6px; }
+.job b { font: 800 30px/1 Grandstander, sans-serif; min-width: 0; }
+.job small { grid-column: 1 / -1; text-align: center; }
+.job .icon { width: 36px; height: 36px; }
+.job .step { width: 52px; height: 52px; }
+.makes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.make { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 6px 8px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; text-align: left; }
+.make:disabled { background: #eee5cb; }
+.make:disabled .icon { opacity: .45; }
+.make .icon { width: 34px; height: 34px; }
+.make:last-child { grid-column: 1 / -1; }
+.make b, .make small { display: block; line-height: 1.2; }
+.make b { font-size: 16px; }
+.make small { font-size: 14px; }
+.cost { font-weight: 700; }
+.lack { color: #b3261e; }
+.years .left { margin-bottom: 6px; font-size: 16px; line-height: 1.3; }
+.years .finale { padding: 16px; }
+@media (max-width: 599px) {
+  .years .panel { padding: 8px 10px 10px; left: 6px; right: 6px; bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .years .talk { gap: 8px; }
+  .years .hud .stats .icon { width: 24px; height: 24px; }
+  .years .hud .stats span { padding: 1px 9px 1px 4px; font-size: 15px; }
+  .years .hud .when { font-size: 15px; padding: 3px 10px; }
+  .years .head:not(:empty) + .talk .hear { top: 4px; }
+  .years .sage { width: 46px; height: 46px; border-width: 3px; }
+  .years .words { font-size: 16px; line-height: 1.2; }
+  .years .acts:not(:empty) { margin-top: 6px; }
+  .years .big, .years .undo { min-height: 48px; }
+}
+@media (min-width: 960px) and (orientation: landscape) { .years .hud { right: 420px; } .years .panel { bottom: 18px; } .years .talk { margin-bottom: 0; } }

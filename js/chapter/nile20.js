@@ -1,0 +1,339 @@
+/* The What If Atlas: "20 Years on the Nile". The order of play.
+ * TAG: CHAPTER-NILE20
+ * Numbers live in js/chapter/rules20.js, words in js/data/nile20.js, and the map in js/art/nile20.js.
+ * Each year is one step: the river rises, sometimes there is a surprise, the player plans, and the year ends. */
+import { h } from '../core/dom.js';
+import { icon } from '../art/icons.js';
+import { person } from '../art/people.js';
+import { picture } from '../art/studio.js';
+import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20.js';
+import { player, savePlayer } from '../core/store.js';
+import { hush, speak } from '../core/voice.js';
+import { meet, rich } from '../core/words.js';
+import { FACTS } from '../data/facts.js';
+import * as T from '../data/nile20.js';
+import * as R from './rules20.js';
+
+export const newGame = ids => ({ chapter: 'nile20', players: ids, step: 0, turn: 0, stars: 0, drafts: {}, started: Date.now(), ...R.newState(player(ids[0]).level) });
+
+const nameOf = id => PLACES[id].name;
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+/** Puts town names into words written for every level: {a}, {b}, {town}, {towns}. */
+const fill = (words, names) => Object.fromEntries(Object.entries(typeof words === 'string' ? { 6: words } : words).map(([k, w]) => [k, w.replace(/\{(\w+)\}/g, (_, n) => names[n])]));
+const button = (label, onclick, attrs = {}) => h('button', { class: 'big', type: 'button', onclick, ...attrs }, label);
+
+/** Opens the map with the numbers on top. The Sage's panel covers the bottom on phones, and the right side on wide screens. */
+function openMap(s, on = {}, sign) {
+  const g = s.g, hud = h('div', { class: 'stats' });
+  const board = nileBoard(g, on, (W, H) => W >= 960 && W > H ? { right: 420, bottom: 0 } : { right: 0, bottom: Math.min(H * .36, W < 600 ? 168 : 220) });
+  const paint = () => {
+    hud.replaceChildren(...[['family', R.people(g), 'people'], ['basket', R.grain(g), 'grain'], ['boat', R.boatsLeft(g), 'boats that can still sail this year']].map(([i, n, name]) => h('span', { role: 'img', 'aria-label': `${n} ${name}` }, pic(i), h('b', {}, n))));
+    board.draw();
+  };
+  const help = h('button', { class: 'help', type: 'button', hidden: true, 'aria-label': 'How to play', onclick: () => on.help?.() }, '?');
+  board.el.append(h('div', { class: 'hud' }, hud, h('div', { class: 'when' }, sign || `Year ${Math.min(g.year, R.RULES.years)} of ${R.RULES.years}`), help));
+  s.full(); document.getElementById('app').classList.add('years');
+  s.show(board.el); paint();
+  return { board, paint, help };
+}
+
+// --- The start ------------------------------------------------------------------------------------------------
+async function intro(s) {
+  s.show(h('div', { class: 'finale' }, h('h1', {}, T.NAME), pyramidPicture(1, 'talk')));
+  await s.tell(T.INTRO[0], 'face-talk');
+  await s.tell(T.INTRO[1], 'face-happy');
+  s.say(T.LEARN.ask, 'face-talk');
+  if (await s.pick([{ id: 'learn', label: 'Show me how to play', icon: pic('builder') }, { id: 'skip', label: 'I know how. Start year 1', icon: pic('pyramid') }]) === 'learn') await practice(s, 'Start year 1');
+}
+/** A practice year on a pretend Egypt. Nothing in it is saved, so the real game stays as it was. */
+async function practice(real, label) {
+  const g = R.newState(real.level), s = Object.create(real, { g: { value: g }, save: { value() {} } }), moves = {};
+  R.riverRises(g); g.phase = 'plan'; g.knows = { north: true, south: true };
+  const map = openMap(s, moves, 'Practice');
+  const app = document.getElementById('app');
+  app.classList.add('learning');                                             // the words do not open the encyclopedia here, so "Tap Memphis" can only mean the map
+  await plan(s, map, moves, T.LEARN.steps);
+  app.classList.remove('learning');
+  const r = R.endYear(g);
+  map.paint(); map.board.float({ pyramid: `+${r.stones}`, ...Object.fromEntries(Object.entries(r.grew).map(([id, n]) => [id, `+${n}`])) }); map.board.bump();
+  await s.tell(T.LEARN.end, 'face-happy', label);
+}
+
+// --- One year ----------------------------------------------------------------------------------------------------
+async function year(s) {
+  const g = s.g, y = g.year;
+  if (R.done(g) || y > R.RULES.years) return;
+  const moves = {};
+  let map = openMap(s, moves), { board, paint } = map;
+
+  if (g.phase === 'flood') {                                                 // the river rises, and the harvest comes in
+    const flood = g.floods[y - 1];
+    s.say(T.FLOOD[flood], flood === 'normal' ? 'face-happy' : 'face-surprised');
+    await board.flood(flood, s.wait);
+    const got = R.riverRises(g); s.save(); paint();
+    board.float(Object.fromEntries(Object.entries(got).map(([id, n]) => [id, '+' + n])));
+    await s.next(g.events[y] ? 'Next' : 'Plan the year');
+  }
+  if (g.phase === 'event') {
+    if (g.events[y] === 'sand') await sand(s); else if (g.events[y]) await surprise(s, map, g.events[y]);
+    g.phase = 'plan'; s.save(); paint();
+  }
+  while (await plan(s, map, moves) === 'practice') { await practice(s, 'Back to my game'); map = openMap(s, moves); ({ board, paint } = map); }
+
+  // The year ends: everyone eats, the builders build, and towns grow
+  board.open(false);
+  const cut = g.towns.elephantine.granite, before = g.blocks, r = R.endYear(g), words = {};
+  g.last = { stones: r.stones }; s.save();
+  for (const id in r.grew) words[id] = `+${r.grew[id]}`;
+  for (const id of r.hungry) words[id] = 'Hungry!';
+  if (r.stones) words.pyramid = `+${r.stones}`;
+  g.year--; paint(); g.year++;                                               // the sign still shows the year that is ending
+  board.float(words); if (g.blocks > before) board.bump();
+  const grew = Object.values(r.grew).reduce((a, b) => a + b, 0), half = Math.floor(g.need / 2);
+  const row = (i, text, n) => h('li', {}, pic(i), h('span', {}, text), h('b', {}, n));
+  s.say(R.done(g) ? { 6: 'The last stone is on top! The pyramid is done!' }
+    : r.hungry.length ? { 6: `Oh no. People in ${list(r.hungry.map(nameOf))} were hungry, and some left.`, 8: `There was not enough food in ${list(r.hungry.map(nameOf))}. ${many(r.left, 'person', 'people')} left to look for some.` }
+      : r.wait ? { 6: 'Stop! The king’s room needs pink stone from Elephantine.', 8: `The builders have to stop. The king’s room needs ${R.RULES.granite} loads of granite from Elephantine before they can go higher.` }
+        : before < half && g.blocks >= half ? { 6: 'Wow, half of the pyramid is done!', 8: 'The pyramid is half built. You can see it for miles!' }
+          : r.stones ? { 6: 'Good work this year!', 8: `Year ${y} is over. The pyramid is growing!` } : { 6: 'The year is over. No new stones yet.', 8: `Year ${y} is over. No stones went up. Builders need bread and beer first.` },
+  r.hungry.length ? 'face-sad' : r.wait ? 'face-surprised' : 'face-happy');
+  await new Promise(done => s.acts(h('ul', { class: 'sums' }, row('stone', 'Stones on the pyramid', '+' + r.stones), row('family', 'New people', '+' + grew),
+    g.towns.elephantine.granite > cut ? row('granite', 'Granite cut', '+' + r.cut) : null, r.spoiled ? row('basket', 'Grain that spoiled. Store rooms help', '−' + r.spoiled) : null),
+  button(R.done(g) || g.year > R.RULES.years ? 'See your story' : `Go to year ${g.year}`, () => { if (s.alive()) { hush(); s.acts(); done(); } })));
+  if ([5, 10, 15].includes(y) && !R.done(g)) await s.ask(pictured(T.QUESTIONS[y]));
+}
+
+/** The Sage's question with studio pictures on its answers. */
+const pictured = q => Object.fromEntries(Object.entries(q).map(([level, x]) => [level, { ...x, o: x.o.map(([label, i]) => [label, pic(i)]) }]));
+
+/** A surprise. Some ask for a choice, and each ends with what really happened. */
+async function surprise(s, { board, paint }, id) {
+  const g = s.g, e = T.EVENTS[id], m = g.towns.memphis;
+  const town = id === 'hippo' ? R.ids(g).filter(t => g.towns[t].grain >= 5).sort((a, b) => g.towns[b].grain - g.towns[a].grain)[0] ?? 'abydos' : 'memphis', names = { town: nameOf(town) };
+  let got = null;
+  const guest = { hippo: ['hippo', 'munch'], stuck: ['nile_boat_stuck', 'idle'], feast: ['pharaoh_khufu', 'talk'], cedar: ['nile_boat_sail_up', 'sail'], doctor: ['stone_haulers', 'hungry'] }[id];
+  board.select(town); if (guest) board.visit(town, ...guest);
+  s.say(fill(e.say, names), 'face-surprised');
+  if (e.options) {
+    const off = id === 'feast' && m.grain < 6 ? ['yes'] : id === 'doctor' && m.grain < 3 ? ['care'] : [];
+    got = await s.pick(e.options.map(o => ({ ...o, icon: pic(o.icon), note: off.includes(o.id) ? 'Not enough grain in Memphis' : o.note.replace('{town}', names.town) })), { off });
+  }
+  if (got === 'chase' || got === 'pull' || got === 'rest') g.busy = 3;
+  if (got === 'leave') g.towns[town].grain = Math.max(0, g.towns[town].grain - 5);
+  if (got === 'wait') g.sent++;
+  if (got === 'yes') { m.grain -= 6; m.people = Math.min(R.mostOf('memphis'), m.people + 3); }
+  if (got === 'care') m.grain -= 3;
+  if (id === 'stone') g.blocks = Math.max(g.blocks, Math.min(R.roof(g), g.blocks + 6));
+  if (id === 'cedar') g.boats = Math.min(R.RULES.maxBoats, g.boats + 1);
+  g.phase = 'plan'; s.save(); board.select(null); paint();
+  if (id === 'stone') board.bump();
+  const after = { chase: ['hippo', 'run'], pull: ['nile_boat_stuck', 'free', true], yes: ['pharaoh_khufu', 'happy'], care: ['stone_haulers', 'cheer'] }[got];
+  if (after) board.visit(town, ...after);
+  if (!e.options) await s.next();
+  await s.tell(e.real, 'face-talk', 'Plan the year');
+  board.visit(town);
+}
+/** The damp sand test. It is an experiment, so everyone finds the answer in the end. */
+async function sand(s) {
+  const g = s.g, off = [];
+  s.say(T.SAND.say, 'face-talk');
+  for (let got; (got = await s.pick(T.SAND.options, { off })) !== 'damp';) { off.push(got); s.say(T.SAND.no[got], 'face-surprised'); }
+  if (!off.length) g.stars++;
+  g.damp = true; g.phase = 'plan'; s.save();
+  await s.tell(T.SAND.yes, 'face-happy', 'Plan the year');
+}
+
+// --- Planning: tap towns, send boats, then finish the year ---------------------------------------------------------
+/** With `lesson`, it is the practice year: only the lesson's next step works, and the Sage says what it is. */
+function plan(s, { board, paint, help }, on, lesson) {
+  const g = s.g, undo = [], hints = s.level < 12;
+  let at = 0, times = 0;
+  const now = () => lesson?.[at], may = what => !lesson || now().do === what, mark = what => lesson && now().do === what ? ' point' : '';
+  const did = what => { if (lesson && now().do === what && ++times >= (now().times || 1)) { at++; times = 0; } };
+  const snap = () => undo.push(JSON.stringify({ towns: g.towns, boats: g.boats, sent: g.sent, sum: g.sum }));
+  const changed = () => { s.save(); paint(); };
+  return new Promise(done => {
+    let finished = false, sending = null;                      // sending: the town a boat is leaving from, after tapping Send a boat
+    /** The Sage's tip, and the button that ends the year. */
+    function main(note) {
+      sending = null; help.hidden = !!lesson;
+      board.select(null); board.stopDemo(); board.open(true);
+      if (lesson) {
+        if (now().do === 'grain') at--;                          // the boat's card was closed, so drag again
+        const l = now(), tap = l.town || l.do === 'tap';
+        s.say(l.town ? T.LEARN.again : l.say, 'face-talk');
+        if (l.do === 'next') { board.open(false); return s.next().then(() => { did('next'); main(); }); }
+        if (l.do === 'finish') s.acts(button('Finish the year', finish, { class: 'big point' }));
+        if (tap) { board.select('memphis'); board.demo('memphis'); } else if (l.from) board.demo(l.from, l.to);
+        return;
+      }
+      const a = R.advice(g), tip = hints ? fill(T.TIPS[a.tip], { a: a.id && nameOf(a.id), b: a.to && nameOf(a.to) }) : T.PLAN12;
+      s.say(note || tip, note ? 'face-surprised' : a.tip === 'done' ? 'face-happy' : 'face-talk');
+      s.acts(h('div', { class: 'two' }, undo.length ? h('button', { class: 'undo', type: 'button', onclick: () => { Object.assign(g, JSON.parse(undo.pop())); changed(); main(); } }, 'Undo') : null, button(`Finish year ${g.year}`, finish)));
+      if (!note && hints && a.id) board.demo(a.id, a.to);
+      board.select(!note && hints && a.id && !a.to ? a.id : null);
+    }
+    async function finish() {
+      if (finished || !s.alive()) return;
+      const hungry = R.ids(g).filter(id => R.short(g.towns[id]));
+      hush();
+      if (hungry.length) {
+        board.open(false);
+        s.say(fill(T.HUNGRY, { towns: list(hungry.map(nameOf)) }), 'face-surprised');
+        if (!await new Promise(r => s.acts(h('div', { class: 'cards n2' }, button('Go back and help', () => r(false), { 'data-id': 'help' }), h('button', { class: 'plain', type: 'button', 'data-id': 'anyway', onclick: () => r(true) }, 'Finish anyway'))))) return main();
+        if (!s.alive()) return;
+      }
+      leave();
+    }
+    const leave = why => { finished = true; help.hidden = true; board.open(false); s.acts(); done(why); };
+    const open = card => { board.stopDemo(); s.card({ face: 'face-happy', onClose: () => main(), ...card }); };
+
+    on.help = () => {
+      if (finished) return;
+      sending = null; hush(); board.select(null);
+      open({ title: 'How to play', words: T.HOWTO.say, body: [h('ul', { class: 'sums howto' }, T.HOWTO.rows.map(([i, w]) => h('li', {}, pic(i), h('span', {}, rich(s.t(w), { spell: 'never' }))))), button('Play a practice year', () => { hush(); leave('practice'); })] });
+    };
+    on.noBoat = () => main({ 6: 'All your boats are busy this year!', 8: 'Every boat has sailed this year. They will be back next year.' });
+    on.pyramid = () => {
+      if (lesson) return main();
+      sending = null;
+      const m = g.towns.memphis, fed = R.fedBuilders(g);
+      board.select(null);
+      open({ title: 'The pyramid', words: fed ? { 6: `${many(fed, 'builder')} will work this year.`, 8: `${many(fed, 'builder')} with bread and beer will add ${Math.max(0, fed - g.busy)} or more stones this year.` } : { 6: 'No builders yet. Tap Memphis!', 8: 'Nobody can build yet. Builders live in Memphis, and need bread and beer.' },
+        body: [h('ul', { class: 'sums' }, h('li', {}, pic('stone'), h('span', {}, 'Stones'), h('b', {}, `${g.blocks} of ${g.need}`)), h('li', {}, pic('granite'), h('span', {}, 'Granite in Memphis for the king’s room'), h('b', {}, `${Math.min(m.granite, R.RULES.granite)} of ${R.RULES.granite}`)))] });
+    };
+    /** Sends the waiting boat, if there is one, to the place that was just tapped. */
+    const sent = id => { const from = sending; sending = null; if (!from) return false; if (from === id) main(); else on.sail(from, id); return true; };
+    const pickPlace = from => {
+      sending = from; board.select(from);
+      s.say({ 6: 'Where should the boat go? Tap a town!', 8: `Where should the boat from ${nameOf(from)} go? Tap a town or an empty place.` }, 'face-talk');
+      s.acts(button('Never mind', () => main()));
+    };
+    on.town = id => {
+      if (lesson && (id !== 'memphis' || !(now().town || now().do === 'tap'))) return main();
+      did('tap');
+      if (sent(id)) return;
+      board.select(id);
+      if (id === 'elephantine') meet('quarry');
+      const note = lesson ? now().say : T.PLACE_NOTES[id];
+      open({ title: nameOf(id), words: note, body: townBody(id) });
+    };
+    /** Everything a town can do. It is drawn again after each tap, without moving the card. */
+    function townBody(id) {
+      const box = h('div', { class: 'town' });
+      const act = (fn, what) => { snap(); if (fn() === false) undo.pop(); did(what); changed(); show(); if (lesson) s.react(now().say, 'face-happy'); };
+      const show = () => {
+        const t = g.towns[id], city = id === 'memphis', most = R.maxWorkers(g, id), job = city ? 'Builders' : 'Stonecutters', room = Math.min(t.bakery, t.brewery) * R.RULES.feeds;
+        const step = (d, label) => h('button', { class: 'step' + (d > 0 ? mark('worker') : ''), type: 'button', 'aria-label': label, disabled: t.workers + d < 0 || t.workers + d > most || !may(d > 0 ? 'worker' : ''), onclick: () => act(() => { t.workers += d; }, 'worker') }, d > 0 ? '+' : '−');
+        const make = (what, label, does) => {
+          const no = R.canBuild(g, id, what), have = what === 'boat' ? 0 : t[what];
+          return h('button', { class: 'make' + mark(what), type: 'button', 'data-make': what, disabled: !!no || !may(what), onclick: () => act(() => R.build(g, id, what), what) }, pic({ store: 'pit', canal: 'ditch' }[what] || what), h('span', {}, h('b', {}, label + (have ? ` (${have})` : '')), h('small', {}, no === 'full' ? 'You have it' : does), no === 'full' ? null : h('small', { class: 'cost' + (no ? ' lack' : '') }, `Costs ${R.RULES.cost[what]} grain`)));
+        };
+        box.replaceChildren(...[
+          townScene(id, t),
+          h('p', { class: 'left' }, `${many(t.people, 'person', 'people')}. ${t.grain} grain. They eat ${t.people} a year.` + (t.granite ? ` Granite: ${t.granite}.` : '')),
+          R.hasWork(id) ? h('div', { class: 'job' }, h('div', {}, icon('farmer'), h('b', {}, R.farmers(t)), h('small', {}, 'Farmers')), step(-1, `One of the ${job.toLowerCase()} becomes a farmer`), step(1, `One farmer joins the ${job.toLowerCase()}`), h('div', {}, pic('builder'), h('b', { class: 'num' }, t.workers), h('small', {}, job))) : null,
+          city ? h('p', { class: 'left fed' + (t.workers > room ? ' lack' : '') }, pic('bread'), pic('beer'), t.workers > room ? `Bread and beer for only ${room} builders!` : `Bread and beer for ${room} builders`) : null,
+          h('div', { class: 'makes' }, make('bakery', 'Bakery', city ? 'Bread for 4 builders' : 'With a brewery, the town grows faster'), make('brewery', 'Brewery', city ? 'Beer for 4 builders' : 'With a bakery, the town grows faster'), make('store', 'Store room', `Keeps ${R.RULES.storeKeeps} grain, not ${R.RULES.keeps}`), make('canal', 'Canal', 'More grain in a low flood'), make('boat', 'Boat', 'One more trip a year')),
+          h('div', { class: 'two' }, h('button', { class: 'undo send', type: 'button', disabled: !R.boatsLeft(g) || !!lesson, onclick: () => { hush(); pickPlace(id); } }, 'Send a boat'), button('Done', () => { hush(); did('close'); main(); }, { class: 'big' + mark('close'), disabled: !may('close') })),
+        ].filter(Boolean));
+        if (lesson) requestAnimationFrame(() => box.querySelector('.point')?.scrollIntoView({ block: 'center' }));
+      };
+      show();
+      return [box];
+    }
+    on.site = id => {
+      if (lesson) return main();
+      if (sent(id)) return;
+      const from = R.ids(g).filter(x => R.canFound(g, x)).sort((a, b) => g.towns[b].people - g.towns[a].people)[0], ok = from && R.boatsLeft(g);
+      board.select(id);
+      open({ title: nameOf(id), words: T.PLACE_NOTES[id], body: [h('p', { class: 'gift' }, icon('plus'), h('span', {}, rich(`${T.PLACE_NOTES[id].gift}. A new town takes a boat, 2 people and 4 grain.`))), ok ? button(`Send families from ${nameOf(from)}`, () => go(from, id, 'found')) : h('p', { class: 'left' }, R.boatsLeft(g) ? 'No town can spare 2 people and 4 grain yet.' : 'All your boats are busy this year.')] });
+    };
+    on.sail = (from, to) => {
+      if (lesson && !(now().do === 'drag' && from === now().from && to === now().to)) return main();
+      did('drag');
+      if (!R.boatsLeft(g)) return on.noBoat();
+      if (!g.towns[to]) return R.canFound(g, from) ? go(from, to, 'found') : main({ 6: 'A new town needs 2 people and 4 grain.', 8: `A new town takes 2 people and 4 grain. ${nameOf(from)} cannot spare that yet.` });
+      board.select(to);
+      const kinds = [['grain', 'basket', n => `${n} grain`], ['people', 'family', n => many(n, 'person', 'people')], ['granite', 'granite', n => `${n} granite`]].filter(([k]) => k !== 'granite' || g.towns[from].granite);
+      open({ title: `${nameOf(from)} to ${nameOf(to)}`, words: lesson ? now().say : { 6: 'What goes on the boat?', 8: 'What should this boat carry?' },
+        body: [h('div', { class: 'cards n' + kinds.length }, kinds.map(([what, i, say]) => { const n = R.cargo(g, from, to, what); return h('button', { class: 'card' + mark(what), type: 'button', 'data-id': what, disabled: !n || !may(what), onclick: () => { did(what); go(from, to, what); } }, pic(i), h('span', {}, h('b', {}, n ? say(n) : { grain: 'No grain', people: 'Nobody can go' }[what] || 'None'), h('small', {}, `${nameOf(from)} has ${g.towns[from][what]}`))); }))] });
+    };
+    /** The first boat each way asks about the sail. Then it sails along the river. */
+    async function go(from, to, what) {
+      if (!s.alive()) return;
+      hush(); board.open(false);
+      const way = R.goesNorth(from, to) ? 'north' : 'south', good = way === 'north' ? 'down' : 'up';
+      if (!g.knows?.[way]) {
+        const off = [];
+        s.say(T.SAIL.ask[way], 'face-talk');
+        for (let got; (got = await s.pick([{ id: 'up', label: 'Sail up', icon: pic('boat') }, { id: 'down', label: 'Sail down', icon: pic('rowing') }], { off })) !== good;) { off.push(got); s.say(T.SAIL.no[way], 'face-surprised'); }
+        g.knows = { ...g.knows, [way]: true };
+        s.say(T.SAIL.yes[way], 'face-happy');
+        await s.next('Set off!');
+      }
+      snap(); board.select(null);
+      s.say({ 6: 'Off it goes!', 8: `The boat sails ${way} to ${nameOf(to)}.` }, 'face-happy');
+      const trip = board.sail(from, to, what === 'found' ? 'people' : what, s.wait);
+      const n = what === 'found' ? R.found(g, from, to) : R.sail(g, from, to, what);
+      s.save();
+      await trip; paint();
+      board.float({ [to]: what === 'found' ? 'New town!' : `+${n}` });
+      main(what === 'found' ? { 6: `Hooray! ${nameOf(to)} is a new town!`, 8: `${nameOf(to)} is founded! Now it needs time, and maybe some help, to grow.` } : null);
+    }
+    main();
+  });
+}
+
+// --- The ending -----------------------------------------------------------------------------------------------------
+async function ending(s) {
+  const g = s.g, e = T.ENDINGS[g.ending ??= R.endingOf(g)], years = Math.min(g.year - 1, R.RULES.years);
+  g.took = years; s.save();
+  s.show(h('div', { class: 'finale' }, h('p', {}, R.done(g) ? `You finished in ${years} years` : 'After 20 years'), h('h1', {}, rich(e.name, { spell: 'never' })), pyramidPicture(Math.min(1, g.blocks / g.need), R.done(g) ? 'happy' : g.ending === 'towns' ? 'idle' : 'worried'),
+    h('div', { class: 'stats' }, h('span', {}, pic('family'), h('b', {}, R.people(g)), ' people'), h('span', {}, icon('hut'), h('b', {}, R.ids(g).length), ' towns'), h('span', {}, icon('star'), h('b', {}, g.stars)))));
+  await s.tell(e.say, 'face-happy');
+}
+
+// --- Your Egypt beside real Egypt, with a "what if" worked out from this very game -----------------------------------------
+export function compare(g) {
+  const fresh = R.ids(g).filter(id => R.NEW_SITES.includes(id)).map(nameOf), lows = g.floods.slice(0, g.took).filter(f => f === 'low').length, S = g.sum;
+  return [
+    { pic: 'pyramid', title: 'The pyramid', mine: R.done(g) ? `You finished your pyramid in ${g.took} years.` : `After 20 years, your pyramid was ${Math.floor(g.blocks / g.need * 100)}% built.`, real: 'The real one has about 2.3 million blocks. An old story says it took 20 years, and some experts today think about 26.', facts: ['pyramid', 'twenty'] },
+    { pic: 'bread', title: 'Bread and beer', mine: `You had ${many(g.towns.memphis.bakery, 'bakery', 'bakeries')} and ${many(g.towns.memphis.brewery, 'brewery', 'breweries')} in Memphis. ${g.hungry ? `People went hungry in ${many(g.hungry, 'year')}.` : 'Nobody went hungry.'}`, real: 'Real builders got bread and beer as pay. Diggers found their bakeries, and heaps of broken bread pots.', facts: ['bread'] },
+    { pic: 'builder', title: 'The builders', mine: `${many(g.towns.memphis.workers, 'builder')} worked for you at the end.`, real: 'Real builders were mostly ordinary people from villages all over Egypt. They had to come and work for the king for a while. They were fed and cared for, but the work was very hard.', facts: ['duty', 'workers', 'doctor'] },
+    { pic: 'boat', title: 'The boats', mine: `Your boats made ${many(S.shipped, 'trip')} along the river.`, real: 'Granite came by boat from Aswan, more than 900 kilometers away. A boat captain’s diary about carrying stone for this pyramid still exists.', facts: ['granite', 'merer', 'sails'] },
+    { pic: 'hut', title: 'The towns', mine: fresh.length ? `You started ${many(fresh.length, 'new town')}: ${list(fresh)}.` : 'You kept to your first three towns.', real: 'These places were real towns, though some may have started earlier or later than in your game. The king also built a whole town just for the builders.', facts: ['newtowns', 'memphis', 'abydos', 'bubastis', 'hermopolis', 'coptos', 'edfu'] },
+    { pic: 'ditch', title: 'What if you had more canals?', mine: S.low ? `You had ${many(lows, 'low flood')}. Canals in every town would have saved ${S.low} grain.` : 'Your canals did their job. No grain was lost to low floods.', real: 'Low floods could bring hunger in real Egypt too, so people dug ditches to lead water to their fields.', facts: ['badfloods', 'ditch'] },
+    { pic: 'pit', title: 'What if you had more store rooms?', mine: S.spoiled ? `${S.spoiled} grain spoiled because there was no room to keep it.` : 'None of your grain spoiled. Well planned!', real: 'Grain was like money in Egypt, so a grain store was a bank as well.', facts: ['graincoin', 'edfu'] },
+  ];
+}
+async function timelines(s) {
+  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, pic(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, rich(r.mine)),
+    h('div', { class: 'real' }, h('p', {}, rich(r.real)), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
+  await s.tell(T.TIMELINES, 'face-talk', 'I read them');
+  s.say(T.WHATIF.ask);
+  s.g.whatif = await s.pick(T.WHATIF.options.map(([label, i]) => ({ id: label, label, icon: pic(i) }))); s.save();
+}
+
+// --- The journal ---------------------------------------------------------------------------------------------------------
+async function journal(s) {
+  const g = s.g, p = s.p, draft = g.drafts;
+  if (!g.written) {
+    const keep = (k, v) => { draft[k] = v; s.save(); };
+    const chips = (key, options, make, label) => { const box = h('div', { class: 'chips ' + key, role: 'group', 'aria-label': label }, options.map(x => h('button', { type: 'button', 'aria-pressed': String(draft[key] === x), 'aria-label': x, onclick: e => { keep(key, x); for (const b of box.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, make(x)))); return box; };
+    const field = (key, label, rows) => { const el = h('textarea', { id: 'j-' + key, rows, maxlength: 1200, oninput: e => keep(key, e.target.value) }); el.value = draft[key] || ''; return [h('label', { for: 'j-' + key }, label), el]; };
+    s.show(h('div', { class: 'page' }, h('h2', {}, `${p.name}’s journal`), h('h3', {}, T.NAME), chips('picture', T.JOURNAL.pictures, x => icon(x), 'Pick a picture'),
+      p.level === 6 ? [h('p', { class: 'ask' }, 'My Egypt was…'), chips('word', T.JOURNAL.words, x => x, 'Pick a word')] : p.level === 12 ? field('text', 'My paragraph: what was my hardest choice, and what would I change?', 8) : [field('changed', 'My hardest choice was…', 2), field('why', 'Next time I would…', 2)]));
+    await s.tell(T.JOURNAL.intro, 'face-talk', 'Put it in my journal');
+    const { word, ...rest } = draft, me = player(p.id);
+    me.journal = [{ chapter: T.NAME, date: new Date().toLocaleDateString(), ...rest, ...(word ? { changed: `My Egypt was ${word}.` } : {}), line: `Ending: ${T.ENDINGS[g.ending].name}. ${R.done(g) ? `Pyramid finished in ${many(g.took, 'year')}` : `Pyramid ${Math.floor(g.blocks / g.need * 100)}% built`}. ${R.people(g)} people in ${many(R.ids(g).length, 'town')}. ${many(g.stars, 'star')}. What if I had ${g.whatif.toLowerCase()}?` }, ...(me.journal || [])];
+    savePlayer(me); g.written = true; s.save();
+  }
+}
+async function end(s) {
+  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, picture('farmer_man', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('farmer_woman', 'cheer', 'person')), h('h1', {}, T.ENDINGS[s.g.ending].name)));
+  await s.tell(T.END, 'face-happy', 'Close the book');
+}
+
+export const STEPS = [{ run: intro }, ...Array.from({ length: R.RULES.years }, () => ({ run: year })), { run: ending }, { run: timelines }, { run: journal }, { run: end }];

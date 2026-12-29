@@ -3,6 +3,39 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0014", "date": "2026-12-29", "notes": [
+    "New to 20 Years on the Nile? Play a short practice year first. The Sage shows you each step, and nothing in it counts.",
+    "A ? button on the map shows how to play whenever you need it. You can play the practice year from there, too, and your game stays just as it was.",
+    "When the Sage tells you to tap a town, a moving hand now points to it.",
+  ] },
+  { "v": "v01.0013", "date": "2026-12-29", "notes": [
+    "How do you say Khufu? KOO-foo! The first time a name, a hard word or an Egyptian word comes up, the game shows how to say it.",
+    "Underlined words can be tapped. Each one opens a page that says it out loud and tells you what it is.",
+    "A new encyclopedia, with pages for people, places, things and words. Play to find them all.",
+    "The book button at the top shows a picture when you find something new. Tap it to read about it.",
+    "Tap a picture of an item, such as the grain basket, a pyramid stone or the hippo, to open its page.",
+    "The reading voice gets help with names it might say wrong.",
+  ] },
+  { "v": "v01.0012", "date": "2026-12-29", "notes": [
+    "The granite quarry at Elephantine now fits Khufu's time: a wooden lever, round pounding stones and a coil of rope. The crane and the metal saw are gone.",
+  ] },
+  { "v": "v01.0011", "date": "2026-12-29", "notes": [
+    "20 Years on the Nile now has its own art from the cartoon studio: the pyramid in five stages, towns, boats, bakeries, breweries and more.",
+    "Towns grow bigger on the map as more people move in, and stones drop onto the pyramid.",
+    "Tap a town to see its baker, brewer or stonecutter at work.",
+    "King Khufu tells you his plan at the start, and comes back at the end to see what you built.",
+    "The hippo munches your grain on the map. Chase it, and it runs! The stuck boat can be pulled free, too.",
+    "Boats show what they carry: a grain basket, a family or a block of granite.",
+  ] },
+  { "v": "v01.0010", "date": "2026-12-29", "notes": [
+    "A whole new page in the book: 20 Years on the Nile! You run Egypt for King Khufu, and build the Great Pyramid.",
+    "Grow grain in real towns on a real map of the Nile. Build bakeries and breweries to feed your builders, and watch the pyramid rise.",
+    "Drag from one town to another to send a boat with grain, people or granite. Send families to start new towns.",
+    "Surprises along the way: low floods, a stuck boat, a hungry hippo and more. They come in a different order every game.",
+    "If you change your mind, tap Undo.",
+    "At the end, see your Egypt beside the real one, and what might have happened with more canals or store rooms.",
+    "After you pick your character, choose which page to play. Each page keeps its own saved game.",
+  ] },
   { "v": "v01.0009", "date": "2026-12-28", "notes": [
     "Endings to collect! Your village can turn into 8 different places, depending on what you choose and what the river does.",
     "Your journal shows the endings you have found, and a What If clue for each one you have not.",

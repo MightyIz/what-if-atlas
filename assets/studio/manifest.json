@@ -1,8 +1,470 @@
 {
  "game": "The What If Atlas",
- "made": "2026-12-27",
+ "made": "2026-12-29",
  "studio": "1.18.0",
  "graphics": [
+  {
+   "name": "Bakery",
+   "key": "bakery",
+   "kind": "building",
+   "about": "An open mud-brick bakery with two bell-shaped clay bread pots on glowing coals, where a fresh loaf pops out when it is ready.",
+   "folder": "building/bakery",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 25,
+    "w": 172,
+    "h": 192
+   },
+   "cell": {
+    "x": 39,
+    "y": 18,
+    "w": 178,
+    "h": 220
+   },
+   "sheet": {
+    "w": 2492,
+    "h": 440
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "ready",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Brewery",
+   "key": "brewery",
+   "kind": "building",
+   "about": "An open mud-brick brewery room with a flat beamed roof, two big bubbling clay vats and two tall beer jars that hop and foam over when the beer is ready.",
+   "folder": "building/brewery",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 3,
+    "w": 174,
+    "h": 160
+   },
+   "cell": {
+    "x": 38,
+    "y": 72,
+    "w": 180,
+    "h": 166
+   },
+   "sheet": {
+    "w": 2520,
+    "h": 332
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "ready",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Granite Quarry",
+   "key": "granite_quarry",
+   "kind": "building",
+   "about": "A pink granite quarry cliff with a loose top block, a wooden lever wedged under it, dark pounding stones and a coil of rope.",
+   "folder": "building/granite_quarry",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 27,
+    "w": 171,
+    "h": 167
+   },
+   "cell": {
+    "x": 43,
+    "y": 41,
+    "w": 180,
+    "h": 197
+   },
+   "sheet": {
+    "w": 2520,
+    "h": 394
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "pop",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Nile town, large",
+   "key": "nile_town_large",
+   "kind": "building",
+   "about": "A big Nile town: a crowd of mud-brick houses and two palm trees behind a small white wall with a blue gate.",
+   "folder": "building/nile_town_large",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 10,
+    "y": 14,
+    "w": 219,
+    "h": 202
+   },
+   "cell": {
+    "x": 12,
+    "y": 20,
+    "w": 240,
+    "h": 219
+   },
+   "sheet": {
+    "w": 3840,
+    "h": 438
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "grow",
+     "frames": 16,
+     "fps": 16,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Nile town, medium",
+   "key": "nile_town_medium",
+   "kind": "building",
+   "about": "A medium Nile town of six flat-roofed mud-brick houses with two swaying palm trees, drawn in bold pen lines and warm flat colors.",
+   "folder": "building/nile_town_medium",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 11,
+    "y": 13,
+    "w": 225,
+    "h": 185
+   },
+   "cell": {
+    "x": 5,
+    "y": 38,
+    "w": 246,
+    "h": 201
+   },
+   "sheet": {
+    "w": 3936,
+    "h": 402
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "grow",
+     "frames": 16,
+     "fps": 16,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Nile town, small",
+   "key": "nile_town_small",
+   "kind": "building",
+   "about": "A small Nile town with three mud-brick houses with flat roofs and a swaying palm tree.",
+   "folder": "building/nile_town_small",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 10,
+    "y": 14,
+    "w": 194,
+    "h": 202
+   },
+   "cell": {
+    "x": 12,
+    "y": 20,
+    "w": 211,
+    "h": 219
+   },
+   "sheet": {
+    "w": 3376,
+    "h": 438
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "grow",
+     "frames": 16,
+     "fps": 16,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Pyramid stage 1",
+   "key": "pyramid_stage_1",
+   "kind": "building",
+   "about": "The first wide layer of sandy stone blocks on a flat patch of desert ground, with a stone that drops on and makes the layer bounce.",
+   "folder": "building/pyramid_stage_1",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 9,
+    "y": 122,
+    "w": 341,
+    "h": 115
+   },
+   "cell": {
+    "x": 21,
+    "y": 129,
+    "w": 363,
+    "h": 240
+   },
+   "sheet": {
+    "w": 5808,
+    "h": 480
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Pyramid stage 2",
+   "key": "pyramid_stage_2",
+   "kind": "building",
+   "about": "A quarter-built stepped pyramid with a mud ramp on its left side, where new stones land on top.",
+   "folder": "building/pyramid_stage_2",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 91,
+    "w": 327,
+    "h": 171
+   },
+   "cell": {
+    "x": 22,
+    "y": 104,
+    "w": 356,
+    "h": 265
+   },
+   "sheet": {
+    "w": 5696,
+    "h": 530
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 16,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Pyramid stage 3",
+   "key": "pyramid_stage_3",
+   "kind": "building",
+   "about": "A half-built stepped pyramid with a long mud ramp up its left side and a new stone block that drops onto the top.",
+   "folder": "building/pyramid_stage_3",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 7,
+    "y": 138,
+    "w": 315,
+    "h": 191
+   },
+   "cell": {
+    "x": 22,
+    "y": 34,
+    "w": 327,
+    "h": 332
+   },
+   "sheet": {
+    "w": 5232,
+    "h": 664
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Pyramid stage 4",
+   "key": "pyramid_stage_4",
+   "kind": "building",
+   "about": "A three-quarters-built sand pyramid with a flat unfinished top and a mud-brick ramp reaching almost to the summit, where a new stone block thumps into place.",
+   "folder": "building/pyramid_stage_4",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 7,
+    "y": 58,
+    "w": 318,
+    "h": 248
+   },
+   "cell": {
+    "x": 27,
+    "y": 57,
+    "w": 348,
+    "h": 309
+   },
+   "sheet": {
+    "w": 4872,
+    "h": 618
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Pyramid stage 5",
+   "key": "pyramid_stage_5",
+   "kind": "building",
+   "about": "The finished pyramid with smooth bright white casing and a shining gold tip that twinkles and bounces.",
+   "folder": "building/pyramid_stage_5",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 16,
+    "y": 17,
+    "w": 304,
+    "h": 298
+   },
+   "cell": {
+    "x": 32,
+    "y": 48,
+    "w": 341,
+    "h": 320
+   },
+   "sheet": {
+    "w": 4774,
+    "h": 640
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
   {
    "name": "Store room, empty",
    "key": "store_room_empty",
@@ -13,6 +475,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 16,
+    "w": 358,
+    "h": 384
    },
    "cell": {
     "x": 74,
@@ -50,6 +518,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 25,
+    "y": 62,
+    "w": 354,
+    "h": 370
+   },
    "cell": {
     "x": 54,
     "y": 33,
@@ -86,6 +560,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 3,
+    "y": 6,
+    "w": 362,
+    "h": 365
+   },
    "cell": {
     "x": 54,
     "y": 94,
@@ -112,6 +592,102 @@
    ]
   },
   {
+   "name": "Baker",
+   "key": "baker",
+   "kind": "character",
+   "about": "A cheerful Nile baker with brown skin, a dark bob and bare feet, in a cream linen dress with a blue sash, carrying a wooden tray of fresh bread.",
+   "folder": "character/baker",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 12,
+    "y": 28,
+    "w": 159,
+    "h": 235
+   },
+   "cell": {
+    "x": 90,
+    "y": 30,
+    "w": 175,
+    "h": 266
+   },
+   "sheet": {
+    "w": 2100,
+    "h": 798
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "work",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Brewer",
+   "key": "brewer",
+   "kind": "character",
+   "about": "A Nile brewer in a cream linen kilt and bare feet, stirring a clay vat of beer with a long wooden paddle.",
+   "folder": "character/brewer",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 11,
+    "y": 27,
+    "w": 200,
+    "h": 233
+   },
+   "cell": {
+    "x": 66,
+    "y": 34,
+    "w": 214,
+    "h": 263
+   },
+   "sheet": {
+    "w": 2568,
+    "h": 789
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "work",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Farmer man",
    "key": "farmer_man",
    "kind": "character",
@@ -121,6 +697,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.902
+   },
+   "still": {
+    "x": 12,
+    "y": 9,
+    "w": 113,
+    "h": 235
    },
    "cell": {
     "x": 106,
@@ -170,6 +752,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 19,
+    "y": 12,
+    "w": 111,
+    "h": 248
+   },
    "cell": {
     "x": 96,
     "y": 33,
@@ -208,6 +796,54 @@
    ]
   },
   {
+   "name": "Hippo",
+   "key": "hippo",
+   "kind": "character",
+   "about": "A big cheeky purple hippo with window eyes, happily munching a stalk of golden wheat.",
+   "folder": "character/hippo",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 21,
+    "y": 12,
+    "w": 150,
+    "h": 235
+   },
+   "cell": {
+    "x": 71,
+    "y": 46,
+    "w": 218,
+    "h": 254
+   },
+   "sheet": {
+    "w": 2616,
+    "h": 762
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "munch",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "run",
+     "frames": 8,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Nile family 1",
    "key": "nile_family_1",
    "kind": "character",
@@ -217,6 +853,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.902
+   },
+   "still": {
+    "x": 8,
+    "y": 42,
+    "w": 217,
+    "h": 227
    },
    "cell": {
     "x": 49,
@@ -266,6 +908,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 6,
+    "y": 36,
+    "w": 193,
+    "h": 238
+   },
    "cell": {
     "x": 56,
     "y": 19,
@@ -313,6 +961,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.902
+   },
+   "still": {
+    "x": 5,
+    "y": 45,
+    "w": 251,
+    "h": 232
    },
    "cell": {
     "x": 31,
@@ -362,6 +1016,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 8,
+    "y": 39,
+    "w": 217,
+    "h": 227
+   },
    "cell": {
     "x": 49,
     "y": 27,
@@ -409,6 +1069,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.902
+   },
+   "still": {
+    "x": 8,
+    "y": 42,
+    "w": 247,
+    "h": 227
    },
    "cell": {
     "x": 35,
@@ -458,6 +1124,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 8,
+    "y": 42,
+    "w": 224,
+    "h": 227
+   },
    "cell": {
     "x": 49,
     "y": 24,
@@ -496,6 +1168,162 @@
    ]
   },
   {
+   "name": "Pharaoh Khufu",
+   "key": "pharaoh_khufu",
+   "kind": "character",
+   "about": "Pharaoh Khufu, a tall friendly brown-skinned pharaoh with a tall white crown, wide bead collar, pleated white kilt and a golden crook, seen from the side.",
+   "folder": "character/pharaoh_khufu",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 17,
+    "y": 20,
+    "w": 109,
+    "h": 244
+   },
+   "cell": {
+    "x": 94,
+    "y": 29,
+    "w": 163,
+    "h": 268
+   },
+   "sheet": {
+    "w": 1956,
+    "h": 1072
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "talk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 10,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "worried",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Stone haulers",
+   "key": "stone_haulers",
+   "kind": "character",
+   "about": "Four Nile haulers drag a stone block on a wooden sledge while a fifth worker standing on the sledge pours water on the sand in front.",
+   "folder": "character/stone_haulers",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 18,
+    "w": 281,
+    "h": 164
+   },
+   "cell": {
+    "x": 15,
+    "y": 111,
+    "w": 290,
+    "h": 191
+   },
+   "sheet": {
+    "w": 3480,
+    "h": 764
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "pull",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "hungry",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Stonecutter",
+   "key": "stonecutter",
+   "kind": "character",
+   "about": "A cheerful Nile stonecutter in cream linen and bare feet who swings a round stone pounder.",
+   "folder": "character/stonecutter",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 22,
+    "y": 28,
+    "w": 130,
+    "h": 233
+   },
+   "cell": {
+    "x": 83,
+    "y": 32,
+    "w": 166,
+    "h": 267
+   },
+   "sheet": {
+    "w": 1992,
+    "h": 801
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "work",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Village child",
    "key": "village_child",
    "kind": "character",
@@ -505,6 +1333,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.902
+   },
+   "still": {
+    "x": 6,
+    "y": 19,
+    "w": 92,
+    "h": 228
    },
    "cell": {
     "x": 108,
@@ -544,6 +1378,90 @@
    ]
   },
   {
+   "name": "Beer jar",
+   "key": "beer_jar",
+   "kind": "item",
+   "about": "A tall clay beer jar sealed with a lumpy mud stopper and a twine tie.",
+   "folder": "item/beer_jar",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 5,
+    "y": 24,
+    "w": 64,
+    "h": 115
+   },
+   "cell": {
+    "x": 43,
+    "y": 8,
+    "w": 74,
+    "h": 142
+   },
+   "sheet": {
+    "w": 888,
+    "h": 284
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Bread",
+   "key": "bread",
+   "kind": "item",
+   "about": "A tall cone-shaped golden loaf of bread with crumb-filled score cuts, seeds and a floury tip.",
+   "folder": "item/bread",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 5,
+    "y": 21,
+    "w": 56,
+    "h": 121
+   },
+   "cell": {
+    "x": 47,
+    "y": 7,
+    "w": 66,
+    "h": 145
+   },
+   "sheet": {
+    "w": 924,
+    "h": 290
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Fish",
    "key": "fish",
    "kind": "item",
@@ -553,6 +1471,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.533
+   },
+   "still": {
+    "x": 18,
+    "y": 60,
+    "w": 365,
+    "h": 205
    },
    "cell": {
     "x": 60,
@@ -580,6 +1504,132 @@
    ]
   },
   {
+   "name": "Grain basket",
+   "key": "grain_basket",
+   "kind": "item",
+   "about": "A round woven basket heaped with golden grain, with two wheat ears poking out of the top.",
+   "folder": "item/grain_basket",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 7,
+    "y": 23,
+    "w": 124,
+    "h": 113
+   },
+   "cell": {
+    "x": 11,
+    "y": 12,
+    "w": 138,
+    "h": 139
+   },
+   "sheet": {
+    "w": 2208,
+    "h": 278
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 16,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Granite block",
+   "key": "granite_block",
+   "kind": "item",
+   "about": "A pink speckled granite block tied with a twisted rope and a bow knot on its front.",
+   "folder": "item/granite_block",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 29,
+    "y": 19,
+    "w": 86,
+    "h": 79
+   },
+   "cell": {
+    "x": 8,
+    "y": 50,
+    "w": 144,
+    "h": 102
+   },
+   "sheet": {
+    "w": 1728,
+    "h": 204
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Limestone block",
+   "key": "limestone_block",
+   "kind": "item",
+   "about": "A pale cream limestone block with wavy rock layers, a tiny fossil shell and little pits, which settles gently and hops with a squash landing.",
+   "folder": "item/limestone_block",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 30,
+    "y": 20,
+    "w": 84,
+    "h": 74
+   },
+   "cell": {
+    "x": 8,
+    "y": 54,
+    "w": 144,
+    "h": 98
+   },
+   "sheet": {
+    "w": 1728,
+    "h": 196
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Wheat bundle",
    "key": "wheat_bundle",
    "kind": "item",
@@ -589,6 +1639,12 @@
    "anchor": {
     "x": 0.5,
     "y": 0.533
+   },
+   "still": {
+    "x": 7,
+    "y": 32,
+    "w": 255,
+    "h": 356
    },
    "cell": {
     "x": 119,
@@ -626,6 +1682,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 10,
+    "y": 66,
+    "w": 380,
+    "h": 180
+   },
    "cell": {
     "x": 56,
     "y": 219,
@@ -662,6 +1724,12 @@
     "x": 0.5,
     "y": 0.902
    },
+   "still": {
+    "x": 10,
+    "y": 95,
+    "w": 380,
+    "h": 151
+   },
    "cell": {
     "x": 56,
     "y": 219,
@@ -683,6 +1751,132 @@
      "key": "wobble",
      "frames": 16,
      "fps": 16,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Nile boat, sail down",
+   "key": "nile_boat_sail_down",
+   "kind": "vehicle",
+   "about": "A Nile cargo boat facing right with its mast lowered onto a stern crutch, two sailors rowing, and an empty flat deck in the middle.",
+   "folder": "vehicle/nile_boat_sail_down",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 5,
+    "y": 7,
+    "w": 255,
+    "h": 190
+   },
+   "cell": {
+    "x": 27,
+    "y": 96,
+    "w": 279,
+    "h": 200
+   },
+   "sheet": {
+    "w": 3348,
+    "h": 400
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "row",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile boat, sail up",
+   "key": "nile_boat_sail_up",
+   "kind": "vehicle",
+   "about": "A long wooden Nile cargo boat with a tall linen sail, steering oars and three cheerful sailors.",
+   "folder": "vehicle/nile_boat_sail_up",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 13,
+    "y": 7,
+    "w": 260,
+    "h": 235
+   },
+   "cell": {
+    "x": 14,
+    "y": 51,
+    "w": 283,
+    "h": 248
+   },
+   "sheet": {
+    "w": 3396,
+    "h": 496
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "sail",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Nile boat, stuck",
+   "key": "nile_boat_stuck",
+   "kind": "vehicle",
+   "about": "A Nile cargo felucca tipped bow-up on a sandbank, with two worried sailors on deck, that rocks nervously and then gets shoved free with a splash.",
+   "folder": "vehicle/nile_boat_stuck",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 6,
+    "y": 5,
+    "w": 269,
+    "h": 249
+   },
+   "cell": {
+    "x": 23,
+    "y": 39,
+    "w": 286,
+    "h": 257
+   },
+   "sheet": {
+    "w": 4576,
+    "h": 514
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "free",
+     "frames": 16,
+     "fps": 12,
      "loop": false
     }
    ]

@@ -12,6 +12,7 @@ import { shareScene } from '../art/share.js';
 import { pot, SOILS } from '../art/pots.js';
 import { player, savePlayer } from '../core/store.js';
 import { speak } from '../core/voice.js';
+import { rich } from '../core/words.js';
 import { buildable, everyTile, kindOf, level } from '../data/land.js';
 import { FACTS } from '../data/facts.js';
 import * as T from '../data/nile1.js';
@@ -101,7 +102,7 @@ async function settle(s) {
       map.select(id);
       s.card({
         title: place.name, words: town && s.level === 12 ? place.gift : place.say, face: town ? 'face-happy' : 'face-sad', onClose: () => map.select(null),
-        body: town ? [s.level < 12 ? h('p', { class: 'gift' }, icon(place.icon), place.gift) : '', h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.lock(); s.acts(); settled(id); } } }, 'Settle here')] : [],
+        body: town ? [s.level < 12 ? h('p', { class: 'gift' }, icon(place.icon), h('span', {}, rich(place.gift))) : '', h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.lock(); s.acts(); settled(id); } } }, 'Settle here')] : [],
       });
     },
   });
@@ -400,7 +401,7 @@ async function ending(s) {
     s.save();
   }
   const e = T.ENDINGS[g.ending];
-  s.show(h('div', { class: 'finale' }, h('p', {}, 'Your village became'), h('h1', {}, e.name), endingPicture(g.ending, { moving: true }),
+  s.show(h('div', { class: 'finale' }, h('p', {}, 'Your village became'), h('h1', {}, rich(e.name, { spell: 'never' })), endingPicture(g.ending, { moving: true }),
     g.isNew.length ? h('b', { class: 'new' }, 'New ending!') : null,
     all().map(p => h('p', {}, `${g.players.length > 1 ? p.name + ': ' : 'Endings found: '}${p.endings.length} of ${total}`))));
   await s.tell(e.say, g.ending === 'hungry' ? 'face-sad' : 'face-happy');
@@ -420,8 +421,8 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, icon(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, r.mine),
-    h('div', { class: 'real' }, h('p', {}, r.real), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
+  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, icon(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, rich(r.mine)),
+    h('div', { class: 'real' }, h('p', {}, rich(r.real)), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
   await s.tell(T.TIMELINES.intro, 'face-talk', 'I read them');
   s.say(T.TIMELINES.why);
   const why = await s.pick(T.TIMELINES.reasons.map(([label, pic]) => ({ id: label, label, icon: pic })));
