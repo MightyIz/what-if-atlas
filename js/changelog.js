@@ -3,6 +3,18 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0009", "date": "2026-12-28", "notes": [
+    "Endings to collect! Your village can turn into 8 different places, depending on what you choose and what the river does.",
+    "Your journal shows the endings you have found, and a What If clue for each one you have not.",
+    "The floods are a surprise in every game, so the same plan won't always work.",
+    "At the end, the Sage gives you a clue for another ending to try.",
+  ] },
+  { "v": "v01.0008", "date": "2026-12-28", "notes": [
+    "The Sage now explains how to share the food: touch the basket, drag food to a family, then let go.",
+    "A moving hand shows how to drag. It comes back if you need a reminder.",
+    "When the basket is empty and someone is still hungry, the game tells you to drag food from the store room.",
+    "Fixed the blue box that stayed around a family after a tap.",
+  ] },
   { "v": "v01.0007", "date": "2026-12-27", "notes": [
     "The farmers and the village child now match the Nile families, with bare feet.",
     "The farmer woman's hoe is now all wood.",

@@ -32,6 +32,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Sharing food | A food basket in the middle of the screen. Players drag each piece of food out of it to a store room or a family (2026-12-27) |
 | River | The side view of the flood has an animated river (2026-12-27) |
 | New graphics | Claude writes a request to copy and paste, and Iz makes the graphics in the studio (2026-12-27) |
+| Replay value | Endings to collect, shown on a journal page, and surprise floods that change from game to game (2026-12-28) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |
@@ -47,7 +48,7 @@ Iz's starting idea was to teach geography and history together, perhaps with his
 
 v01.0001 (2026-12-27) is chapter 1 of the Nile. These parts were Claude's choices and are open for Iz to change:
 
-- three floods in a set order (good, very high, low); at level 12 the last two can swap
+- three floods in a set order (good, very high, low); at level 12 the last two can swap. Replaced in v01.0009
 - three village places, each with its own strength, and an open desert that sends you back to the river
 - one "big idea" that changes history: dig a ditch, move to high ground, or share with neighbors
 - the "Who's playing?" screen, up to four players, and a job for each turn
@@ -60,6 +61,12 @@ v01.0002 (2026-12-27) added the playable map. These parts were also Claude's cho
 - each family plants two fields. A muddy field gives 2 baskets, and two dry fields give 1
 - huts in the desert mean 1 or 2 fewer fields planted each year
 - players tap the wheat to harvest it
+
+v01.0009 (2026-12-28) added endings and surprise floods. These parts were also Claude's choices:
+
+- the 8 endings, their names, and what earns each one (`js/chapter/endings.js`)
+- a player's first game has a good flood first, then a very high and a low one in either order. After that the floods can come in any mix, but never the same three as the game before
+- endings not found yet show a shadow and a "What if" clue
 
 ## Suggested
 

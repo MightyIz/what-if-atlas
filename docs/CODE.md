@@ -22,8 +22,10 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
 | `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
 | `ART-SHARE` | `js/art/share.js` | The food basket, hungry families and store room |
+| `ART-ENDINGS` | `js/art/endings.js` | A picture for each ending |
 | `ART-POTS` | `js/art/pots.js` | The soil experiment's pots |
 | `CHAPTER-NILE1` | `js/chapter/nile1.js` | Chapter 1: the order of play and its `RULES` numbers |
+| `RULES-ENDINGS` | `js/chapter/endings.js` | The surprise floods, and which ending a village earns |
 | `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |
 | `DATA-LAND` | `js/data/land.js` | The tiles of each village's land, and which flood reaches them |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
@@ -47,6 +49,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 - **Change words:** `js/data/nile1.js`.
 - **Make it easier or harder:** `RULES` in `js/chapter/nile1.js`.
+- **Add or change an ending:** the rule in `js/chapter/endings.js`, the words in `ENDINGS` in `js/data/nile1.js`, and the picture in `js/art/endings.js`.
 - **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Add a chapter:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, and start it from `js/main.js`.
 

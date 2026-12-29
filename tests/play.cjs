@@ -11,9 +11,9 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const SCREENS = { iphone: [390, 744], small: [375, 667], ipad: [820, 1180], wide: [1180, 820] };
 const RUNS = [
   { name: 'level 6', screen: 'iphone', levels: [6], site: 'Merimde', home: 'high', idea: 'ditch' },
-  { name: 'level 8', screen: 'small', levels: [8], site: 'Faiyum lake', home: 'bank', idea: 'move', desertFirst: true, rebuild: 'bank' },
-  { name: 'level 10', screen: 'ipad', levels: [10], site: 'Badari', home: 'desert', idea: 'trade', wrong: true },
-  { name: 'level 12', screen: 'wide', levels: [12], site: 'Merimde', home: 'bank', idea: 'ditch', rebuild: 'high' },
+  { name: 'level 8', screen: 'small', levels: [8], site: 'Faiyum lake', home: 'bank', idea: 'move', desertFirst: true, rebuild: 'bank', floods: ['low', 'high', 'low'] },
+  { name: 'level 10', screen: 'ipad', levels: [10], site: 'Badari', home: 'desert', idea: 'trade', wrong: true, floods: ['high', 'normal', 'low'] },
+  { name: 'level 12', screen: 'wide', levels: [12], site: 'Merimde', home: 'bank', idea: 'ditch', rebuild: 'high', floods: ['low', 'normal', 'high'] },
   { name: 'together', screen: 'iphone', levels: [6, 10], site: 'Merimde', home: 'high', idea: 'ditch', together: true },
 ];
 const problems = [];
@@ -75,8 +75,15 @@ const problems = [];
         await send('touchEnd');
       };
       const all = async () => await count('basket') + await count('store') + (await Promise.all((await page.locator('[aria-label^="Family"]').all()).map(async (_, i) => count(i)))).reduce((a, b) => a + b, 0);
+      if (!/drag/i.test(await page.locator('.words').textContent())) bad('the food screen does not say how to drag');
+      const hand = () => page.evaluate(() => { const h = document.querySelector('#s-hand'); return h && { x: Math.round(h.getBoundingClientRect().x), seen: +getComputedStyle(h).opacity }; });
+      await page.locator('#s-hand').waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
+      const looks = [await hand()]; if (process.env.MOTION) for (let i = 0; i < 6; i++) { await page.waitForTimeout(300); looks.push(await hand()); }
+      if (!looks.some(l => l?.seen > .9)) bad('the hand that shows how to drag cannot be seen');
+      if (process.env.MOTION && new Set(looks.map(l => l?.x)).size < 3) bad('the hand that shows how to drag does not move');
       const total = await all(), had = await count('basket');
       if (had) { await drag('basket', 0, 'drag-food' + y); if (await count(0) !== 1 || await count('basket') !== had - 1) bad('dragging food to a family did not work'); }
+      if (had && await page.locator('#s-hand').count()) bad('the hand stayed after food was moved');
       if (had > 2) {
         await drag('basket', 0); await drag('basket', 0); if (await count(0) !== 2) bad('a full family took more food');
         const s = await count('store'); await drag(0, 'store'); if (await count(0) !== 1 || await count('store') !== s + 1) bad('food could not be taken back from a family');
@@ -84,6 +91,7 @@ const problems = [];
       }
       if (await page.locator('.ghost').count()) bad('food was left in the air');
       for (let i = 0; i < 40 && await page.locator('.acts .big:disabled').count(); i++) await page.locator(`[data-spot="${await count('basket') ? 'basket' : 'store'}"]`).click();
+      if (await page.evaluate(() => !!document.activeElement?.dataset?.spot)) bad('a tap left a focus box behind');
       if (await all() !== total) bad('food was lost or made while sharing');
       await look('shared' + y); await big(); await page.locator('.sharing').waitFor({ state: 'detached' });
     };
@@ -129,6 +137,12 @@ const problems = [];
       for (const b of await page.locator('[data-player]').all()) await b.click();
       await look('who'); await page.locator('.go .big').click();
 
+      const firstFloods = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games']))[0].floods);
+      if (firstFloods[0] !== 'normal' || new Set(firstFloods).size !== 3) bad('a first game should meet all three floods, the good one first: ' + firstFloods);
+      if (t.floods) {                                                                          // play floods that only later games can bring
+        await page.evaluate(f => { const all = JSON.parse(localStorage['whatif.games']); Object.values(all)[0].floods = f; localStorage['whatif.games'] = JSON.stringify(all); }, t.floods);
+        await page.reload(); await page.locator('.play').waitFor();
+      }
       await pass(); await look('river');                                                      // 1 the river
       await page.locator('.chip', { hasText: 'Big lake' }).click(); await page.locator('.chip', { hasText: 'Mountains' }).click();
       await page.locator('.acts .big').waitFor(); await look('flood'); await big(); await big(); await answer();
@@ -191,6 +205,11 @@ const problems = [];
           await page.getByText('Keep playing').click();
         }
       }
+      await page.locator('.finale').waitFor(); await look('ending');
+      const earned = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games']))[0].ending), name = await page.locator('.finale h1').textContent();
+      if (!/1 of 8/.test(await page.locator('.finale').innerText())) bad('the ending was not counted');
+      await page.reload(); await page.locator('.finale').waitFor(); if (await page.locator('.finale h1').textContent() !== name || !await page.locator('.new').count()) bad('the ending changed after a reload');
+      await big();
       await pass(); await page.locator('.times').waitFor(); await look('timelines');            // 6 timelines
       if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-times.png`) });
       await big(); await page.locator('.acts .card').first().click(); await big();
@@ -200,12 +219,18 @@ const problems = [];
         else for (const x of await page.locator('textarea').all()) await x.fill('We tested <b>this</b> & it worked.');
         await look('journal'); await big();
       }
-      await page.locator('.crowd').waitFor(); await look('end'); await big();
+      await page.locator('.crowd').waitFor(); await look('end'); if (!/What if/.test(await words())) bad('no clue for another ending'); await big();
       await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click();
       if (await page.getByText('Keep playing').count()) bad('a finished game was not cleared');
-      await page.getByText('My journal').click(); await page.locator('.book .page').waitFor(); await look('book');
-      if (t.levels[0] > 6 && !(await page.locator('.book .page').innerText()).includes('We tested <b>this</b> & it worked.')) bad('the journal lost what was typed');
-      if (await page.locator('.book .page b').count()) bad('journal text was treated as HTML');
+      await page.getByText('My journal (1 of 8 endings)').click(); await page.locator('.book .page').first().waitFor(); await look('book');
+      if (t.levels[0] > 6 && !(await page.locator('.book .page:not(.endings)').first().innerText()).includes('We tested <b>this</b> & it worked.')) bad('the journal lost what was typed');
+      if (await page.locator('.shelf .got').count() !== 1 || await page.locator('.shelf article').count() !== 8 || await page.locator('.shelf .got').getAttribute('data-ending') !== earned) bad('the journal does not show the ending that was found');
+      if (SHOTS) await page.locator('.endings').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
+      if (await page.locator('.book .page:not(.endings) b').count()) bad('journal text was treated as HTML');
+      // Play again: the floods are different, and the Sage says so
+      await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('.go .big').click(); await page.locator('.play').waitFor();
+      const again = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'])).at(-1));
+      if (!again.again || again.floods.join() === (t.floods || firstFloods).join()) bad('the next game brought the same floods');
       console.log(`✓ ${t.name} on ${t.screen}`);
     } catch (e) {
       bad('stopped: ' + e.message.split('\n')[0] + ' | words: ' + await words().catch(() => ''));
@@ -231,6 +256,42 @@ const problems = [];
     return out;
   });
   problems.push(...land);
+  // Replay: plays the numbers of every kind of game, and checks that each ending can be earned
+  const replay = await page.evaluate(async () => {
+    const m = await import('./js/chapter/nile1.js'), e = await import('./js/chapter/endings.js'), d = await import('./js/data/land.js'), { ENDINGS } = await import('./js/data/nile1.js'), { FACTS } = await import('./js/data/facts.js');
+    const R = m.RULES, out = [], seen = {};
+    const game = (site, floods, home, grow, idea) => {
+      const g = { site, families: R.families, stored: 0, years: [], huts: [] };
+      const place = (n, kind) => { for (let i = 0; i < n; i++) { const k = kind === 'mix' ? ['high', 'bank', 'desert'][i % 3] : kind, free = x => d.buildable(site, x).reverse().find(t => !g.huts.includes(t)); g.huts.push(free(k) ?? free()); } };
+      place(R.families, home);
+      for (let n = 1; n <= 3; n++) {
+        if (n === 3) {
+          if (idea === 'trade' && g.stored < R.trade || idea === 'move' && m.homes(g).every(k => k === 'high')) return;
+          g.idea = idea; if (idea === 'trade') g.stored -= R.trade;
+          if (idea === 'move') { g.huts = g.huts.filter(t => d.kindOf(site, t) === 'high'); place(g.families - g.huts.length, 'high'); }
+        }
+        const wet = m.reach(g, floods[n - 1]), hit = g.huts.filter(t => d.level(site, t) <= m.reach(g, floods[n - 1], false));
+        if (hit.length) g.stored -= m.spoiled(g, hit.length);
+        g.huts = g.huts.filter(t => !hit.includes(t)); place(hit.length, home);
+        const fields = d.everyTile.filter(t => d.kindOf(site, t) && d.kindOf(site, t) !== 'high' && !g.huts.includes(t)), seeds = Math.min(m.plots(g), fields.length), mud = Math.min(seeds, fields.filter(t => d.level(site, t) <= wet).length);
+        let left = g.stored + Math.floor(mud * R.mudField + (seeds - mud) * R.dryField) + (site === 'faiyum' ? R.fish : 0) - g.families * R.eats, gone = 0;
+        if (left < 0 && g.idea === 'trade') left += R.help;
+        if (left < 0) { gone = Math.min(g.families - 1, Math.ceil(-left / R.eats)); g.families -= gone; left = 0; }
+        g.huts = g.huts.slice(0, g.families); g.stored = left;
+        const joined = n < 3 ? Math.max(0, Math.min(grow, Math.floor(left / R.welcome), R.maxFamilies - g.families)) : 0;
+        g.families += joined; g.stored -= joined * R.welcome; place(joined, home);
+        g.years.push({ flood: floods[n - 1], gone, hit: hit.length });
+      }
+      return e.endingOf(g);
+    };
+    let games = 0;
+    for (const site in d.LANDS) for (const floods of e.FLOOD_PLANS) for (const home of ['high', 'bank', 'desert', 'mix']) for (const grow of [0, 1, 9]) for (const idea of ['ditch', 'move', 'trade']) { const x = game(site, floods, home, grow, idea); if (x) { games++; seen[x] = (seen[x] || 0) + 1; } }
+    for (const id in ENDINGS) { if (!(seen[id] > games * .03)) out.push(`ending ${id} is too rare: ${seen[id] || 0} of ${games} games`); if (seen[id] > games * .3) out.push(`ending ${id} is too common`); if (!FACTS[ENDINGS[id].fact]) out.push(`ending ${id} has no checked fact`); }
+    for (const id in seen) if (!ENDINGS[id]) out.push(`ending ${id} has no words`);
+    for (let i = 0; i < 400; i++) { const last = e.pickFloods(false).join(), next = e.pickFloods(false, last); if (next.join() === last || new Set(next).size < 2) { out.push('floods repeated'); break; } }
+    return out;
+  });
+  problems.push(...replay);
   await browser.close(); server.close();
   if (problems.length) { console.log('\n' + problems.length + ' problems:\n' + problems.join('\n')); process.exit(1); }
   console.log('All checks passed.');

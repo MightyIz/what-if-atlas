@@ -3,11 +3,15 @@
 import { h, $ } from './core/dom.js';
 import { icon } from './art/icons.js';
 import { person, AVATARS } from './art/people.js';
+import { endingPicture } from './art/endings.js';
+import { ENDINGS } from './data/nile1.js';
 import * as store from './core/store.js';
 
 const put = (cls, ...els) => { $('app').className = cls; $('app').replaceChildren(...els.flat().filter(Boolean)); scrollTo(0, 0); };
 const big = (text, onclick, attrs = {}) => h('button', { class: 'big', type: 'button', onclick, ...attrs }, text);
 const plain = (text, onclick) => h('button', { class: 'plain', type: 'button', onclick }, text);
+
+const ALL = Object.keys(ENDINGS), found = p => p.endings?.length || 0;
 
 export function title({ onOpen }) {
   put('title', h('div', { class: 'cover' },
@@ -25,7 +29,7 @@ export function who({ onPlay, onNew, onJournal }) {
     const saved = store.game(chosen), busy = saved && saved.step > 0;
     go.replaceChildren(big(busy ? 'Keep playing' : chosen.length > 1 ? 'Play together' : 'Play', () => onPlay([...chosen], false)),
       ...(busy ? [plain('Start over', e => { if (e.target.dataset.sure) onPlay([...chosen], true); else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this game'; } })] : []),
-      ...(chosen.length === 1 ? [plain('My journal', () => onJournal(chosen[0]))] : []));
+      ...(chosen.length === 1 ? [plain('My journal' + (found(store.player(chosen[0])) ? ` (${found(store.player(chosen[0]))} of ${ALL.length} endings)` : ''), () => onJournal(chosen[0]))] : []));
   };
   const grid = h('div', { class: 'people' }, all.map(p => h('button', { type: 'button', 'data-player': p.id, onclick: () => {
     const i = chosen.indexOf(p.id);
@@ -58,12 +62,19 @@ export function newPlayer({ onDone, onBack }) {
     }), plain('Back', onBack)), h('p', { class: 'small' }, 'Names and journals stay on this device.'));
 }
 
+/** Every ending of the chapter: the ones this player has found, and a clue for each of the others. */
+const endings = p => h('section', { class: 'page endings' }, h('h2', {}, 'Endings to find'), h('small', {}, `The Nile: The River. Found: ${found(p)} of ${ALL.length}`),
+  h('div', { class: 'shelf' }, [...ALL].sort((a, b) => !!p.endings?.includes(b) - !!p.endings?.includes(a)).map(id => {
+    const e = ENDINGS[id], got = !!p.endings?.includes(id);
+    return h('article', { 'data-ending': id, class: got ? 'got' : '' }, endingPicture(id, { found: got }), h('h3', {}, got ? e.name : 'Not found yet'), h('p', {}, got ? 'Real Egypt: ' + e.real : e.clue));
+  })));
+
 export function journal(id, { onBack }) {
   const p = store.player(id), pages = p.journal || [];
-  put('leaf book', h('h1', {}, `${p.name}’s journal`),
+  put('leaf book', h('h1', {}, `${p.name}’s journal`), endings(p),
     pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.picture && icon(e.picture, e.picture),
       e.word && h('p', {}, `My village was ${e.word}.`), e.changed && h('p', {}, e.changed), e.why && h('p', {}, e.why), e.text && h('p', {}, e.text),
-      h('small', {}, `We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
+      h('small', {}, `${ENDINGS[e.ending] ? `Ending: ${ENDINGS[e.ending].name}. ` : ''}We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
     h('div', { class: 'go' }, big('Back', onBack), plain('Remove this player', e => {
       if (e.target.dataset.sure) { store.removePlayer(id); onBack(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this player and journal'; }
     })));

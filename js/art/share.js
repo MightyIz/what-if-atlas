@@ -1,7 +1,8 @@
 /* The What If Atlas: sharing out the harvest. A big food basket, the families, and the store room.
  * TAG: ART-SHARE
  * Players drag each piece of food to a family or the store room. A tap sends a piece where it is needed most.
- * Food can be taken back again until the player is done. */
+ * Food can be taken back again until the player is done.
+ * A hand shows how to drag, until the player moves some food. It comes back if nothing happens for a while. */
 import { svg, calm } from '../core/dom.js';
 import { family, friend, friendDefs } from './people.js';
 import { runTime, sprite } from './studio.js';
@@ -16,6 +17,10 @@ const badge = (x, y, n) => `<circle cx="${x}" cy="${y}" r="29" fill="#fff8e3" st
 const PILE = [[-46, -66], [0, -72], [46, -66], [-84, -38], [-30, -44], [30, -44], [84, -38], [-100, -8], [-52, -10], [0, -12], [52, -10], [100, -8]];
 /** The studio's three store rooms: which one to show for this much food. */
 const roomFor = n => n ? n < 8 ? 'store_room_half_full' : 'store_room_full' : 'store_room_empty';
+
+/** A pointing hand with its fingertip at 0, 0. */
+const HAND = `<path d="M-9 6Q-9 -5 0 -5Q9 -5 9 6V34Q13 29 19 32Q23 34 23 40Q28 36 32 40Q35 43 34 49Q40 47 42 54V72Q42 92 24 95H6Q-6 94 -14 80L-27 60Q-29 51 -21 50Q-15 49 -9 57Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+const HAND_WAIT = 7000;                                     // the hand comes back after this many milliseconds
 
 /** families: how many. basket: list of 'wheat' and 'fish'. store: pieces already saved. eats: pieces each family needs.
  * onChange() runs after every move. onFull() runs when food is offered to a family that has enough. */
@@ -33,7 +38,7 @@ export function shareScene({ families, basket, store, eats, who, onChange, onFul
     <path d="M-1500 ${foot - 34}Q200 ${foot - 70} 2200 ${foot - 30}V2300H-1500Z" fill="#8ac653"/>
     <ellipse cx="${X}" cy="${foot - 2}" rx="170" ry="16" fill="#00000026"/><ellipse cx="${SX}" cy="${foot - 2}" rx="104" ry="12" fill="#00000026"/>
     ${friend(66, foot + 8, 158)}
-    <g id="s-people"></g><g id="s-store"></g><g id="s-basket"></g><g id="s-hits"></g><rect class="aim" rx="22" style="display:none"/><g id="s-air"></g></svg>`);
+    <g id="s-people"></g><g id="s-store"></g><g id="s-basket"></g><g id="s-hits"></g><g id="s-demo" pointer-events="none"></g><rect class="aim" rx="22" style="display:none"/><g id="s-air"></g></svg>`);
   const q = s => el.querySelector(s);
 
   const spots = () => [{ id: 'basket', ...B }, { id: 'store', ...STORE }, ...plates.map((_, i) => ({ id: i, ...cell(i) }))];
@@ -55,7 +60,7 @@ export function shareScene({ families, basket, store, eats, who, onChange, onFul
   q('#s-store').innerHTML = `<g id="s-room"></g><g id="s-sign"></g>`;
   const weave = wobble => { for (const [id, key] of [['#s-back', 'food_basket'], ['#s-front', 'food_basket_front']]) q(id).innerHTML = sprite(key, X, foot, 430, wobble ? 'wobble' : 'idle', { once: true }); };
   weave();
-  let resting;
+  let resting, locked = false;
 
   /** `fresh` is the place that food was just put, and `from` is where it was taken. */
   function draw(fresh, from) {
@@ -64,7 +69,7 @@ export function shareScene({ families, basket, store, eats, who, onChange, onFul
       const c = cell(i), mid = c.x + c.w / 2, full = plate.length >= eats, y = c.y + tall, mood = full ? 'happy' : plate.length && !outOfFood() ? 'idle' : 'hungry';
       put('#s-plate' + i, `<rect x="${c.x + 6}" y="${c.y - 6}" width="${c.w - 12}" height="${c.h - 6}" rx="22" fill="${full ? '#cfe88f' : '#fff8e3'}" fill-opacity="${full ? .95 : .55}" stroke="${INK}" stroke-width="4"/>`
         + Array.from({ length: eats }, (_, k) => { const x = mid + (k - (eats - 1) / 2) * 66, py = y + 36; return `<circle cx="${x}" cy="${py}" r="28" fill="#fff" stroke="${INK}" stroke-width="4" ${plate[k] ? '' : 'stroke-dasharray="9 8"'}/>` + (plate[k] ? piece(plate[k], x, py, 70) : ''); }).join(''));
-      if (last['#s-family' + i] !== mood) put('#s-family' + i, family(i, mid, y, big ? 184 : 134, mood), mood);
+      if (last['#s-family' + i] !== mood) put('#s-family' + i, family(i, mid, y, big ? 172 : 134, mood), mood);
     });
     const rim = foot - 117;
     put('#s-food', food.slice(-PILE.length).map((k, i) => piece(k, X + PILE[i][0], rim + PILE[i][1] - (k === 'fish' ? 26 : 0), 146, PILE[i][0] / 5)).join(''));
@@ -78,11 +83,30 @@ export function shareScene({ families, basket, store, eats, who, onChange, onFul
     }
     put('#s-sign', `<rect x="${SX - 96}" y="${foot + 10}" width="192" height="44" rx="12" fill="#fff8e3" stroke="${INK}" stroke-width="4"/><text x="${SX}" y="${foot + 42}" text-anchor="middle" font-size="29" font-weight="800">Store room</text>` + badge(SX + 82, foot - 206, saved.length));
   }
+  // The hand drags a piece from the basket to a hungry family, over and over. When the basket is empty it starts at the store room
+  let waiting;
+  function showHow() {
+    const i = plates.findIndex(p => p.length < eats), from = food.length ? 'basket' : 'store';
+    if (locked || i < 0 || outOfFood()) return;
+    const c = cell(i), [x0, y0] = from === 'basket' ? [X, foot - 150] : [SX, foot - 70], [x1, y1] = [c.x + c.w / 2, c.y + tall + 30], kind = pile(from).at(-1);
+    const way = `M${x0} ${y0}Q${(x0 + x1) / 2 + 40} ${(y0 + y1) / 2} ${x1} ${y1}`;
+    q('#s-demo').innerHTML = [[12, '#fff'], [5, INK]].map(([w, c]) => `<path d="${way}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="2 18"/>`).join('')
+      + `<g id="s-hand" transform="translate(${(x0 + x1) / 2} ${(y0 + y1) / 2})">${piece(kind, 0, -30, 130)}${HAND}</g>`;
+    if (calm()) return;                                     // a still picture: the dots, the hand and the food halfway
+    const at = (x, y, size) => `translate(${x}px, ${y}px) scale(${size})`;
+    q('#s-hand').animate([
+      { transform: at(x0, y0, 1.25), opacity: 0 }, { transform: at(x0, y0, 1.25), opacity: 1, offset: .12 }, { transform: at(x0, y0, 1), opacity: 1, offset: .25, easing: 'ease-in-out' },
+      { transform: at(x1, y1, 1), opacity: 1, offset: .75 }, { transform: at(x1, y1, 1.25), opacity: 1, offset: .87 }, { transform: at(x1, y1, 1.25), opacity: 0 },
+    ], { duration: 2800, iterations: Infinity });
+  }
+  function hideHow() {
+    q('#s-demo').innerHTML = ''; clearTimeout(waiting);
+    waiting = setTimeout(() => { if (el.isConnected && !q('.ghost')) showHow(); }, HAND_WAIT);
+  }
   const change = (id, from) => { draw(id, from); onChange?.(); };
   /** Moves the top piece from one place to another. */
   const give = (from, to) => { pile(to).push(pile(from).pop()); change(to, from); };
 
-  let locked = false;
   const { letGo } = dragging(el, {
     grab: target => { const id = target.closest('[data-spot]')?.dataset.spot, from = id === undefined ? null : isNaN(id) ? id : +id; return !locked && from !== null && pile(from).length ? { from, kind: pile(from).at(-1) } : null; },
     lift: d => { pile(d.from).pop(); draw(); q('#s-air').innerHTML = `<g class="ghost">${piece(d.kind, 0, -34, 170, 0, d.kind === 'fish' ? 'flop' : 'bounce')}</g>`; },
@@ -101,16 +125,21 @@ export function shareScene({ families, basket, store, eats, who, onChange, onFul
     const hungry = plates.findIndex(p => p.length < eats);
     if (hungry >= 0) give(id, hungry); else if (id === 'basket') give('basket', 'store');
   };
+  el.addEventListener('pointerdown', () => { hideHow(); el.classList.remove('keys'); });
+  el.addEventListener('keyup', () => el.classList.add('keys'));                            // only a keyboard needs to see which place is chosen
   el.addEventListener('click', tap);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e); } });
   draw();
+  // The hand's animation only runs once the picture is on the page
+  const start = tries => { if (el.isConnected) showHow(); else if (tries) requestAnimationFrame(() => start(tries - 1)); };
+  start(60);
 
   return {
     el,
     hungry: () => plates.filter(p => p.length < eats).length,
     left: () => food.length,
     outOfFood,
-    lock() { locked = true; letGo(); },
+    lock() { locked = true; letGo(); hideHow(); },
     /** Sends everything still in the basket to the store room, one piece after another. */
     async storeRest(wait) {
       const [x0, y0] = middle('basket'), [x1, y1] = middle('store');

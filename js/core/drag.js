@@ -7,6 +7,7 @@ export function dragging(el, { grab, lift, move, drop, back }) {
   let held = null;
   const at = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse());
   const letGo = () => { const h = held; held = null; if (h?.up) back(h.thing); };
+  el.addEventListener('mousedown', e => e.preventDefault());                              // a tap must not leave a focus box behind
   el.addEventListener('pointerdown', e => {
     if (held) return;
     const thing = grab(e.target, at(e));

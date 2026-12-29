@@ -15,6 +15,8 @@ import { speak } from '../core/voice.js';
 import { buildable, everyTile, kindOf, level } from '../data/land.js';
 import { FACTS } from '../data/facts.js';
 import * as T from '../data/nile1.js';
+import { endingPicture } from '../art/endings.js';
+import { endingOf, pickFloods } from './endings.js';
 
 export const RULES = {
   families: 3, maxFamilies: 6,
@@ -27,9 +29,11 @@ export const RULES = {
   fish: 2, trade: 3, help: 5,
 };
 
-export const newGame = ids => ({ chapter: 'nile1', players: ids, step: 0, turn: 0, stars: 0, families: RULES.families, stored: 0, years: [], drafts: {}, started: Date.now(),
-  // At level 12 the last two floods come in either order, so nobody can plan by heart
-  floods: ids.some(i => player(i).level === 12) && Math.random() < .5 ? ['normal', 'low', 'high'] : [...T.FLOODS] });
+/** The floods are a surprise in every game (js/chapter/endings.js). `again` is true when anyone here has played before. */
+export function newGame(ids) {
+  const all = ids.map(player), again = all.some(p => p.journal?.length || p.endings?.length);
+  return { chapter: 'nile1', players: ids, step: 0, turn: 0, stars: 0, families: RULES.families, stored: 0, years: [], drafts: {}, started: Date.now(), again, floods: pickFloods(!again, all.find(p => p.floods)?.floods) };
+}
 
 /** How many levels of land this flood covers, after the place and any ditch are counted.
  * Pass false to leave the ditch out: it waters fields, but never floods a hut. */
@@ -200,7 +204,7 @@ async function share(s, { basket, store }) {
   const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big', type: 'button' });
   const show = extra => {
     const k = scene.hungry(), stuck = scene.outOfFood();
-    note.textContent = (extra ? s.t(extra) + ' ' : '') + (k && stuck ? 'All the food is gone.' : k ? `Hungry families: ${k}` : scene.left() ? 'Everyone is fed!' : 'Everyone is fed, and the rest is stored!');
+    note.textContent = (extra ? s.t(extra) + ' ' : '') + (k && stuck ? 'All the food is gone.' : k ? `Hungry families: ${k}${scene.left() ? '' : '. Drag food from the store room!'}` : scene.left() ? 'Everyone is fed! Drag the rest to the store room, or tap the button.' : 'Everyone is fed, and the rest is stored!');
     go.textContent = !k && scene.left() ? 'Store the rest' : 'Done sharing';
     go.disabled = k > 0 && !stuck;
   };
@@ -224,7 +228,7 @@ const year = n => async s => {
 
   // The flood season: the diagram shows how high, then the map shows how far
   let refresh = openMap(s, map, title);
-  await s.tell(T.YEAR.start[n], 'face', 'Watch the river');
+  await s.tell(n === 1 && g.again ? T.YEAR.again : T.YEAR.start[n], 'face', 'Watch the river');
   const wet = reach(g, flood), top = reach(g, flood, false);
   diagram();
   await v.water(wet, s.wait);
@@ -343,7 +347,7 @@ const year = n => async s => {
     await placeHuts(s, map, joined, { words: T.PLACE.welcome });
     await s.tell(joined ? { 6: 'Welcome, new friends!', 8: `Your village grows to ${g.families} families. More hands for the fields!` } : { 6: 'You saved it all. Smart!', 8: 'All of it goes into the grain pits, safe for a bad year.' }, 'face-happy');
   }
-  g.years[n - 1] = { flood, crop, fish, lost, gone, joined, helped, families: g.families, stored: g.stored };
+  g.years[n - 1] = { flood, crop, fish, lost, hit: hit.length, gone, joined, helped, families: g.families, stored: g.stored };
   s.save();
   if (n === 2) await s.ask(T.QUESTIONS.years);
 };
@@ -386,15 +390,31 @@ async function idea(s) {
   await s.tell({ 6: 'You did it! You changed history!', 8: `Your village ${options.find(o => o.id === win).did}. You just changed history!` }, 'face-happy');
 }
 
+// --- THE ENDING: what the village became. It goes in every player's journal -----------------------------------
+async function ending(s) {
+  const g = giveTiles(s.g), all = () => g.players.map(player), total = Object.keys(T.ENDINGS).length;
+  if (!g.ending) {
+    g.ending = endingOf(g);
+    g.isNew = all().filter(p => !p.endings?.includes(g.ending)).map(p => p.id);
+    for (const p of all()) savePlayer({ ...p, floods: g.floods.join(), endings: [...new Set([...(p.endings || []), g.ending])] });
+    s.save();
+  }
+  const e = T.ENDINGS[g.ending];
+  s.show(h('div', { class: 'finale' }, h('p', {}, 'Your village became'), h('h1', {}, e.name), endingPicture(g.ending, { moving: true }),
+    g.isNew.length ? h('b', { class: 'new' }, 'New ending!') : null,
+    all().map(p => h('p', {}, `${g.players.length > 1 ? p.name + ': ' : 'Endings found: '}${p.endings.length} of ${total}`))));
+  await s.tell(e.say, g.ending === 'hungry' ? 'face-sad' : 'face-happy');
+}
+
 // --- 6. YOUR EGYPT BESIDE REAL EGYPT ------------------------------------------------------------------------
 export function compare(g) {
   const site = T.SITES[g.site], big = T.IDEA.options.find(o => o.id === g.idea), began = [].concat(g.homeFirst ?? homes(g)), first = began.map(k => T.HOMES.find(o => o.id === k).real).join(' and ');
-  const bad = g.years.reduce((n, y) => n + y.gone, 0), low = g.years.find(y => y.flood === 'low');
+  const bad = g.years.reduce((n, y) => n + y.gone, 0), floods = g.years.map(y => T.FLOODS[y.flood]);
   return [
     { pic: 'hut', title: 'The place', mine: `Your village settled at ${site.name === 'Faiyum lake' ? 'the Faiyum lake' : site.name}${g.triedDesert ? ', after the desert was too dry' : ''}.`, real: site.real, facts: [site.fact, ...(g.triedDesert ? ['desert'] : [])] },
     { pic: 'hill', title: 'The huts', mine: `You built ${first}${g.idea === 'move' ? ', then moved to high ground' : ''}.`, real: 'In the delta, towns stood on natural high places. During a flood they looked like islands.', facts: ['high'] },
     { pic: 'mud', title: 'The soil', mine: `You tested the soil. Your guess was ${SOILS[g.guess].name.toLowerCase()}, and flood mud grew the best wheat.`, real: 'Real farmers planted in the wet mud after each flood. They called their country Kemet, the “black land”.', facts: ['sowing', 'kemet', 'soil'] },
-    { pic: 'water', title: 'The bad year', mine: bad ? `${bad} ${bad === 1 ? 'family' : 'families'} had to leave when food ran out.` : low?.helped ? 'The low flood left you short, but neighbors shared their food.' : 'Your village made it through the low flood without losing anyone.', real: 'Low floods could bring hunger, and very high floods could wreck villages. Saving grain mattered.', facts: ['badfloods', 'faiyum'] },
+    { pic: 'water', title: 'The floods', mine: `The river brought ${floods.slice(0, -1).join(', ')} and ${floods.at(-1)}. ` + (bad ? `${bad} ${bad === 1 ? 'family' : 'families'} had to leave when food ran out.` : g.years.some(y => y.helped) ? 'You ran short of food, but neighbors shared theirs.' : 'Nobody had to leave.'), real: 'Low floods could bring hunger, and very high floods could wreck villages. Saving grain mattered.', facts: ['badfloods', 'faiyum'] },
     { pic: big.icon, title: 'The big idea', mine: `Your village ${big.did}.`, real: big.real, facts: [big.fact] },
     { pic: 'star', title: 'What came next', mine: `After 3 years you had ${g.families} ${g.families === 1 ? 'family' : 'families'} and ${g.stored} ${g.stored === 1 ? 'piece' : 'pieces'} of saved food.`, real: 'Villages grew into towns. Egypt became one country in about 3150 BC. The Nile flooded every summer until a big dam stopped it in 1970.', facts: ['king', 'dam'] },
   ];
@@ -431,7 +451,7 @@ async function journal(s) {
             : field('text', 'My paragraph', 8)));
     await s.tell(T.JOURNAL.intro, 'face-talk', 'Put it in my journal');
     const me = player(p.id);
-    me.journal = [{ chapter: 'The Nile: The River', date: new Date().toLocaleDateString(), ...draft, families: g.families, idea: big.did, stars: g.stars }, ...(me.journal || [])];
+    me.journal = [{ chapter: 'The Nile: The River', date: new Date().toLocaleDateString(), ...draft, families: g.families, idea: big.did, stars: g.stars, ending: g.ending }, ...(me.journal || [])];
     savePlayer(me);
     (g.written ??= []).push(p.id); s.save();
   }
@@ -442,7 +462,10 @@ async function end(s) {
   const g = s.g;
   s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, picture('farmer_man', 'cheer', 'person'), g.players.map(player).map(p => person(p.who, { face: 'face-happy', label: p.name })), picture('farmer_woman', 'cheer', 'person')),
     h('h1', {}, 'Chapter 1 complete'), stats(g)));
-  await s.tell({ 6: 'You did it! You know the secret of the Nile: the mud! See you in the next chapter.', 8: 'Well done! You found the secret of the Nile: a river that brings its own rich soil. Play again, make different choices, and see what changes.' }, 'face-happy', 'Close the book');
+  // A clue for an ending this player has not found, as a reason to play again. The hungry one is only suggested last
+  const hidden = Object.keys(T.ENDINGS).filter(id => !s.p.endings?.includes(id));
+  const happy = hidden.filter(id => id !== 'hungry'), from = happy.length ? happy : hidden, clue = from[Math.floor(Math.random() * from.length)];
+  await s.tell(`${s.t(T.END.done)} ${clue ? `${T.END.more} ${T.ENDINGS[clue].clue}` : T.END.all}`, 'face-happy', 'Close the book');
 }
 
 const farm = n => ({ job: T.JOBS.year, run: year(n) });
@@ -454,6 +477,7 @@ export const STEPS = [
   farm(1), farm(2),
   { job: T.JOBS.idea, run: idea },
   farm(3),
+  { run: ending },
   { job: T.JOBS.timelines, run: timelines },
   { run: journal },
   { run: end },
