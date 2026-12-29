@@ -3,6 +3,15 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0013 (2026-12-29)
+
+- How do you say Khufu? KOO-foo! The first time a name, a hard word or an Egyptian word comes up, the game shows how to say it.
+- Underlined words can be tapped. Each one opens a page that says it out loud and tells you what it is.
+- A new encyclopedia, with pages for people, places, things and words. Play to find them all.
+- The book button at the top shows a picture when you find something new. Tap it to read about it.
+- Tap a picture of an item, such as the grain basket, a pyramid stone or the hippo, to open its page.
+- The reading voice gets help with names it might say wrong.
+
 ## v01.0012 (2026-12-29)
 
 - The granite quarry at Elephantine now fits Khufu's time: a wooden lever, round pounding stones and a coil of rope. The crane and the metal saw are gone.

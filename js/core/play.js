@@ -6,6 +6,7 @@ import { h, $, calm } from './dom.js';
 import { icon } from '../art/icons.js';
 import { person, setFace } from '../art/people.js';
 import { player, saveGame } from './store.js';
+import { rich, setReaders } from './words.js';
 import { speak, hush, isReading, setReading } from './voice.js';
 
 let run = 0;
@@ -17,8 +18,10 @@ export const forLevel = (words, level) => typeof words === 'string' ? words : wo
 export function makeStage(g, me) {
   const mine = me, alive = () => mine === run;
   const show = h('section', { class: 'show' }), words = h('p', { class: 'words', 'aria-live': 'polite' }), acts = h('div', { class: 'acts' });
+  let now = '';                                               // the Sage's words as plain text, for reading aloud
+  const put = w => { now = s.t(w); words.replaceChildren(...rich(now).filter(Boolean)); };
   const sage = person('sage', { bust: true, label: 'The Wise Old Sage' });
-  const again = h('button', { class: 'hear', type: 'button', 'aria-label': 'Read this to me', onclick: () => speak(words.textContent) }, icon('speaker'));
+  const again = h('button', { class: 'hear', type: 'button', 'aria-label': 'Read this to me', onclick: () => speak(now) }, icon('speaker'));
   const head = h('div', { class: 'head' }), panel = h('section', { class: 'panel' }, head, h('div', { class: 'talk' }, h('div', { class: 'sage' }, sage), h('div', { class: 'bubble' }, words, again)), acts);
   $('app').className = 'play';
   $('app').replaceChildren(show, panel);
@@ -38,10 +41,10 @@ export function makeStage(g, me) {
     face(f) { setFace(sage, f); },
     say(w, face = 'face') {
       if (!alive()) return;
-      words.textContent = s.t(w); setFace(sage, face); acts.replaceChildren();
+      put(w); setFace(sage, face); acts.replaceChildren();
       head.replaceChildren(); panel.hidden = false;
       panel.scrollTop = 0;
-      readOut(words.textContent);
+      readOut(now);
     },
     /** The picture fills the screen, and the Sage's panel becomes a card on top of it. Lasts until the step ends. */
     full() { if (alive()) $('app').classList.add('full'); },
@@ -51,22 +54,22 @@ export function makeStage(g, me) {
       if (!calm() && !panel.hidden) await panel.animate({ transform: 'translateY(40px)', opacity: 0 }, { duration: 130, easing: 'ease-in' }).finished;
       if (!alive() || mineToo !== cards) return;
       s.say(w, face);
-      head.replaceChildren(h('h2', {}, title), h('button', { class: 'shut', type: 'button', 'aria-label': 'Close this card', onclick: () => { cards++; hush(); panel.hidden = true; onClose?.(); } }, '✕'));
+      head.replaceChildren(h('h2', {}, rich(title, { spell: / to /.test(title) ? 'never' : 'end' })), h('button', { class: 'shut', type: 'button', 'aria-label': 'Close this card', onclick: () => { cards++; hush(); panel.hidden = true; onClose?.(); } }, '✕'));
       s.acts(...body);
       if (!calm()) panel.animate([{ transform: 'translateY(70px)', opacity: 0 }, {}], { duration: 240, easing: 'cubic-bezier(.2, 1.2, .4, 1)' });
     },
     /** Changes the Sage's words and keeps the buttons that are showing. */
-    react(w, face = 'face') { if (alive()) { words.textContent = s.t(w); setFace(sage, face); readOut(words.textContent); } },
+    react(w, face = 'face') { if (alive()) { put(w); setFace(sage, face); readOut(now); } },
     acts(...els) { if (alive()) acts.replaceChildren(...els); },
     /** One big button. Resolves on a tap. */
     next: (label = 'Next') => new Promise(r => s.acts(h('button', { class: 'big', type: 'button', onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(); } } }, label))),
     async tell(w, face, label) { s.say(w, face); await s.next(label); },
     /** Picture cards. options: [{ id, label, note, icon }]. Resolves with the id. */
     pick: (options, { off = [] } = {}) => new Promise(r => {
-      readOut([words.textContent, ...options.filter(o => !off.includes(o.id)).map(o => o.label + '.')].join(' '));
+      readOut([now, ...options.filter(o => !off.includes(o.id)).map(o => o.label + '.')].join(' '));
       s.acts(h('div', { class: 'cards n' + options.length }, options.map(o =>
       h('button', { class: 'card', type: 'button', 'data-id': o.id, disabled: off.includes(o.id), onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(o.id); } } },
-        typeof o.icon === 'string' ? icon(o.icon) : o.icon, h('span', {}, h('b', {}, o.label), o.note && h('small', {}, o.note))))));
+        typeof o.icon === 'string' ? icon(o.icon) : o.icon, h('span', {}, h('b', {}, rich(o.label, { tap: false })), o.note && h('small', {}, rich(o.note, { tap: false })))))));
     }),
     /** A question from the Sage. A wrong answer gets a hint (except at level 12) and another try. */
     async ask(q) {
@@ -101,6 +104,7 @@ export async function playChapter(g, steps, onDone) {
   const me = ++run;
   while (me === run && g.step < steps.length) {
     const step = steps[g.step], s = makeStage(g, me);
+    setReaders(g.players, s.p.id);
     if (step.job) await s.pass(s.p, step.job);
     else setReading(!!s.p.read);
     await step.run(s);

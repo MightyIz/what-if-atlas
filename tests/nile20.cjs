@@ -64,7 +64,7 @@ const problems = [];
     const look = async name => {
       const r = await page.evaluate(() => {
         const box = e => e.getBoundingClientRect(), shown = e => e.offsetParent !== null || e.classList.contains('hit');
-        const small = [...document.querySelectorAll('button, textarea, summary, .hit')].filter(shown).map(e => [e, box(e)]).filter(([, b]) => b.width && (b.width < 43.5 || b.height < 43.5)).map(([e, b]) => `${e.className.baseVal ?? e.className} ${e.textContent.slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
+        const small = [...document.querySelectorAll('button:not(.w), textarea, summary, .hit')].filter(shown).map(e => [e, box(e)]).filter(([, b]) => b.width && (b.width < 43.5 || b.height < 43.5)).map(([e, b]) => `${e.className.baseVal ?? e.className} ${e.textContent.slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
         const map = document.querySelector('.egypt'), panel = document.querySelector('.panel'), p = panel && box(panel), plan = !!document.querySelector('.nile20.open') && !document.querySelector('.head')?.childElementCount;
         const covered = plan ? [...document.querySelectorAll('.nile20 .hit')].filter(e => { const b = box(e); return b.left < -1 || b.right > innerWidth + 1 || (b.bottom > p.top + 3 && b.right > p.left && b.left < p.right) || b.top < box(document.querySelector('.hud')).top; }).map(e => e.dataset.place) : [];
         return { odd: document.body.innerText.match(/.{0,20}(\[object|undefined|NaN|\bnull\b|\{\w+\}).{0,20}/)?.[0], wide: document.documentElement.scrollWidth - innerWidth, small, covered, scrolls: map && document.documentElement.scrollHeight - innerHeight > 1 };

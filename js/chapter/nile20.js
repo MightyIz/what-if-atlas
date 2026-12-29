@@ -9,6 +9,7 @@ import { picture } from '../art/studio.js';
 import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20.js';
 import { player, savePlayer } from '../core/store.js';
 import { hush, speak } from '../core/voice.js';
+import { meet, rich } from '../core/words.js';
 import { FACTS } from '../data/facts.js';
 import * as T from '../data/nile20.js';
 import * as R from './rules20.js';
@@ -175,6 +176,7 @@ function plan(s, { board, paint }, on) {
     on.town = id => {
       if (sent(id)) return;
       board.select(id);
+      if (id === 'elephantine') meet('quarry');
       const note = T.PLACE_NOTES[id];
       open({ title: nameOf(id), words: note, body: townBody(id) });
     };
@@ -205,7 +207,7 @@ function plan(s, { board, paint }, on) {
       if (sent(id)) return;
       const from = R.ids(g).filter(x => R.canFound(g, x)).sort((a, b) => g.towns[b].people - g.towns[a].people)[0], ok = from && R.boatsLeft(g);
       board.select(id);
-      open({ title: nameOf(id), words: T.PLACE_NOTES[id], body: [h('p', { class: 'gift' }, icon('plus'), `${T.PLACE_NOTES[id].gift}. A new town takes a boat, 2 people and 4 grain.`), ok ? button(`Send families from ${nameOf(from)}`, () => go(from, id, 'found')) : h('p', { class: 'left' }, R.boatsLeft(g) ? 'No town can spare 2 people and 4 grain yet.' : 'All your boats are busy this year.')] });
+      open({ title: nameOf(id), words: T.PLACE_NOTES[id], body: [h('p', { class: 'gift' }, icon('plus'), h('span', {}, rich(`${T.PLACE_NOTES[id].gift}. A new town takes a boat, 2 people and 4 grain.`))), ok ? button(`Send families from ${nameOf(from)}`, () => go(from, id, 'found')) : h('p', { class: 'left' }, R.boatsLeft(g) ? 'No town can spare 2 people and 4 grain yet.' : 'All your boats are busy this year.')] });
     };
     on.sail = (from, to) => {
       if (!R.boatsLeft(g)) return on.noBoat();
@@ -245,7 +247,7 @@ function plan(s, { board, paint }, on) {
 async function ending(s) {
   const g = s.g, e = T.ENDINGS[g.ending ??= R.endingOf(g)], years = Math.min(g.year - 1, R.RULES.years);
   g.took = years; s.save();
-  s.show(h('div', { class: 'finale' }, h('p', {}, R.done(g) ? `You finished in ${years} years` : 'After 20 years'), h('h1', {}, e.name), pyramidPicture(Math.min(1, g.blocks / g.need), R.done(g) ? 'happy' : g.ending === 'towns' ? 'idle' : 'worried'),
+  s.show(h('div', { class: 'finale' }, h('p', {}, R.done(g) ? `You finished in ${years} years` : 'After 20 years'), h('h1', {}, rich(e.name, { spell: 'never' })), pyramidPicture(Math.min(1, g.blocks / g.need), R.done(g) ? 'happy' : g.ending === 'towns' ? 'idle' : 'worried'),
     h('div', { class: 'stats' }, h('span', {}, pic('family'), h('b', {}, R.people(g)), ' people'), h('span', {}, icon('hut'), h('b', {}, R.ids(g).length), ' towns'), h('span', {}, icon('star'), h('b', {}, g.stars)))));
   await s.tell(e.say, 'face-happy');
 }
@@ -264,8 +266,8 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, pic(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, r.mine),
-    h('div', { class: 'real' }, h('p', {}, r.real), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
+  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, pic(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, rich(r.mine)),
+    h('div', { class: 'real' }, h('p', {}, rich(r.real)), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
   await s.tell(T.TIMELINES, 'face-talk', 'I read them');
   s.say(T.WHATIF.ask);
   s.g.whatif = await s.pick(T.WHATIF.options.map(([label, i]) => ({ id: label, label, icon: pic(i) }))); s.save();

@@ -5,6 +5,7 @@ import { icon } from './art/icons.js';
 import { person, AVATARS } from './art/people.js';
 import { endingPicture } from './art/endings.js';
 import { ENDINGS } from './data/nile1.js';
+import { progress, rich } from './core/words.js';
 import * as store from './core/store.js';
 
 const put = (cls, ...els) => { $('app').className = cls; $('app').replaceChildren(...els.flat().filter(Boolean)); scrollTo(0, 0); };
@@ -25,7 +26,7 @@ export function title({ onOpen }) {
     h('div', { class: 'keeper' }, person('sage', { face: 'face-happy', label: 'The Wise Old Sage' }))));
 }
 
-export function who({ onPlay, onNew, onJournal }) {
+export function who({ onPlay, onNew, onJournal, onWords }) {
   const all = store.players(), chosen = [];
   const go = h('div', { class: 'go' });
   const update = () => {
@@ -37,7 +38,7 @@ export function who({ onPlay, onNew, onJournal }) {
         big(busy ? 'Keep playing' : chosen.length > 1 && !alone ? 'Play together' : 'Play', () => onPlay([...chosen], false, page.id), { disabled: alone }),
         busy && !alone ? plain('Start over', e => { if (e.target.dataset.sure) onPlay([...chosen], true, page.id); else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this game'; } }) : null);
     })),
-      ...(chosen.length === 1 ? [plain('My journal' + (found(store.player(chosen[0])) ? ` (${found(store.player(chosen[0]))} of ${ALL.length} endings)` : ''), () => onJournal(chosen[0]))] : []));
+      ...(chosen.length === 1 ? [plain('My journal' + (found(store.player(chosen[0])) ? ` (${found(store.player(chosen[0]))} of ${ALL.length} endings)` : ''), () => onJournal(chosen[0])), plain(`My encyclopedia (${progress(chosen[0])} pages)`, () => onWords(chosen[0]))] : []));
   };
   const grid = h('div', { class: 'people' }, all.map(p => h('button', { type: 'button', 'data-player': p.id, onclick: () => {
     const i = chosen.indexOf(p.id);
@@ -74,7 +75,7 @@ export function newPlayer({ onDone, onBack }) {
 const endings = p => h('section', { class: 'page endings' }, h('h2', {}, 'Endings to find'), h('small', {}, `The Nile: The River. Found: ${found(p)} of ${ALL.length}`),
   h('div', { class: 'shelf' }, [...ALL].sort((a, b) => !!p.endings?.includes(b) - !!p.endings?.includes(a)).map(id => {
     const e = ENDINGS[id], got = !!p.endings?.includes(id);
-    return h('article', { 'data-ending': id, class: got ? 'got' : '' }, endingPicture(id, { found: got }), h('h3', {}, got ? e.name : 'Not found yet'), h('p', {}, got ? 'Real Egypt: ' + e.real : e.clue));
+    return h('article', { 'data-ending': id, class: got ? 'got' : '' }, endingPicture(id, { found: got }), h('h3', {}, got ? e.name : 'Not found yet'), h('p', {}, rich(got ? 'Real Egypt: ' + e.real : e.clue)));
   })));
 
 export function journal(id, { onBack }) {

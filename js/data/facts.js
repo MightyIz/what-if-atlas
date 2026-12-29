@@ -48,6 +48,11 @@ const S = {
   wikiEl: ['Wikipedia: Elephantine', 'https://en.wikipedia.org/wiki/Elephantine'],
   wikiBu: ['Wikipedia: Bubastis', 'https://en.wikipedia.org/wiki/Bubastis'],
   wikiHe: ['Wikipedia: Hermopolis', 'https://en.wikipedia.org/wiki/Hermopolis'],
+  mw: ['Merriam-Webster dictionary', 'https://www.merriam-webster.com/'],
+  mwPapyrus: ['Merriam-Webster: papyrus', 'https://www.merriam-webster.com/dictionary/papyrus'],
+  mwHippo: ['Merriam-Webster: hippopotamus', 'https://www.merriam-webster.com/dictionary/hippopotamus'],
+  mwDelta: ['Merriam-Webster: delta', 'https://www.merriam-webster.com/dictionary/delta'],
+  friesian: ['Kelley Ross: The Pronunciation of Ancient Egyptian', 'https://friesian.com/egypt.htm'],
   wikiCo: ['Wikipedia: Qift (Coptos)', 'https://en.wikipedia.org/wiki/Qift'],
 };
 export const FACTS = {
@@ -97,5 +102,11 @@ export const FACTS = {
   bubastis: ['Bubastis, in the delta, was already a town when the Great Pyramid was built, with a palace for its governor.', S.wikiBu],
   hermopolis: ['Hermopolis was called Khemenu. It was the capital of its region from the Old Kingdom, the age of the pyramids.', S.wikiHe],
   coptos: ['Coptos, called Gebtu, was where trips to the Red Sea set out along a desert valley road.', S.wikiCo],
+  // For the encyclopedia, checked 2026-12-29
+  papyrus: ['Papyrus is a tall plant of the Nile valley. The soft middle of its stems was cut into strips and pressed to make something to write on.', S.mwPapyrus],
+  hipponame: ['A hippopotamus is a very large animal that lives mostly in water and eats plants. Its name comes from Greek words that mean “river horse”.', S.mwHippo],
+  deltaword: ['A delta is a triangle or fan of land made of the mud and sand that a river drops at its mouth.', S.mwDelta],
+  wordbook: ['The meanings of everyday words in the encyclopedia, such as granite, limestone, lever and surplus, were checked in a dictionary.', S.mw],
+  oldwords: ['The Egyptians did not write down their vowels, so experts today add an “e” or an “a” to be able to say their words. Nobody knows exactly how the words sounded.', S.friesian],
   newtowns: ['The builders’ town at Giza was built specially by the king. An old record also says that Khufu’s father, Sneferu, set up 35 royal estates in one year, though experts argue about the exact words.', S.lost, S.palermo],
 };

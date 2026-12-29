@@ -160,7 +160,7 @@ export function nileBoard(g, on, room) {
     /** Someone or something that comes to a town for a surprise: a hippo, King Khufu, or a boat on the river below the town. No key sends it away. */
     visit(id, key, anim, once) {
       visitor = key ? [id, key, anim, once] : null;
-      const [x, y] = at[id]; q('#n-guest').innerHTML = key ? (key.startsWith('nile_boat') ? sprite(key, x - u(12), y + u(118), u(112), anim, { once }) : sprite(key, x - u(PLACES[id].side * 46), y + u(30), u(112), anim, { once })) : '';
+      const [x, y] = at[id]; q('#n-guest').setAttribute('pointer-events', key ? 'auto' : 'none'); q('#n-guest').innerHTML = key ? (key.startsWith('nile_boat') ? sprite(key, x - u(12), y + u(118), u(112), anim, { once }) : sprite(key, x - u(PLACES[id].side * 46), y + u(30), u(112), anim, { once })) : '';
       return key && once ? runTime(key, anim) : 0;
     },
   };

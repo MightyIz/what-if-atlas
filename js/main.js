@@ -5,6 +5,7 @@ import { startUpdates } from './core/update.js';
 import { loadPeople } from './art/people.js';
 import { loadStudio } from './art/studio.js';
 import { loadMaps } from './art/map.js';
+import { openBook, setReaders, startWords } from './core/words.js';
 import { icon } from './art/icons.js';
 import * as store from './core/store.js';
 import * as voice from './core/voice.js';
@@ -17,7 +18,7 @@ import * as screens from './screens.js';
 const PAGES = { nile1: { ...nile1, name: 'The Nile: The River' }, nile20: { ...nile20, name: '20 Years on the Nile' } };
 
 const bar = playing => {
-  $('home').hidden = $('voice').hidden = !playing;
+  $('home').hidden = $('voice').hidden = $('wordbook').hidden = !playing;
   $('place').textContent = playing ? PAGES[playing].name : '';
 };
 const paintVoice = () => {
@@ -29,18 +30,19 @@ const paintVoice = () => {
 
 function showTitle() { bar(false); screens.title({ onOpen: showWho }); }
 function showWho() {
-  stopRun(); bar(false); store.flag.set('playing', null);
-  screens.who({ onPlay: play, onNew: () => screens.newPlayer({ onDone: showWho, onBack: showWho }), onJournal: id => screens.journal(id, { onBack: showWho }) });
+  stopRun(); bar(false); setReaders([]); store.flag.set('playing', null);
+  screens.who({ onPlay: play, onNew: () => screens.newPlayer({ onDone: showWho, onBack: showWho }), onWords: id => { setReaders([id]); openBook(); }, onJournal: id => screens.journal(id, { onBack: showWho }) });
 }
 function play(ids, fresh, page = 'nile1') {
   if (fresh) store.removeGame(ids, page);
   const g = store.game(ids, page) ?? PAGES[page].newGame(ids);
   store.saveGame(g); store.flag.set('playing', { ids, page });
   bar(page);
+  setReaders(g.players);
   playChapter(g, PAGES[page].STEPS, () => { store.removeGame(ids, page); showWho(); });
 }
 
-startUpdates();
+startUpdates(); startWords();
 $('home').onclick = () => { showWho(); toast('Saved. Come back any time.'); };
 $('voice').onclick = () => { voice.setReading(!voice.isReading()); if (voice.isReading()) document.querySelector('.hear')?.click(); };
 voice.onChange(paintVoice); paintVoice();
