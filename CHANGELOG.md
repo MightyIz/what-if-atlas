@@ -3,6 +3,10 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0012 (2026-12-29)
+
+- The granite quarry at Elephantine now fits Khufu's time: a wooden lever, round pounding stones and a coil of rope. The crane and the metal saw are gone.
+
 ## v01.0011 (2026-12-29)
 
 - 20 Years on the Nile now has its own art from the cartoon studio: the pyramid in five stages, towns, boats, bakeries, breweries and more.

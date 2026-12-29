@@ -47,7 +47,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 `assets/studio/` holds the people, buildings, boats and food from the game folder "The What If Atlas" in Iz's cartoon studio, listed in its `manifest.json`. To refresh them:
 
-1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, and adds the front of the food basket on its own, so food can sit inside it.
+1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, picks which one to use when a graphic is in the folder twice (`SKIP`), and adds the front of the food basket on its own, so food can sit inside it.
 2. Export the folder from `ready.txt` at size 512 with the cartoon studio skill (`studio.cjs folder`).
 3. Run `python3 tools/pack_art.py EXPORT_FOLDER`.
 

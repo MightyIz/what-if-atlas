@@ -3,6 +3,9 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0012", "date": "2026-12-29", "notes": [
+    "The granite quarry at Elephantine now fits Khufu's time: a wooden lever, round pounding stones and a coil of rope. The crane and the metal saw are gone.",
+  ] },
   { "v": "v01.0011", "date": "2026-12-29", "notes": [
     "20 Years on the Nile now has its own art from the cartoon studio: the pyramid in five stages, towns, boats, bakeries, breweries and more.",
     "Towns grow bigger on the map as more people move in, and stones drop onto the pyramid.",

@@ -7,6 +7,7 @@ GRAPHICS.txt is the studio's `graphics` collection, one JSON record per line. Ex
 - Some drawings name a color that was never saved with them, and the studio paints those parts gray. FILL gives them
   the color from their "about" line. It only fills gaps, so a color saved in the studio always wins.
 - Khufu's cream crown is so close to a light skin color that the studio tints it brown. SWAP makes it a cleaner white.
+- Leaves out drawings in SKIP, for graphics that are in the game folder twice.
 - Adds "Food basket front": the food basket without its back, so food can sit inside it.
 Nothing is changed in the studio itself.
 """
@@ -20,11 +21,19 @@ FILL = {
 }
 SWAP = {'Pharaoh Khufu': {'crown': ('#f6f2e6', '#fbf9f6')}}
 
+SKIP = {
+    'gcmy83ot1m5rln': 'Granite quarry with a crane and a metal saw. The newer one has a lever and pounding stones',
+    'gcmy86crwm1vmu': 'Baker in a modern chef hat and shoes. The first one is dressed for ancient Egypt',
+    'gcmy86ecwjn69r': 'Brewer in a modern cap and shoes. The first one is dressed for ancient Egypt',
+    'gcmy86bekykl36': 'Khufu without the talk, happy and worried animations that the story uses',
+}
+
 out = []
 for line in open(sys.argv[1]):
     try: r = json.loads(line)
     except ValueError: continue
     d = r.get('data') or {}
+    if r.get('id') in SKIP: continue
     if d.get('project') == GAME:
         colors = d.setdefault('colors', {})
         for slot, c in FILL.get(d['name'], {}).items(): colors.setdefault(slot, c)

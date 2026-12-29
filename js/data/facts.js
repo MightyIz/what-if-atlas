@@ -26,6 +26,7 @@ const S = {
   openstax: ['OpenStax World History: Early Civilizations', 'https://openstax.org/books/world-history-volume-1/pages/3-1-early-civilizations'],
   flood: ['Wikipedia: Flooding of the Nile', 'https://en.wikipedia.org/wiki/Flooding_of_the_Nile'],
   // For "20 Years on the Nile", checked 2026-12-29
+  wikiPyr: ['Wikipedia: Egyptian pyramid construction techniques', 'https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques'],
   aera: ['Ancient Egypt Research Associates: Feeding the pyramid workers', 'https://aeraweb.org/feeding-pyramid-workers/'],
   lost: ['Ancient Egypt Research Associates: The Lost City of the Pyramids', 'https://aeraweb.org/lost-city/'],
   nova: ['PBS NOVA: Excavating the Lost City, with Mark Lehner', 'https://www.pbs.org/wgbh/nova/article/lehner-giza'],
@@ -81,6 +82,7 @@ export const FACTS = {
   feast: ['Bones in the builders’ town show that they ate beef, sheep and goat. Much of the meat was probably shared out at feasts, such as the new year.', S.nova],
   doctor: ['Finds at the builders’ town show that workers were valued and had medical care.', S.ngG],
   vizier: ['The vizier was second only to the king. Khufu’s vizier Hemiunu is believed to have planned the Great Pyramid.', S.hemiunu],
+  quarry: ['Granite was too hard for copper tools alone, so it was pounded with hard round stones such as dolerite. Khufu’s builders had no pulleys or iron tools. Levers, ramps and sledges are the likeliest ways they moved stone.', S.wikiPyr],
   granite: ['Granite for the king’s room came by river from Aswan, beside Elephantine island, more than 900 kilometers away. Some blocks weigh up to 80 tonnes.', S.wikiG, S.wikiEl],
   limestone: ['Most of the stone was limestone cut right at Giza. The white outside stone came by boat from Tura, across the Nile.', S.wikiG, S.merer],
   merer: ['An inspector named Merer kept a diary of about 40 boatmen who carried white limestone from Tura to Giza for the Great Pyramid.', S.merer],
