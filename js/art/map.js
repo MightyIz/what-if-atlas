@@ -5,8 +5,10 @@
 import { h, svg, calm } from '../core/dom.js';
 import { iconShape } from './icons.js';
 
-let maps;
-export const loadMaps = async () => { maps = await (await fetch('assets/map/projection.json')).json(); };
+let maps, nile;
+export const loadMaps = async () => { [maps, nile] = await Promise.all(['projection', 'nile'].map(async f => (await fetch(`assets/map/${f}.json`)).json())); };
+/** The river on the map of Egypt, as points from south to north (tools/river_line.py). */
+export const nileLine = () => nile;
 
 /** Longitude and latitude to map units. */
 export function spot(name, lon, lat) {

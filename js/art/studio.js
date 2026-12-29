@@ -12,6 +12,9 @@ export async function loadStudio() {
   for (const g of graphics) { art[g.key] = g; new Image().src = src(g); }            // starts loading, so nothing pops in late
 }
 
+/** Whether the studio has made this picture yet. */
+export const hasArt = key => !!art[key];
+
 /** The sheet, moved along one frame at a time by the `frames` rule in css/style.css. `anim` null keeps it still. */
 function film(g, anim, once) {
   const row = Math.max(0, g.animations.findIndex(a => a.key === anim)), a = g.animations[row], time = a.frames / a.fps;

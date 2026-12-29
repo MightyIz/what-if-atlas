@@ -3,6 +3,16 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0010 (2026-12-29)
+
+- A whole new page in the book: 20 Years on the Nile! You run Egypt for King Khufu, and build the Great Pyramid.
+- Grow grain in real towns on a real map of the Nile. Build bakeries and breweries to feed your builders, and watch the pyramid rise.
+- Drag from one town to another to send a boat with grain, people or granite. Send families to start new towns.
+- Surprises along the way: low floods, a stuck boat, a hungry hippo and more. They come in a different order every game.
+- If you change your mind, tap Undo.
+- At the end, see your Egypt beside the real one, and what might have happened with more canals or store rooms.
+- After you pick your character, choose which page to play. Each page keeps its own saved game.
+
 ## v01.0009 (2026-12-28)
 
 - Endings to collect! Your village can turn into 8 different places, depending on what you choose and what the river does.

@@ -26,6 +26,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - The repository stays private. (2026-12-27)
 - Design and test for iPhone and iPad: touch first, 44px targets. (2026-12-27)
 - Check every historical, geographic and scientific fact against a reliable source before it goes in the game, and record the source. The facts in `PLAN.md` have not been checked. (2026-12-27)
+- "20 Years on the Nile" is a second page of the book. Its first version is for one player with one pyramid. Playing together and more pyramids wait until Iz has tried it. (2026-12-29)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 
 ## Working on the code

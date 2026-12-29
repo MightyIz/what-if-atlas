@@ -36,6 +36,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |
+| 20 Years on the Nile | A new game mode: 20 years to grow the population, build bakeries, breweries and a pyramid, found towns, and ship food and people up and down the Nile. The first version has three towns, one pyramid, surprise years and new towns to found. Playing together and more pyramids wait until Iz has tried it (2026-12-29) |
 | Working rules | The rules in `CLAUDE.md` all apply, including checking every fact and keeping real children's details out (2026-12-27) |
 | Backup | GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas` (2026-12-27) |
 | Code organization | All code is clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big (2026-12-27) |
@@ -67,6 +68,15 @@ v01.0009 (2026-12-28) added endings and surprise floods. These parts were also C
 - the 8 endings, their names, and what earns each one (`js/chapter/endings.js`)
 - a player's first game has a good flood first, then a very high and a low one in either order. After that the floods can come in any mix, but never the same three as the game before
 - endings not found yet show a shadow and a "What if" clue
+
+v01.0010 (2026-12-29) added 20 Years on the Nile. These parts were Claude's choices:
+
+- the player is King Khufu's vizier, and each year is one turn: the flood, sometimes a surprise, planning, then everyone eats and builds
+- the first towns are Memphis, Abydos and Elephantine. Bubastis, Hermopolis, Coptos and Edfu can be founded, and each has its own gift
+- one bakery and one brewery feed 4 builders. The pyramid stops halfway until 6 loads of granite arrive from Elephantine
+- the game ends early if the pyramid is finished early. There are 5 endings
+- the Sage gives a tip for every step, except at level 12
+- the first boat each way asks whether the sail goes up or down, and year 4 has the damp sand test
 
 ## Suggested
 

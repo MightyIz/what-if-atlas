@@ -135,7 +135,7 @@ const problems = [];
         await look('new'); await page.getByText('Join the game').click();
       }
       for (const b of await page.locator('[data-player]').all()) await b.click();
-      await look('who'); await page.locator('.go .big').click();
+      await look('who'); await page.locator('[data-page=nile1] .big').click();
 
       const firstFloods = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games']))[0].floods);
       if (firstFloods[0] !== 'normal' || new Set(firstFloods).size !== 3) bad('a first game should meet all three floods, the good one first: ' + firstFloods);
@@ -202,7 +202,7 @@ const problems = [];
           if (after !== step) bad('the game did not resume at the same step');
           await page.locator('#home').click(); await page.locator('.who').waitFor();
           for (const b of await page.locator('[data-player]').all()) await b.click();
-          await page.getByText('Keep playing').click();
+          await page.locator('[data-page=nile1]').getByText('Keep playing').click();
         }
       }
       await page.locator('.finale').waitFor(); await look('ending');
@@ -228,7 +228,7 @@ const problems = [];
       if (SHOTS) await page.locator('.endings').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
       if (await page.locator('.book .page:not(.endings) b').count()) bad('journal text was treated as HTML');
       // Play again: the floods are different, and the Sage says so
-      await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('.go .big').click(); await page.locator('.play').waitFor();
+      await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('[data-page=nile1] .big').click(); await page.locator('.play').waitFor();
       const again = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'])).at(-1));
       if (!again.again || again.floods.join() === (t.floods || firstFloods).join()) bad('the next game brought the same floods');
       console.log(`✓ ${t.name} on ${t.screen}`);

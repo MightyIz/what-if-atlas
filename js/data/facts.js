@@ -1,6 +1,6 @@
 /* The What If Atlas: every checked fact in the game, with where it was checked.
  * TAG: DATA-FACTS
- * Rule: no fact goes in the game without an entry here. Checked 2026-12-27 for v01.0001.
+ * Rule: no fact goes in the game without an entry here. Checked 2026-12-27 for v01.0001, and 2026-12-29 for "20 Years on the Nile".
  * After changing this file, run `node tools/make_docs.mjs` to refresh docs/FACTS.md. */
 const S = {
   natgeo: ['National Geographic: Why ancient Egyptians needed the flooding of the Nile', 'https://www.nationalgeographic.com/history/article/nile-flooding-ancient-egypt'],
@@ -25,6 +25,29 @@ const S = {
   fitz: ['Fitzwilliam Museum: Boats', 'https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf'],
   openstax: ['OpenStax World History: Early Civilizations', 'https://openstax.org/books/world-history-volume-1/pages/3-1-early-civilizations'],
   flood: ['Wikipedia: Flooding of the Nile', 'https://en.wikipedia.org/wiki/Flooding_of_the_Nile'],
+  // For "20 Years on the Nile", checked 2026-12-29
+  aera: ['Ancient Egypt Research Associates: Feeding the pyramid workers', 'https://aeraweb.org/feeding-pyramid-workers/'],
+  lost: ['Ancient Egypt Research Associates: The Lost City of the Pyramids', 'https://aeraweb.org/lost-city/'],
+  nova: ['PBS NOVA: Excavating the Lost City, with Mark Lehner', 'https://www.pbs.org/wgbh/nova/article/lehner-giza'],
+  ieee: ['IEEE Spectrum: How many people did it take to build the Great Pyramid?', 'https://spectrum.ieee.org/how-many-people-did-it-take-to-build-the-great-pyramid'],
+  wikiG: ['Wikipedia: Great Pyramid of Giza', 'https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza'],
+  ngG: ['National Geographic: How were the pyramids of Giza built?', 'https://www.nationalgeographic.com/history/article/giza-pyramids'],
+  merer: ['Wikipedia: Diary of Merer', 'https://en.wikipedia.org/wiki/Diary_of_Merer'],
+  past: ['The Past: The development and construction of watercraft', 'https://the-past.com/feature/the-development-and-construction-of-watercraft/'],
+  uva: ['University of Amsterdam: wet sand and the pyramid stones', 'https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html'],
+  live: ['Live Science: How ancient Egyptians moved pyramid stones', 'https://www.livescience.com/45285-how-egyptians-moved-pyramid-stones.html'],
+  met: ['The Met: Hippopotami in ancient Egypt', 'https://www.metmuseum.org/essays/hippopotami-in-ancient-egypt'],
+  hemiunu: ['Wikipedia: Hemiunu', 'https://en.wikipedia.org/wiki/Hemiunu'],
+  ship: ['Wikipedia: Khufu ship', 'https://en.wikipedia.org/wiki/Khufu_ship'],
+  sneferu: ['Wikipedia: Sneferu', 'https://en.wikipedia.org/wiki/Sneferu'],
+  chicago: ['University of Chicago: silos at Edfu', 'https://news.uchicago.edu/story/archaeologists-find-silos-and-administration-center-early-egyptian-city'],
+  palermo: ['University of Chicago: the 7th count of Sneferu in the Palermo Stone', 'https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/7th_count_of_sneferu_in_the_palermo_stone.pdf'],
+  wikiMem: ['Wikipedia: Memphis', 'https://en.wikipedia.org/wiki/Memphis,_Egypt'],
+  wikiAb: ['Wikipedia: Abydos', 'https://en.wikipedia.org/wiki/Abydos,_Egypt'],
+  wikiEl: ['Wikipedia: Elephantine', 'https://en.wikipedia.org/wiki/Elephantine'],
+  wikiBu: ['Wikipedia: Bubastis', 'https://en.wikipedia.org/wiki/Bubastis'],
+  wikiHe: ['Wikipedia: Hermopolis', 'https://en.wikipedia.org/wiki/Hermopolis'],
+  wikiCo: ['Wikipedia: Qift (Coptos)', 'https://en.wikipedia.org/wiki/Qift'],
 };
 export const FACTS = {
   flow: ['The Nile flows from south to north, into the Mediterranean Sea.', S.natgeoedu, S.fitz],
@@ -50,4 +73,27 @@ export const FACTS = {
   ditch: ['A famous early picture of digging a ditch to guide water is on King Scorpion’s mace head, from about 3200 to 3000 BC. Some experts think it shows a ceremony.', S.scorpion, S.farm],
   king: ['Egypt became one country under one king in about 3150 BC.', S.whe],
   dam: ['The yearly flood stopped in 1970, when the Aswan High Dam was finished.', S.natgeo, S.flood],
+  pyramid: ['The Great Pyramid was built for King Khufu about 4,600 years ago, from about 2.3 million blocks. It was about 147 meters tall, and stayed the tallest thing people had built for more than 3,700 years.', S.wikiG],
+  twenty: ['Herodotus, writing about 2,000 years later, was told that 100,000 people worked in shifts for 20 years. Today some experts think it took about 26 years.', S.ieee, S.wikiG],
+  workers: ['Experts disagree about how many people built it. Mark Lehner, who dug up the builders’ town, thinks about 20,000 lived there at a time. An engineer’s estimate is fewer than 7,000.', S.nova, S.ieee],
+  duty: ['Most builders were ordinary Egyptians who came from villages all over the country for weeks or months at a time. They had to come, as a duty to the king.', S.nova, S.wikiG],
+  bread: ['The builders’ town at Giza had bakeries, and hundreds of thousands of pieces of big bell-shaped bread pots. Bread and beer were given out as pay. Beer jars are the second most common pot there, but no brewery has been found there yet.', S.aera, S.nova, S.lost],
+  feast: ['Bones in the builders’ town show that they ate beef, sheep and goat. Much of the meat was probably shared out at feasts, such as the new year.', S.nova],
+  doctor: ['Finds at the builders’ town show that workers were valued and had medical care.', S.ngG],
+  vizier: ['The vizier was second only to the king. Khufu’s vizier Hemiunu is believed to have planned the Great Pyramid.', S.hemiunu],
+  granite: ['Granite for the king’s room came by river from Aswan, beside Elephantine island, more than 900 kilometers away. Some blocks weigh up to 80 tonnes.', S.wikiG, S.wikiEl],
+  limestone: ['Most of the stone was limestone cut right at Giza. The white outside stone came by boat from Tura, across the Nile.', S.wikiG, S.merer],
+  merer: ['An inspector named Merer kept a diary of about 40 boatmen who carried white limestone from Tura to Giza for the Great Pyramid.', S.merer],
+  sails: ['The Nile’s current carries boats north, and for much of the year the wind blows south. The Egyptian sign for “travel north” was a boat with its sail down, and “travel south” was a boat with its sail up.', S.past],
+  dampsand: ['In tests, the right amount of water in sand halved the pull needed to move a sledge. Dry sand heaps up in front of it, and too much water is no help. A later Egyptian tomb painting shows a man pouring water in front of a sledge.', S.uva, S.live],
+  hippo: ['Hippos came out at night and could strip a farmer’s field. An ancient papyrus says that the worm took half the crop and the hippopotamus ate the rest.', S.met],
+  cedar: ['Cedar wood came to Egypt by ship, most likely from Lebanon. Khufu’s own cedar ship, 43 meters long, was buried beside his pyramid.', S.ship, S.sneferu],
+  graincoin: ['Grain was used like money in ancient Egypt, so a grain store was also a bank.', S.chicago],
+  edfu: ['Later, Edfu had at least seven round grain silos, each about 6 meters wide. They date from about 1630 to 1520 BC, long after the pyramids.', S.chicago],
+  memphis: ['Memphis was the capital of Egypt in the time of the pyramids. Its old name meant “the white walls”.', S.wikiMem],
+  abydos: ['Abydos is one of the oldest towns in Egypt, and the first kings were buried there. A giant brewery there dates from about 3100 BC, long before the pyramids.', S.wikiAb],
+  bubastis: ['Bubastis, in the delta, was already a town when the Great Pyramid was built, with a palace for its governor.', S.wikiBu],
+  hermopolis: ['Hermopolis was called Khemenu. It was the capital of its region from the Old Kingdom, the age of the pyramids.', S.wikiHe],
+  coptos: ['Coptos, called Gebtu, was where trips to the Red Sea set out along a desert valley road.', S.wikiCo],
+  newtowns: ['The builders’ town at Giza was built specially by the king. An old record also says that Khufu’s father, Sneferu, set up 35 royal estates in one year, though experts argue about the exact words.', S.lost, S.palermo],
 };

@@ -11,6 +11,11 @@ const put = (cls, ...els) => { $('app').className = cls; $('app').replaceChildre
 const big = (text, onclick, attrs = {}) => h('button', { class: 'big', type: 'button', onclick, ...attrs }, text);
 const plain = (text, onclick) => h('button', { class: 'plain', type: 'button', onclick }, text);
 
+/** The pages of the book that can be played, in order. js/main.js starts them. */
+const PAGES = [
+  { id: 'nile1', icon: 'hut', name: 'The River', about: 'Chapter 1. Start a village by the Nile.' },
+  { id: 'nile20', icon: 'pyramid', name: '20 Years on the Nile', about: 'Run Egypt and build the Great Pyramid.', solo: true },
+];
 const ALL = Object.keys(ENDINGS), found = p => p.endings?.length || 0;
 
 export function title({ onOpen }) {
@@ -26,9 +31,12 @@ export function who({ onPlay, onNew, onJournal }) {
   const update = () => {
     for (const b of grid.querySelectorAll('[data-player]')) b.setAttribute('aria-pressed', String(chosen.includes(b.dataset.player)));
     if (!chosen.length) return go.replaceChildren(h('p', {}, all.length ? 'Tap your character. Tap more than one to play together.' : 'Add a player to begin.'));
-    const saved = store.game(chosen), busy = saved && saved.step > 0;
-    go.replaceChildren(big(busy ? 'Keep playing' : chosen.length > 1 ? 'Play together' : 'Play', () => onPlay([...chosen], false)),
-      ...(busy ? [plain('Start over', e => { if (e.target.dataset.sure) onPlay([...chosen], true); else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this game'; } })] : []),
+    go.replaceChildren(h('div', { class: 'pages' }, PAGES.map(page => {
+      const saved = store.game(chosen, page.id), busy = saved && saved.step > 0, alone = page.solo && chosen.length > 1;
+      return h('section', { 'data-page': page.id }, icon(page.icon), h('div', {}, h('h2', {}, page.name), h('p', {}, alone ? 'For one player. Pick just one character.' : page.about)),
+        big(busy ? 'Keep playing' : chosen.length > 1 && !alone ? 'Play together' : 'Play', () => onPlay([...chosen], false, page.id), { disabled: alone }),
+        busy && !alone ? plain('Start over', e => { if (e.target.dataset.sure) onPlay([...chosen], true, page.id); else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this game'; } }) : null);
+    })),
       ...(chosen.length === 1 ? [plain('My journal' + (found(store.player(chosen[0])) ? ` (${found(store.player(chosen[0]))} of ${ALL.length} endings)` : ''), () => onJournal(chosen[0]))] : []));
   };
   const grid = h('div', { class: 'people' }, all.map(p => h('button', { type: 'button', 'data-player': p.id, onclick: () => {
@@ -74,7 +82,7 @@ export function journal(id, { onBack }) {
   put('leaf book', h('h1', {}, `${p.name}’s journal`), endings(p),
     pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.picture && icon(e.picture, e.picture),
       e.word && h('p', {}, `My village was ${e.word}.`), e.changed && h('p', {}, e.changed), e.why && h('p', {}, e.why), e.text && h('p', {}, e.text),
-      h('small', {}, `${ENDINGS[e.ending] ? `Ending: ${ENDINGS[e.ending].name}. ` : ''}We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
+      h('small', {}, e.line || `${ENDINGS[e.ending] ? `Ending: ${ENDINGS[e.ending].name}. ` : ''}We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
     h('div', { class: 'go' }, big('Back', onBack), plain('Remove this player', e => {
       if (e.target.dataset.sure) { store.removePlayer(id); onBack(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this player and journal'; }
     })));
