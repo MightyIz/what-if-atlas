@@ -2,7 +2,7 @@
  * TAG: CORE-SAVE
  * Players, games and journals stay in this browser, on this device. Nothing is sent anywhere.
  *   whatif.players  list of { id, name, who, level, read, journal: [] }
- *   whatif.games    saved games by key: one per solo player, one per group of players */
+ *   whatif.games    saved games by key: one per solo player, one per group of players, for each page of the book */
 const memory = {};
 export let canSave = true;
 
@@ -34,6 +34,8 @@ export function removePlayer(id) {
 
 // --- Games ---
 export const keyFor = ids => [...ids].sort().join('+');
-export const game = ids => read('games', {})[keyFor(ids)];
-export function saveGame(g) { write('games', { ...read('games', {}), [keyFor(g.players)]: g }); }
-export function removeGame(ids) { const all = read('games', {}); delete all[keyFor(ids)]; write('games', all); }
+/** Each page of the book keeps its own saved game. Chapter 1 came first, so its key has no name on it. */
+const slot = (ids, page = 'nile1') => keyFor(ids) + (page === 'nile1' ? '' : '@' + page);
+export const game = (ids, page) => read('games', {})[slot(ids, page)];
+export function saveGame(g) { write('games', { ...read('games', {}), [slot(g.players, g.chapter)]: g }); }
+export function removeGame(ids, page) { const all = read('games', {}); delete all[slot(ids, page)]; write('games', all); }

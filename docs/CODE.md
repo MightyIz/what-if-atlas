@@ -14,6 +14,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-UPDATE` | `js/core/update.js` | Tap the version to update |
 | `CORE-VOICE` | `js/core/voice.js` | Reading aloud |
 | `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
+| `CORE-WORDS` | `js/core/words.js` | Tappable words, how to say them, and the encyclopedia |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `ART-LOAD` | `js/art/people.js` | Loads the Sage and the players, changes their faces, and places families and farmers |
 | `ART-STUDIO` | `js/art/studio.js` | Moving pictures from Iz's cartoon studio |
@@ -28,30 +29,46 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `RULES-ENDINGS` | `js/chapter/endings.js` | The surprise floods, and which ending a village earns |
 | `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |
 | `DATA-LAND` | `js/data/land.js` | The tiles of each village's land, and which flood reaches them |
+| `CHAPTER-NILE20` | `js/chapter/nile20.js` | 20 Years on the Nile: the order of play and its cards |
+| `RULES-NILE20` | `js/chapter/rules20.js` | 20 Years on the Nile: every number, the endings, and the Sage's tips |
+| `DATA-NILE20` | `js/data/nile20.js` | 20 Years on the Nile: all the words, at four levels |
+| `ART-NILE20` | `js/art/nile20.js` | 20 Years on the Nile: the map with towns, boats and the pyramid |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
+| `DATA-WORDS` | `js/data/words.js` | Every encyclopedia page: how to say it, what it is, its picture and facts |
 | `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the players into `assets/art/` |
 | `ART-PACK` | `tools/pack_art.py` | Packs the studio's art into `assets/studio/` |
 | `MAP-BUILD` | `tools/build_map.py` | Builds the maps into `assets/map/` |
+| `MAP-RIVER` | `tools/river_line.py` | Writes the line that boats follow into `assets/map/nile.json` |
 | `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
-| `TESTS` | `tests/play.cjs` | Plays the whole game and checks it |
+| `WORDS-SHEET` | `tools/words_sheet.mjs` | Fills or compares the encyclopedia's Google Sheet |
+| `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
+| `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
+| `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
 
 `assets/art/sage.svg` is the Wise Old Sage from Civ Iz, copied from Iz's cartoon studio.
 
 ### Art from the studio
 
-`assets/studio/` holds the families, farmers, village child, food, basket and store rooms from the game folder "The What If Atlas" in Iz's cartoon studio, listed in its `manifest.json`. To refresh them:
+`assets/studio/` holds the people, buildings, boats and food from the game folder "The What If Atlas" in Iz's cartoon studio, listed in its `manifest.json`. To refresh them:
 
-1. Export the folder at size 512 with the cartoon studio skill (`studio.cjs folder`).
-2. Export the food basket again with everything inside its `back` part removed, as `prop/food_basket_front`, so food can sit between the back and the front.
+1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, picks which one to use when a graphic is in the folder twice (`SKIP`), and adds the front of the food basket on its own, so food can sit inside it.
+2. Export the folder from `ready.txt` at size 512 with the cartoon studio skill (`studio.cjs folder`).
 3. Run `python3 tools/pack_art.py EXPORT_FOLDER`.
+
+### Art for 20 Years on the Nile
+
+The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards' pictures are in `townScene`, and the surprise visitors are in `surprise` in `js/chapter/nile20.js`.
 
 ## Common changes
 
+- **Add or change an encyclopedia page:** `js/data/words.js`. Any new name in the game needs a page there, or `npm test` fails. Text on screen goes through `rich()` in `js/core/words.js`, which makes the words tappable.
+- **Bring in edits from Iz's Google Sheet:** download it as CSV and run `node tools/words_sheet.mjs --compare FILE`. Check any new fact first and add its source. Then update `js/data/words.js`, and the sheet if the wording changed on the way.
 - **Change words:** `js/data/nile1.js`.
 - **Make it easier or harder:** `RULES` in `js/chapter/nile1.js`.
 - **Add or change an ending:** the rule in `js/chapter/endings.js`, the words in `ENDINGS` in `js/data/nile1.js`, and the picture in `js/art/endings.js`.
 - **Change a village's land:** the letter grids in `js/data/land.js`.
-- **Add a chapter:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, and start it from `js/main.js`.
+- **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
+- **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
 
 ## Publishing
 

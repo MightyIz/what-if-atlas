@@ -3,6 +3,38 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0013 (2026-12-29)
+
+- How do you say Khufu? KOO-foo! The first time a name, a hard word or an Egyptian word comes up, the game shows how to say it.
+- Underlined words can be tapped. Each one opens a page that says it out loud and tells you what it is.
+- A new encyclopedia, with pages for people, places, things and words. Play to find them all.
+- The book button at the top shows a picture when you find something new. Tap it to read about it.
+- Tap a picture of an item, such as the grain basket, a pyramid stone or the hippo, to open its page.
+- The reading voice gets help with names it might say wrong.
+
+## v01.0012 (2026-12-29)
+
+- The granite quarry at Elephantine now fits Khufu's time: a wooden lever, round pounding stones and a coil of rope. The crane and the metal saw are gone.
+
+## v01.0011 (2026-12-29)
+
+- 20 Years on the Nile now has its own art from the cartoon studio: the pyramid in five stages, towns, boats, bakeries, breweries and more.
+- Towns grow bigger on the map as more people move in, and stones drop onto the pyramid.
+- Tap a town to see its baker, brewer or stonecutter at work.
+- King Khufu tells you his plan at the start, and comes back at the end to see what you built.
+- The hippo munches your grain on the map. Chase it, and it runs! The stuck boat can be pulled free, too.
+- Boats show what they carry: a grain basket, a family or a block of granite.
+
+## v01.0010 (2026-12-29)
+
+- A whole new page in the book: 20 Years on the Nile! You run Egypt for King Khufu, and build the Great Pyramid.
+- Grow grain in real towns on a real map of the Nile. Build bakeries and breweries to feed your builders, and watch the pyramid rise.
+- Drag from one town to another to send a boat with grain, people or granite. Send families to start new towns.
+- Surprises along the way: low floods, a stuck boat, a hungry hippo and more. They come in a different order every game.
+- If you change your mind, tap Undo.
+- At the end, see your Egypt beside the real one, and what might have happened with more canals or store rooms.
+- After you pick your character, choose which page to play. Each page keeps its own saved game.
+
 ## v01.0009 (2026-12-28)
 
 - Endings to collect! Your village can turn into 8 different places, depending on what you choose and what the river does.

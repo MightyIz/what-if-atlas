@@ -1,0 +1,176 @@
+/* The What If Atlas: every name, hard word and item in the encyclopedia: how to say it, and what it is.
+ * TAG: DATA-WORDS
+ * The part in CAPITALS is said the loudest: KOO-foo.
+ *   word   the title of its page           forms  how it appears in the game, if not just `word`. [form, say] when it sounds different
+ *   say    how to say it                   voice  a spelling that helps the reading voice, for names it may get wrong
+ *   what   the page, by age                facts  keys in js/data/facts.js that back it up
+ *   src    where `say` was checked: a key of SAID. 'rule' means no dictionary lists it, so it was worked out
+ *   old    an ancient Egyptian word        plain  an easy word: it has a page, but is not underlined in the game's text
+ *   art    studio graphics and icons that open this page when tapped. The first one is the page's picture
+ * After changing this file, run `node tools/make_docs.mjs` to refresh docs/WORDS.md. */
+export const SAID = {
+  mw: ['Merriam-Webster', 'https://www.merriam-webster.com/dictionary/'],
+  wiki: ['Wikipedia', 'https://en.wikipedia.org/wiki/'],
+  rule: ['Worked out, because no dictionary lists it. See “How the words are said”', ''],
+};
+export const PARTS = { people: 'People', places: 'Places', things: 'Things', words: 'Words to know' };
+
+export const WORDS = {
+  // --- People ---
+  khufu: { part: 'people', word: 'Khufu', say: 'KOO-foo', voice: 'Koofoo', src: 'mw', old: true, art: ['pharaoh_khufu'], facts: ['pyramid', 'cedar'],
+    what: { 6: 'A king of Egypt, long ago. The Great Pyramid was built for him!', 8: 'A king of Egypt about 4,600 years ago. The Great Pyramid was built for him, and a cedar ship was buried beside it.' } },
+  pharaoh: { part: 'people', word: 'pharaoh', forms: ['pharaoh', ['pharaohs', 'FAIR-ohz']], say: 'FAIR-oh', src: 'mw', art: ['pharaoh_khufu'], facts: ['wordbook'],
+    what: { 6: 'A king of Egypt, long ago.', 8: 'A ruler of ancient Egypt, such as King Khufu.' } },
+  vizier: { part: 'people', word: 'vizier', say: 'vuh-ZEER', src: 'mw', facts: ['vizier'],
+    what: { 6: 'The king’s top helper. In “20 Years on the Nile”, that is you!', 8: 'The most powerful person in Egypt after the king. Khufu’s vizier probably planned the Great Pyramid.' } },
+  merer: { part: 'people', word: 'Merer', say: 'MEH-rer', voice: 'Mehrer', src: 'rule', old: true, art: ['nile_boat_sail_up'], facts: ['merer'],
+    what: { 6: 'A boat boss who helped build the pyramid. He wrote about it, and we can still read it!', 8: 'An inspector who led about 40 boatmen. They carried white limestone to the Great Pyramid, and his diary still exists.' } },
+  inspector: { part: 'people', word: 'inspector', say: 'in-SPEK-tur', src: 'mw', facts: ['wordbook', 'merer'],
+    what: { 6: 'Someone whose job is to check things.', 8: 'Someone whose job is to check that work is done well. Merer was an inspector.' } },
+  herodotus: { part: 'people', word: 'Herodotus', say: 'hih-ROD-uh-tus', src: 'mw', art: ['book'], facts: ['twenty'],
+    what: { 6: 'A Greek man who wrote down stories about the past.', 8: 'A Greek writer. About 2,000 years after the Great Pyramid was built, he wrote down what people told him about it.' } },
+  historian: { part: 'people', word: 'historian', forms: ['historian', ['historians', 'hih-STOR-ee-unz']], say: 'hih-STOR-ee-un', src: 'mw', art: ['book'], facts: ['wordbook'],
+    what: { 6: 'Someone who finds out what happened long ago.', 8: 'Someone who studies the past and writes about it.' } },
+  // --- Places ---
+  nile: { part: 'places', word: 'Nile', say: 'NYLE', src: 'mw', art: ['water'], facts: ['length', 'flow', 'season'],
+    what: { 6: 'A very, very long river in Africa. It runs through Egypt to the sea.', 8: 'A river in Africa, more than 6,800 kilometers long. It flows north to the Mediterranean Sea, and every summer it used to flood Egypt.' } },
+  egypt: { part: 'places', word: 'Egypt', forms: ['Egypt', ['Egyptian', 'ih-JIP-shun'], ['Egyptians', 'ih-JIP-shunz']], say: 'EE-jipt', src: 'mw', art: ['pyramid_stage_5'], facts: ['kemet', 'king'],
+    what: { 6: 'A land in Africa. The Nile runs through it, and the rest is mostly desert.', 8: 'A country in northeast Africa, with the Nile running through its desert. It became one country under one king in about 3150 BC.' } },
+  ethiopia: { part: 'places', word: 'Ethiopia', forms: ['Ethiopia', ['Ethiopian', 'ee-thee-OH-pee-un']], say: 'ee-thee-OH-pee-uh', src: 'mw', art: ['mountain'], facts: ['cause'],
+    what: { 6: 'A land with tall mountains. Its summer rain made the Nile flood!', 8: 'A country with high mountains, south of Egypt. Its summer rains fed the Blue Nile and made the river flood.' } },
+  victoria: { part: 'places', word: 'Lake Victoria', forms: ['Lake Victoria'], say: 'LAYK vik-TOR-ee-uh', src: 'mw', page: 'victoria', art: ['sea'], facts: ['length'],
+    what: { 6: 'A big lake in Africa. Some of the Nile’s water comes from here.', 8: 'A big lake in Africa, far to the south of Egypt. Rivers from it feed the Nile.' } },
+  mediterranean: { part: 'places', word: 'Mediterranean Sea', forms: ['Mediterranean Sea', 'Mediterranean'], say: 'med-uh-tuh-RAY-nee-un SEE', src: 'mw', page: 'Mediterranean', art: ['sea'], facts: ['flow'],
+    what: { 6: 'The sea at the end of the Nile.', 8: 'The sea north of Egypt, where the Nile ends.' } },
+  delta: { part: 'places', word: 'delta', say: 'DEL-tuh', src: 'mw', facts: ['deltaword', 'high'],
+    what: { 6: 'Flat, muddy land where a river meets the sea. It looks like a fan!', 8: 'Land shaped like a fan or triangle where a river reaches the sea. It is made of the mud and sand that the river drops.' } },
+  merimde: { part: 'places', word: 'Merimde', say: 'meh-RIM-duh', voice: 'Merimduh', src: 'rule', art: ['hut'], facts: ['merimde'],
+    what: { 6: 'One of the first farm villages in Egypt.', 8: 'A village at the edge of the delta, about 7,000 years ago. Its people grew wheat and barley and lived in small round huts.' } },
+  faiyum: { part: 'places', word: 'Faiyum', say: 'fy-YOOM', voice: 'Fie-yoom', src: 'wiki', art: ['fish'], facts: ['faiyum', 'lake'],
+    what: { 6: 'A place in Egypt with a big lake full of fish.', 8: 'A place with a big lake that rose with the Nile. Farmers lived beside it more than 6,000 years ago, and ate lots of fish.' } },
+  badari: { part: 'places', word: 'Badari', say: 'buh-DAH-ree', voice: 'Buh-dahree', src: 'rule', art: ['hut'], facts: ['badari'],
+    what: { 6: 'A place where some of Egypt’s first farmers lived.', 8: 'A place in southern Egypt. The first farmers we know of there lived in small villages of light huts, more than 6,000 years ago.' } },
+  memphis: { part: 'places', word: 'Memphis', say: 'MEM-fiss', src: 'mw', art: ['nile_town_large'], facts: ['memphis'],
+    what: { 6: 'The king’s city, in the time of the pyramids.', 8: 'The capital of Egypt in the time of the pyramids. Its old name meant “the white walls”.' } },
+  abydos: { part: 'places', word: 'Abydos', say: 'uh-BY-doss', voice: 'Uh-bydoss', src: 'wiki', page: 'Abydos,_Egypt', art: ['nile_town_medium'], facts: ['abydos'],
+    what: { 6: 'One of the oldest towns in Egypt.', 8: 'One of the oldest towns in Egypt. The first kings were buried here, and it had a giant brewery.' } },
+  elephantine: { part: 'places', word: 'Elephantine', say: 'el-uh-fan-TY-nee', voice: 'Elephan-tie-nee', src: 'wiki', art: ['nile_town_small'], facts: ['granite'],
+    what: { 6: 'An island in the Nile, near lots of pink stone.', 8: 'An island in the Nile at the south of Egypt. Granite for the king’s room in the pyramid came from Aswan, right beside it.' } },
+  bubastis: { part: 'places', word: 'Bubastis', say: 'byoo-BASS-tiss', voice: 'Byoo-bastiss', src: 'mw', art: ['nile_town_small'], facts: ['bubastis'],
+    what: { 6: 'A town in the green delta.', 8: 'A town in the delta. It was already there when the Great Pyramid was built, and its governor had a palace.' } },
+  hermopolis: { part: 'places', word: 'Hermopolis', say: 'her-MOP-uh-liss', src: 'rule', art: ['nile_town_small'], facts: ['hermopolis'],
+    what: { 6: 'A town in the middle of Egypt.', 8: 'The main town of its part of Egypt in the time of the pyramids. Egyptians called it Khemenu.' } },
+  khemenu: { part: 'places', word: 'Khemenu', say: 'KHEH-meh-noo', voice: 'Kemmenoo', src: 'rule', old: true, facts: ['hermopolis'],
+    what: { 6: 'The old Egyptian name for the town of Hermopolis.' } },
+  coptos: { part: 'places', word: 'Coptos', say: 'KOP-toss', voice: 'Koptoss', src: 'rule', art: ['nile_town_small'], facts: ['coptos'],
+    what: { 6: 'A town where trips to the Red Sea began.', 8: 'A town where travelers set out for the Red Sea, along a valley through the desert.' } },
+  edfu: { part: 'places', word: 'Edfu', say: 'ED-foo', voice: 'Edfoo', src: 'wiki', art: ['nile_town_small'], facts: ['edfu'],
+    what: { 6: 'A town that had big round grain stores.', 8: 'A town in southern Egypt. Long after the pyramids, it had at least seven round grain stores, each about 6 meters wide.' } },
+  giza: { part: 'places', word: 'Giza', say: 'GHEE-zuh', voice: 'Gheeza', src: 'mw', art: ['pyramid_stage_5'], facts: ['bread', 'limestone'],
+    what: { 6: 'The place where the Great Pyramid stands.', 8: 'The place where the Great Pyramid stands. The builders had their own town here, with bakeries.' } },
+  tura: { part: 'places', word: 'Tura', say: 'TOH-rah', voice: 'Torah', src: 'wiki', page: 'Tura,_Egypt', art: ['limestone_block'], facts: ['limestone'],
+    what: { 6: 'The place the smooth white stone came from.', 8: 'A place across the Nile from Giza. The smooth white limestone on the outside of the pyramid came from here by boat.' } },
+  aswan: { part: 'places', word: 'Aswan', say: 'a-SWAHN', src: 'mw', art: ['granite_quarry'], facts: ['granite', 'dam'],
+    what: { 6: 'A place in the south of Egypt with hard pink stone.', 8: 'A place in the south of Egypt, known for its granite. Today it has a huge dam that stopped the yearly flood.' } },
+  desert: { part: 'places', word: 'desert', say: 'DEZ-urt', src: 'mw', art: ['sand'], facts: ['wordbook', 'desert'],
+    what: { 6: 'A very dry land, where it hardly ever rains.', 8: 'Dry land with very little rain and few plants. Egypt’s desert once had more rain, but it faded away.' } },
+  // --- Things ---
+  pyramid: { part: 'things', word: 'pyramid', forms: ['pyramid', ['pyramids', 'PEER-uh-midz']], say: 'PEER-uh-mid', src: 'mw', art: ['pyramid_stage_5', 'pyramid_stage_4', 'pyramid_stage_3', 'pyramid_stage_2', 'pyramid_stage_1', 'pyramid'], facts: ['pyramid', 'wordbook'],
+    what: { 6: 'A giant pointy building made of stone. The biggest was for King Khufu.', 8: 'A huge stone building with four sloping sides that meet at the top. The Great Pyramid has about 2.3 million blocks, and was the tallest thing people had built for more than 3,700 years.' } },
+  granite: { part: 'things', word: 'granite', say: 'GRAN-it', src: 'mw', art: ['granite_block', 'granite'], facts: ['granite', 'quarry', 'wordbook'],
+    what: { 6: 'A very, very hard stone. In our game it is pink.', 8: 'A very hard rock. Blocks for the king’s room in the pyramid came more than 900 kilometers by river, and some weigh up to 80 tonnes.' } },
+  limestone: { part: 'things', word: 'limestone', say: 'LYME-stohn', src: 'mw', art: ['limestone_block', 'stone'], facts: ['limestone', 'wordbook'],
+    what: { 6: 'A pale stone. Most of the pyramid is made of it.', 8: 'A pale rock, made mostly from the remains of living things, such as shells. Most of the Great Pyramid is limestone cut right beside it.' } },
+  quarry: { part: 'things', word: 'quarry', say: 'KWOR-ee', src: 'mw', art: ['granite_quarry'], facts: ['quarry', 'wordbook'],
+    what: { 6: 'A place where people cut stone out of the ground. They used pounding stones!', 8: 'A place where stone is cut out of the ground. Workers beat hard granite with pounding stones, and probably moved the blocks with levers.' } },
+  pounder: { part: 'things', word: 'pounding stone', forms: ['pounding stone', 'pounding stones'], art: ['stonecutter'], facts: ['quarry'],
+    what: { 6: 'A hard, round stone. Bang, bang! Workers hit the granite with it.', 8: 'A tool made of very hard, round stone. Copper tools alone were too soft for granite, so workers pounded it with these.' } },
+  lever: { part: 'things', word: 'lever', forms: ['lever', ['levers', 'LEV-urz']], say: 'LEV-ur', src: 'mw', art: ['granite_quarry'], facts: ['quarry', 'wordbook'],
+    what: { 6: 'A long, strong bar that helps you lift heavy things, like a seesaw.', 8: 'A strong bar that turns on one point, like a seesaw. Push down on one end, and the other end lifts something heavy.' } },
+  sledge: { part: 'things', word: 'sledge', forms: ['sledge', ['sledges', 'SLEJ-iz'], ['sled', 'SLED'], ['sleds', 'SLEDZ']], say: 'SLEJ', src: 'mw', art: ['stone_haulers'], facts: ['dampsand', 'wordbook'],
+    what: { 6: 'A strong wooden sled for pulling heavy stones over the sand.', 8: 'A strong, heavy sled. Builders pulled stones on sledges, and slightly wet sand made the pulling much easier.' } },
+  boat: { part: 'things', word: 'boat', forms: ['boat', 'boats'], plain: true, art: ['nile_boat_sail_up', 'nile_boat_sail_down', 'nile_boat_stuck', 'boat', 'rowing'], facts: ['sails', 'granite'],
+    what: { 6: 'Boats were like trucks in Egypt. The river pushed them north, and the wind pushed them south.', 8: 'The Nile was Egypt’s best road. Boats drifted north with the river, and put up a sail so the wind could blow them south.' } },
+  cedar: { part: 'things', word: 'cedar', say: 'SEE-dur', src: 'mw', art: ['nile_boat_sail_up'], facts: ['cedar', 'wordbook'],
+    what: { 6: 'A tall tree with strong wood. It is good for making ships!', 8: 'A tall tree with strong, sweet-smelling wood. Egypt brought cedar by ship, most likely from Lebanon.' } },
+  papyrus: { part: 'things', word: 'papyrus', say: 'puh-PY-russ', src: 'mw', art: ['book'], facts: ['papyrus'],
+    what: { 6: 'A tall plant that grows by the Nile. Egyptians made paper from it!', 8: 'A tall plant from the Nile valley. Its soft middle was cut into strips and pressed together to write on.' } },
+  bakery: { part: 'things', word: 'bakery', forms: ['bakery', ['bakeries', 'BAY-kuh-reez']], say: 'BAY-kuh-ree', src: 'mw', art: ['bakery', 'baker'], facts: ['bread'],
+    what: { 6: 'A place where bread is made.', 8: 'A place where bread is made. The pyramid builders’ town had bakeries full of big clay bread pots.' } },
+  bread: { part: 'things', word: 'bread', plain: true, art: ['bread'], facts: ['bread', 'crops'],
+    what: { 6: 'Yum! Builders were paid with bread, not money.', 8: 'Egyptians made bread from their grain. Builders got it as pay, and it was baked in big pots shaped like bells.' } },
+  brewery: { part: 'things', word: 'brewery', forms: ['brewery', ['breweries', 'BROO-uh-reez']], say: 'BROO-uh-ree', src: 'mw', art: ['brewery', 'brewer'], facts: ['abydos', 'wordbook'],
+    what: { 6: 'A place where beer is made.', 8: 'A place where beer is made. A giant one stood at Abydos long before the pyramids.' } },
+  beer: { part: 'things', word: 'beer', plain: true, art: ['beer_jar', 'beer'], facts: ['crops', 'bread'],
+    what: { 6: 'A drink made from grain. Builders were paid with it!', 8: 'A drink made from grain. Pyramid builders got bread and beer as pay, and diggers find lots of broken beer jars in their town.' } },
+  wheat: { part: 'things', word: 'wheat', plain: true, art: ['wheat_bundle', 'wheat'], facts: ['crops', 'sowing'],
+    what: { 6: 'A plant that we grow for food. Its seeds make bread!', 8: 'A plant grown for its seeds, called grain. Farmers planted it in the wet mud after the flood, and used it for bread.' } },
+  barley: { part: 'things', word: 'barley', say: 'BAR-lee', src: 'mw', art: ['wheat_bundle'], facts: ['crops', 'wordbook'],
+    what: { 6: 'A plant like wheat.', 8: 'A grass grown for its grain. Wheat and barley were Egypt’s main crops, made into bread and beer.' } },
+  storeroom: { part: 'things', word: 'store room', forms: ['store room', 'store rooms'], plain: true, art: ['store_room_full', 'store_room_half_full', 'store_room_empty', 'pit'], facts: ['graincoin', 'badfloods'],
+    what: { 6: 'A safe place to keep food for a hungry year.', 8: 'A safe place to keep grain for a bad year. Grain was used like money in Egypt, so a grain store was also a bank!' } },
+  basket: { part: 'things', word: 'grain basket', forms: ['basket', 'baskets', 'grain'], plain: true, art: ['grain_basket', 'food_basket', 'basket'], facts: ['graincoin', 'faiyum'],
+    what: { 6: 'A basket full of grain. Grain is the seeds we eat!', 8: 'Grain is the seeds of plants like wheat. It was food, and it was used like money too. Some early farmers kept it in pits lined with basketwork.' } },
+  hut: { part: 'things', word: 'hut', forms: ['hut', 'huts'], plain: true, art: ['hut'], facts: ['merimde', 'badari'],
+    what: { 6: 'A small, simple house.', 8: 'A small, simple house. Egypt’s first farmers lived in light huts, and some were round or oval.' } },
+  ditch: { part: 'things', word: 'ditch', forms: ['ditch', 'ditches'], plain: true, art: ['ditch'], facts: ['ditch'],
+    what: { 6: 'A long hole in the ground that brings water to the fields.', 8: 'A long, narrow hole dug to lead water somewhere. A famous old picture, about 5,000 years old, shows a king digging one.' } },
+  canal: { part: 'things', word: 'canal', forms: ['canal', ['canals', 'kuh-NALZ']], say: 'kuh-NAL', src: 'mw', art: ['ditch'], facts: ['wordbook'],
+    what: { 6: 'A river made by people! It brings water to dry fields.', 8: 'A waterway dug by people, for boats or for watering fields.' } },
+  mud: { part: 'things', word: 'flood mud', forms: ['mud'], plain: true, art: ['mud'], facts: ['mud', 'soil'],
+    what: { 6: 'Dark mud the river leaves behind. Plants love it!', 8: 'The dark, rich mud that the Nile left on the fields after each flood. It holds water and plant food, so crops grow well.' } },
+  hippo: { part: 'things', word: 'hippo', forms: ['hippo', ['hippos', 'HIP-ohz']], say: 'HIP-oh', src: 'mw', art: ['hippo'], facts: ['hippo', 'hipponame'],
+    what: { 6: 'A huge animal that lives in rivers and eats plants. At night it came out and ate the farmers’ food!', 8: 'Its long name is hippopotamus (hip-uh-POT-uh-muss), from Greek words for “river horse”. Hippos came out at night and could strip a farmer’s field.' } },
+  // --- Words to know: first the Egyptian ones ---
+  akhet: { part: 'words', word: 'Akhet', say: 'AH-ket', voice: 'Ahket', src: 'rule', old: true, art: ['water'], facts: ['seasons'],
+    what: { 6: 'The Egyptian name for flood time.', 8: 'The flood season, the first of Egypt’s three seasons.' } },
+  peret: { part: 'words', word: 'Peret', say: 'PEH-ret', voice: 'Pehret', src: 'rule', old: true, art: ['sprout'], facts: ['seasons'],
+    what: { 6: 'The Egyptian name for growing time.', 8: 'The growing season, when the water went down and seeds were planted.' } },
+  shemu: { part: 'words', word: 'Shemu', say: 'SHEH-moo', voice: 'Shemmoo', src: 'rule', old: true, art: ['wheat_bundle'], facts: ['seasons'],
+    what: { 6: 'The Egyptian name for harvest time.', 8: 'The harvest season, when the grain was cut.' } },
+  kemet: { part: 'words', word: 'Kemet', say: 'KEH-met', voice: 'Kemmet', src: 'rule', old: true, art: ['mud'], facts: ['kemet'],
+    what: { 6: 'What Egyptians called their own land. It means “black land”.', 8: 'What ancient Egyptians called their country. It means “black land”, after the dark flood mud.' } },
+  deshret: { part: 'words', word: 'Deshret', say: 'DESH-ret', src: 'rule', old: true, art: ['sand'], facts: ['kemet'],
+    what: { 6: 'What Egyptians called the desert. It means “red land”.', 8: 'What ancient Egyptians called the desert. It means “red land”.' } },
+  ancient: { part: 'words', word: 'ancient', say: 'AYN-shunt', src: 'mw', facts: ['wordbook'], what: { 6: 'Very, very old.', 8: 'From a very long time ago.' } },
+  silt: { part: 'words', word: 'silt', say: 'SILT', src: 'mw', art: ['mud'], facts: ['soil', 'wordbook'],
+    what: { 6: 'Tiny bits of rock that a river carries. They make good soil.', 8: 'Tiny grains of rock, much smaller than sand, that a river carries and drops. Soil rich in silt holds water well.' } },
+  surplus: { part: 'words', word: 'surplus', say: 'SUR-pluss', src: 'mw', art: ['grain_basket'], facts: ['surplus', 'wordbook'],
+    what: { 6: 'Extra! What is left when everyone has enough.', 8: 'What is left over when everyone has enough. Spare food let some Egyptians do jobs other than farming.' } },
+  monsoon: { part: 'words', word: 'monsoon', say: 'mon-SOON', src: 'mw', art: ['rain'], facts: ['wordbook', 'cause'],
+    what: { 6: 'A wind that brings lots of rain in summer.', 8: 'A wind that changes with the seasons and can bring heavy summer rain.' } },
+  highlands: { part: 'words', word: 'highlands', say: 'HY-lundz', src: 'mw', page: 'highland', art: ['mountain'], facts: ['wordbook'], what: { 6: 'High land with hills and mountains.' } },
+  prediction: { part: 'words', word: 'prediction', forms: ['prediction', ['predictions', 'prih-DIK-shunz']], say: 'prih-DIK-shun', src: 'mw', art: ['seed'], facts: ['wordbook'],
+    what: { 6: 'A smart guess about what will happen.', 8: 'What you think will happen, before you find out. Scientists make one, then test it.' } },
+  evidence: { part: 'words', word: 'evidence', say: 'EV-uh-dents', src: 'mw', facts: ['wordbook', 'bread'],
+    what: { 6: 'A clue that helps us know what is true.', 8: 'Clues that show what is true. Broken bread pots are evidence that many workers were fed at Giza.' } },
+  ceremony: { part: 'words', word: 'ceremony', say: 'SAIR-uh-moh-nee', src: 'mw', facts: ['wordbook'], what: { 6: 'A special event, done the same way each time.', 8: 'A special event with set things to do and say, such as crowning a king.' } },
+  kilometer: { part: 'words', word: 'kilometer', forms: ['kilometer', ['kilometers', 'kuh-LOM-uh-turz']], say: 'kuh-LOM-uh-tur', src: 'mw', facts: ['wordbook'], what: { 6: 'A way to measure how far. It is 1,000 meters.', 8: 'A length of 1,000 meters. It is a bit more than half a mile.' } },
+};
+
+const ids = Object.keys(WORDS);
+for (const id of ids) WORDS[id].forms = (WORDS[id].forms || [WORDS[id].word]).map(f => [].concat(f));
+const formOf = {}, itemOf = {};
+for (const id of ids) {
+  for (const [form, say] of WORDS[id].forms) formOf[form.toLowerCase()] = { id, form, say: say || (form.toLowerCase() === WORDS[id].word.toLowerCase() || !WORDS[id].say ? WORDS[id].say : WORDS[id].say.replace(' SEE', '')) };
+  for (const a of WORDS[id].art || []) if (!itemOf[a] && WORDS[id].part !== 'words') itemOf[a] = id;
+}
+// A picture belongs to the thing it shows, not to a place or person that borrows it
+Object.assign(itemOf, { granite_quarry: 'quarry', nile_boat_sail_up: 'boat', pyramid_stage_5: 'pyramid', limestone_block: 'limestone', wheat_bundle: 'wheat', hut: 'hut', pharaoh_khufu: 'khufu' });
+for (const a of ['water', 'sea', 'mountain', 'fish', 'book', 'nile_town_small', 'nile_town_medium', 'nile_town_large']) delete itemOf[a];
+/** The encyclopedia page for a studio graphic or an icon, if it has one. */
+export const pageOf = art => itemOf[art] || '';
+
+const finder = new RegExp(`(?<![\\w-])(${Object.values(formOf).map(f => f.form).sort((a, b) => b.length - a.length).map(f => /^[a-z]/.test(f) ? `[${f[0]}${f[0].toUpperCase()}]${f.slice(1)}` : f).join('|')})(?![\\w-])`, 'g');
+/** Splits text at the words that have a page: [{ text }, { text, id, say }, …]. */
+export function split(text) {
+  const out = []; let at = 0;
+  for (const m of text.matchAll(finder)) {
+    if (m.index > at) out.push({ text: text.slice(at, m.index) });
+    out.push({ text: m[0], ...formOf[m[0].toLowerCase()] }); at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ text: text.slice(at) });
+  return out;
+}
+/** The same text, spelled so the reading voice says the names right. */
+export const forVoice = text => split(text).map(p => p.id && WORDS[p.id].voice || p.text).join('');

@@ -3,8 +3,11 @@
  * assets/studio/manifest.json lists them: name, animations, and the point that stands on the ground.
  * To bring in new or changed art, see "Art from the studio" in docs/CODE.md. */
 import { svg, calm } from '../core/dom.js';
+import { pageOf } from '../data/words.js';
 
 const art = {};
+/** Marks a picture that has a page in the encyclopedia, so that a tap can open it (js/core/words.js). */
+const tag = key => pageOf(key) && `data-item="${pageOf(key)}"`;
 const src = g => `assets/studio/${g.folder}/${g.key}.png`;
 
 export async function loadStudio() {
@@ -22,14 +25,17 @@ function film(g, anim, once) {
 /** SVG text for a picture standing with its foot at x, y. `size` is the studio's whole frame, so the art itself is a bit smaller. */
 export function sprite(key, x, y, size, anim = 'idle', { once = false } = {}) {
   const g = art[key], k = size / g.frameSize, { cell, anchor } = g;
-  return `<svg x="${x + (cell.x - anchor.x * g.frameSize) * k}" y="${y + (cell.y - anchor.y * g.frameSize) * k}" width="${cell.w * k}" height="${cell.h * k}" viewBox="0 0 ${cell.w} ${cell.h}">${film(g, anim, once)}</svg>`;
+  return `<svg ${tag(key)} x="${x + (cell.x - anchor.x * g.frameSize) * k}" y="${y + (cell.y - anchor.y * g.frameSize) * k}" width="${cell.w * k}" height="${cell.h * k}" viewBox="0 0 ${cell.w} ${cell.h}">${film(g, anim, once)}</svg>`;
 }
 
-/** The same picture as an element of its own, for lists and cards. */
-export function picture(key, anim = null, name = 'icon') {
-  const g = art[key];
-  return svg(`<svg class="${name}" viewBox="0 0 ${g.cell.w} ${g.cell.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${g.cell.w}" height="${g.cell.h}">${film(g, anim)}</svg></svg>`);
+/** The same picture as an element of its own, for lists and cards. `tight` leaves out the empty room its animations need. */
+export function picture(key, anim = null, name = 'icon', tight = false) {
+  const g = art[key], b = tight ? g.still : { ...g.cell, x: 0, y: 0 };
+  return svg(`<svg ${tag(key)} class="${name}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${g.cell.w}" height="${g.cell.h}">${film(g, anim)}</svg></svg>`);
 }
+
+/** Whether a picture's name is a studio graphic, and not an icon. */
+export const isStudio = key => key in art;
 
 /** How long one run of an animation takes, in milliseconds. */
 export const runTime = (key, anim) => { const a = art[key].animations.find(x => x.key === anim); return calm() ? 0 : a.frames / a.fps * 1000; };
