@@ -33,6 +33,8 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | River | The side view of the flood has an animated river (2026-12-27) |
 | New graphics | Claude writes a request to copy and paste, and Iz makes the graphics in the studio (2026-12-27) |
 | Replay value | Endings to collect, shown on a journal page, and surprise floods that change from game to game (2026-12-28) |
+| Hard words | Show how to say every name, hard word and Egyptian word, like in Global Gumshoes (2026-12-29) |
+| Encyclopedia | Tapping a tool or item that was discovered brings up what it is. One Google Sheet holds every entry (2026-12-29) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |
