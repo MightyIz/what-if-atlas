@@ -1,41 +1,35 @@
 /* The What If Atlas: the map of "20 Years on the Nile". Real Egypt, with towns, boats and the pyramid on it.
  * TAG: ART-NILE20
  * Drag from one town to another to send a boat. Tap a town, an empty place or the pyramid to open its card.
- * Pictures come from Iz's cartoon studio when they are there (js/art/studio.js). Until then, the simple drawings below stand in:
- * give a studio graphic the name in STUDIO and it takes over by itself. */
+ * The pictures come from Iz's cartoon studio (js/art/studio.js). */
 import { h, svg, calm } from '../core/dom.js';
 import { nileLine, spot } from './map.js';
 import { icon, iconShape } from './icons.js';
-import { hasArt, picture, sprite } from './studio.js';
-import { family, farmer } from './people.js';
+import { picture, runTime, sprite } from './studio.js';
+import { family } from './people.js';
 import { dragging } from '../core/drag.js';
-import { boatsLeft, goesNorth, NEW_SITES, short } from '../chapter/rules20.js';
+import { boatsLeft, goesNorth, fedBuilders, NEW_SITES, short } from '../chapter/rules20.js';
 
 const INK = '#1b1b1b';
-const line = (d, f = 'none', w = 4, c = INK) => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 /** Studio graphics by the job they do here. */
-const STUDIO = { bread: 'bakery', beer: 'brewery', granite: 'granite_block', stone: 'limestone_block', basket: 'grain_basket', boat: 'nile_boat_sail_up', rowing: 'nile_boat_sail_down', hippo: 'hippo' };
-/** A picture for a card or button: studio art if it is there, or a little drawn one. */
-export const pic = name => hasArt(STUDIO[name]) ? picture(STUDIO[name]) : icon(name);
+const STUDIO = { bread: 'bread', beer: 'beer_jar', bakery: 'bakery', brewery: 'brewery', granite: 'granite_block', stone: 'limestone_block', basket: 'grain_basket', pit: 'store_room_full', boat: 'nile_boat_sail_up', rowing: 'nile_boat_sail_down', hippo: 'hippo', pyramid: 'pyramid_stage_5', family: 'nile_family_1', builder: 'stonecutter' };
+/** A picture for a card or button: studio art if there is some, or an icon. */
+export const pic = name => STUDIO[name] ? picture(STUDIO[name], null, 'icon', true) : icon(name);
 
-// --- Stand-in drawings: 100 wide, standing on 0, 0 ---------------------------------------------------------
-const house = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${line('M-14 0V-22H14V0Z', '#e6bd80')}${line('M-17 -22H17', 'none', 6)}${line('M-4 0V-11H5V0Z', '#5a3a28', 3)}</g>`;
-const palm = (x, y) => `<g transform="translate(${x} ${y})">${line('M0 0Q-3 -16 1 -32', 'none', 6)}<path d="M1 -32Q-14 -44 -20 -28M1 -32Q14 -46 22 -28M1 -32Q-4 -50 -14 -46M1 -32Q8 -50 17 -45" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M1 -32Q-14 -44 -20 -28M1 -32Q14 -46 22 -28M1 -32Q-4 -50 -14 -46M1 -32Q8 -50 17 -45" fill="none" stroke="#5fae3a" stroke-width="5" stroke-linecap="round"/></g>`;
-const TOWNS = [[[-20, -6], [14, 0]], [[-30, -12], [4, -18], [32, -10], [-12, 0], [22, 2]], [[-38, -14], [-8, -26], [24, -24], [44, -10], [-22, -4], [10, -6], [36, 4], [-6, 8]]];
-const drawTown = size => (size > 1 ? line('M-60 2V-10H60V2Z', '#fff6dc', 3) : '') + palm(-46, 2) + (size ? palm(56, 2) : '') + TOWNS[size].map(([x, y]) => house(x, y, size ? .86 : 1.05)).join('');
-export const drawBoat = up => line('M-50 -22Q-34 -6 0 -6T52 -26Q46 4 24 4H-22Q-44 4 -50 -22Z', '#b9793a')
-  + (up ? line('M-4 -8V-74', 'none', 5) + `<g>${line('M-2 -72Q34 -54 28 -16H-2Z', '#fff6dc')}</g>` : line('M-30 -12L-42 14M-6 -8L-18 18M18 -8L6 18', 'none', 4))
-  + [-28, 34].map(x => `<circle cx="${x}" cy="-22" r="6.500" fill="#a9683c" stroke="${INK}" stroke-width="3"/>`).join('');
-/** The pyramid, `p` from 0 to 1. 12 layers, a mud ramp while it is being built, and smooth white sides at the end. */
-export function drawPyramid(p) {
-  if (p >= 1) return line('M0 -150L122 0H-122Z', '#fffaf0') + line('M0 -150L34 0H122Z', '#e3dcc8') + line('M0 -150L16 -130L4 -124L-16 -130Z', '#ffc93c', 3) + '<path class="twinkle" d="M-34 -112l5 -13l5 13l13 5l-13 5l-5 13l-5 -13l-13 -5z" fill="#fff" stroke="#1b1b1b" stroke-width="2.500"/>';
-  const rows = Math.ceil(p * 12), row = i => { const w = 122 - i * 10, y = -i * 12; return `<rect x="${-w}" y="${y - 12}" width="${w * 2}" height="12" fill="${i % 2 ? '#e8cf94' : '#f1dcaa'}" stroke="${INK}" stroke-width="3"/>` + Array.from({ length: Math.floor(w / 13) }, (_, k) => `<path d="M${-w + 26 * (k + 1) - i % 2 * 12} ${y - 12}v12" stroke="#1b1b1b70" stroke-width="2"/>`).join(''); };
-  const ghost = `<path d="M-122 0L0 -150L122 0" fill="#fff8e350" stroke="${INK}" stroke-width="3.5" stroke-dasharray="9 9"/>`, top = -rows * 12, edge = 122 - rows * 10;
-  return ghost + line('M-132 0H132', 'none', 5, '#a9793f') + (rows ? '' : line('M-122 0V-5H122V0Z', '#e2bd78', 3)) + Array.from({ length: rows }, (_, i) => row(i)).join('') + (rows ? line(`M${edge} ${top}L${edge + 16} ${top}L170 0H112Z`, '#b98650') : '');
+/** The pyramid, `p` from 0 to 1: a dashed plan before the first stone, then the studio's five stages. */
+const stage = p => `pyramid_stage_${p >= 1 ? 5 : 1 + Math.floor(p * 4)}`;
+const pyramidArt = (p, anim, once) => p > 0 ? sprite(stage(p), 0, 0, 330, anim, { once })
+  : `<path d="M-122 0L0 -170L122 0Z" fill="#fff8e350" stroke="${INK}" stroke-width="4" stroke-dasharray="10 9" stroke-linejoin="round"/>`;
+/** The pyramid as a picture of its own, for the start and the ending, with King Khufu beside it. `khufu` is his animation. */
+export const pyramidPicture = (p, khufu) => h('div', { class: 'pyramid' }, svg(`<svg viewBox="-150 -240 380 262" aria-hidden="true">${pyramidArt(p)}${khufu ? sprite('pharaoh_khufu', 172, 12, 210, khufu) : ''}</svg>`));
+
+/** What is going on in a town, for the top of its card: [studio graphic, animation] side by side. */
+export function townScene(id, t) {
+  const show = id === 'elephantine' ? [['granite_quarry', 'idle'], ...(t.workers ? [['stonecutter', 'work']] : [])]
+    : [...(t.bakery ? [['bakery', 'idle'], ['baker', 'work']] : []), ...(t.brewery ? [['brewery', 'idle'], ['brewer', 'work']] : [])];
+  if (!show.length) return null;
+  return h('div', { class: 'scene', 'aria-hidden': 'true' }, svg(`<svg viewBox="0 0 ${show.length * 100} 100">${show.map(([key, anim], i) => sprite(key, i * 100 + 50, 97, 118, anim)).join('')}</svg>`));
 }
-const pyramidArt = p => { const key = `pyramid_stage_${p >= 1 ? 5 : 1 + Math.floor(p * 4)}`; return hasArt(key) && p > 0 ? sprite(key, 0, 0, 330) : drawPyramid(p); };
-/** The pyramid as a picture of its own, for the ending and its card. */
-export const pyramidPicture = p => h('div', { class: 'pyramid' }, svg(`<svg viewBox="-190 -176 380 200" aria-hidden="true">${pyramidArt(p)}</svg>`));
 
 // --- The map -----------------------------------------------------------------------------------------------
 /** Where each place is, by real longitude and latitude, and which side its label goes. */
@@ -56,10 +50,11 @@ export function nileBoard(g, on, room) {
   const el = svg(`<svg class="board nile20" role="group" aria-label="A map of Egypt, with your towns along the Nile">
     <rect x="-3000" y="-3000" width="8000" height="8000" fill="#efc57a"/><rect x="-3000" y="-3000" width="8000" height="3240" fill="#4fb3d9"/><rect x="1900" y="-3000" width="4000" height="8000" fill="#e0a65c"/><image href="assets/map/egypt.svg" width="1946" height="1738"/>
     <path id="n-flood" class="wash" d="M${river.map(p => p.join(' ')).join('L')}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <g id="n-pyramid"></g><g id="n-towns"></g><path id="n-way" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/><g id="n-demo" pointer-events="none"></g><circle class="aim" style="display:none"/>
+    <g id="n-pyramid"></g><g id="n-towns"></g><g id="n-guest" pointer-events="none"></g><path id="n-way" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/><g id="n-demo" pointer-events="none"></g><circle class="aim" style="display:none"/>
     <g id="n-hits"></g><g id="n-air" pointer-events="none"></g></svg>`);
   const q = s => el.querySelector(s), wrap = h('div', { class: 'land egypt' }, el);
-  let k = .45, z = 1, locked = true, chosen = null, keys = null;
+  let k = .45, z = 1, locked = true, chosen = null, keys = null, visitor = null;
+  const sizes = {};                                                         // each town's picture, to know when it grows
   const lacks = t => g.phase === 'plan' && short(t) > 0;                       // red only while there is still time to help
   const u = px => px * z / k;                                                // screen pixels to map units, so words and touch areas keep their size. z makes them bigger on an iPad
   const route = (a, b) => { const [i, j] = [near[a], near[b]], part = river.slice(Math.min(i, j), Math.max(i, j) + 1); if (i > j) part.reverse(); return [at[a], ...part, at[b]]; };
@@ -72,14 +67,15 @@ export function nileBoard(g, on, room) {
   function draw() {
     const p = g.blocks / g.need, [px, py] = GIZA, workers = g.towns.memphis.workers;
     q('#n-pyramid').innerHTML = `<g transform="translate(${px} ${py}) scale(${u(108) / 250})"><g class="heap">${pyramidArt(p)}</g></g>`
-      + Array.from({ length: Math.min(4, Math.ceil(workers / 3)) }, (_, i) => hasArt('stone_haulers') ? i ? '' : sprite('stone_haulers', px, py + u(20), u(80), 'pulling') : farmer(1, px - u(34) + i * u(21), py + u(13), u(44), p >= 1 ? 'cheer' : 'work')).join('')
+      + (workers || p >= 1 ? sprite('stone_haulers', px, py + u(22), u(84), p >= 1 ? 'cheer' : g.phase === 'plan' && !fedBuilders(g) ? 'hungry' : 'pull') : '')
       + `<rect x="${px - u(47)}" y="${py + u(15)}" width="${u(94)}" height="${u(23)}" rx="${u(9)}" fill="#fff8e3" stroke="${INK}" stroke-width="${u(2)}"/><rect x="${px - u(44)}" y="${py + u(18)}" width="${u(88) * Math.min(1, p)}" height="${u(17)}" rx="${u(6)}" fill="#ffc93c"/><text x="${px}" y="${py + u(32)}" text-anchor="middle" font-size="${u(14)}" font-weight="800">${Math.floor(p * 100)}% built</text>`;
     q('#n-towns').innerHTML = Object.keys(PLACES).map(id => {
       const t = g.towns[id], [x, y] = at[id];
       if (!t) return NEW_SITES.includes(id) ? `<g><circle cx="${x}" cy="${y}" r="${u(14)}" fill="#fff8e3c0" stroke="${INK}" stroke-width="${u(2.5)}" stroke-dasharray="${u(5)} ${u(4)}"/><path d="M${x - u(6)} ${y}h${u(12)}M${x} ${y - u(6)}v${u(12)}" stroke="${INK}" stroke-width="${u(3)}" stroke-linecap="round"/></g>` + label(id) : '';
-      const size = t.people < 7 ? 0 : t.people < 14 ? 1 : 2, key = `nile_town_${['small', 'medium', 'large'][size]}`;
+      const size = t.people < 7 ? 0 : t.people < 14 ? 1 : 2, key = `nile_town_${['small', 'medium', 'large'][size]}`, grew = size > (sizes[id] ?? size) && !calm();
+      sizes[id] = size;
       return `<g>${chosen === id ? `<circle cx="${x}" cy="${y}" r="${u(27)}" fill="#ffc93c90" stroke="#fff" stroke-width="${u(4)}"/>` : ''}<ellipse cx="${x}" cy="${y + u(9)}" rx="${u(25)}" ry="${u(7)}" fill="#8ac653" stroke="#4d8a2c" stroke-width="${u(1.5)}"/>`
-        + (hasArt(key) ? sprite(key, x, y + u(12), u(74)) : `<g transform="translate(${x} ${y + u(9)}) scale(${u(52) / 110})">${drawTown(size)}</g>`) + family(Object.keys(PLACES).indexOf(id), x + u(PLACES[id].side * -13), y + u(20), u(40), lacks(t) ? 'hungry' : 'idle') + label(id, t) + '</g>';
+        + (id === 'elephantine' ? sprite('granite_quarry', x - u(34), y + u(14), u(50)) : '') + sprite(key, x, y + u(12), u(74), grew ? 'grow' : 'idle', { once: grew }) + family(Object.keys(PLACES).indexOf(id), x + u(PLACES[id].side * -13), y + u(20), u(40), lacks(t) ? 'hungry' : 'idle') + label(id, t) + '</g>';
     }).join('');
     for (const id in at) name(id);
   }
@@ -101,12 +97,12 @@ export function nileBoard(g, on, room) {
     }
     const [a, b] = q('[data-place="pyramid"]').children, s = { x: GIZA[0] - u(56), y: GIZA[1] - u(68), width: u(112), height: u(108) };
     for (const i in s) { a.setAttribute(i, s[i]); b.setAttribute(i, s[i]); }
-    draw(); if (keys) demo(...keys);
+    draw(); if (keys) demo(...keys); if (visitor) api.visit(...visitor);
   }
   new ResizeObserver(fit).observe(wrap);
 
   const placeAt = p => Object.keys(at).map(id => [id, Math.hypot(p.x - at[id][0], p.y - at[id][1])]).sort((a, b) => a[1] - b[1]).find(([, d]) => d < u(42))?.[0];
-  const boatArt = (north, px) => { const key = STUDIO[north ? 'rowing' : 'boat']; return hasArt(key) ? sprite(key, 0, u(px * .2), u(px * 1.5), north ? 'rowing' : 'sailing') : `<g transform="scale(${u(px) / 100})">${drawBoat(!north)}</g>`; };
+  const boatArt = (north, px, moving = true) => sprite(STUDIO[north ? 'rowing' : 'boat'], 0, u(px * .2), u(px * 1.5), moving ? north ? 'row' : 'sail' : 'idle');
   const { letGo } = dragging(el, {
     grab: target => { const id = target.closest('[data-place]')?.dataset.place; return !locked && g.towns[id] ? { from: id } : null; },
     lift: d => { stopDemo(); if (!boatsLeft(g)) d.none = true; q('#n-air').innerHTML = d.none ? '' : `<g class="ghost">${boatArt(true, 62)}</g>`; },
@@ -138,7 +134,7 @@ export function nileBoard(g, on, room) {
   }
   function stopDemo() { keys = null; q('#n-demo').innerHTML = ''; }
 
-  return {
+  const api = {
     el: wrap, draw, demo, stopDemo,
     /** Lets the player use the map, or stops them while something is happening. */
     open(yes) { locked = !yes; if (!yes) { letGo(); stopDemo(); } el.classList.toggle('open', yes); },
@@ -152,14 +148,21 @@ export function nileBoard(g, on, room) {
     float(words) { q('#n-air').innerHTML = Object.entries(words).map(([id, w]) => { const [x, y] = id === 'pyramid' ? [GIZA[0], GIZA[1] - u(40)] : at[id]; return `<g class="float"><text x="${x}" y="${y - u(16)}" text-anchor="middle" style="font-size:${u(22)}px;stroke-width:${u(4)}">${w}</text></g>`; }).join(''); },
     /** A boat sails along the real river with its cargo on deck. */
     async sail(from, to, what, wait) {
-      const north = goesNorth(from, to), pts = route(from, to), flip = pts.at(-1)[0] < pts[0][0] ? -1 : 1, things = { grain: 'basket', people: 'family', granite: 'granite' }[what];
+      const north = goesNorth(from, to), pts = route(from, to), flip = pts.at(-1)[0] < pts[0][0] ? -1 : 1, deck = { grain: () => sprite('grain_basket', 0, -u(16), u(30)), people: () => family(1, 0, -u(6), u(40)), granite: () => sprite('granite_block', 0, -u(16), u(34)) }[what]();
       if (calm()) return wait(1);
-      q('#n-air').innerHTML = `<g class="trip"><g transform="scale(${flip} 1)">${boatArt(north, 58)}</g><g transform="translate(${-u(11)} ${-u(26)}) scale(${u(22) / 64})">${iconShape(things)}</g></g>`;
+      q('#n-air').innerHTML = `<g class="trip"><g transform="scale(${flip} 1)">${boatArt(north, 58)}</g>${deck}</g>`;
       const time = Math.min(2200, 700 + pts.length * 5), step = Math.max(1, Math.floor(pts.length / 60)), path = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
       q('.trip').animate(path.map(([x, y]) => ({ transform: `translate(${x}px, ${y}px)` })), { duration: time, easing: 'ease-in-out', fill: 'both' });
       await wait(time); q('#n-air').innerHTML = '';
     },
     /** The pyramid jumps a little when stones go on. */
-    bump() { if (!calm()) q('.heap')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09, .95)' }, { transform: 'scale(1)' }], { duration: 420 }); },
+    bump() { if (!calm()) q('.heap').innerHTML = pyramidArt(g.blocks / g.need, 'bounce', g.blocks < g.need); },
+    /** Someone or something that comes to a town for a surprise: a hippo, King Khufu, or a boat on the river below the town. No key sends it away. */
+    visit(id, key, anim, once) {
+      visitor = key ? [id, key, anim, once] : null;
+      const [x, y] = at[id]; q('#n-guest').innerHTML = key ? (key.startsWith('nile_boat') ? sprite(key, x - u(12), y + u(118), u(112), anim, { once }) : sprite(key, x - u(PLACES[id].side * 46), y + u(30), u(112), anim, { once })) : '';
+      return key && once ? runTime(key, anim) : 0;
+    },
   };
+  return api;
 }

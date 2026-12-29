@@ -3,6 +3,14 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0011", "date": "2026-12-29", "notes": [
+    "20 Years on the Nile now has its own art from the cartoon studio: the pyramid in five stages, towns, boats, bakeries, breweries and more.",
+    "Towns grow bigger on the map as more people move in, and stones drop onto the pyramid.",
+    "Tap a town to see its baker, brewer or stonecutter at work.",
+    "King Khufu tells you his plan at the start, and comes back at the end to see what you built.",
+    "The hippo munches your grain on the map. Chase it, and it runs! The stuck boat can be pulled free, too.",
+    "Boats show what they carry: a grain basket, a family or a block of granite.",
+  ] },
   { "v": "v01.0010", "date": "2026-12-29", "notes": [
     "A whole new page in the book: 20 Years on the Nile! You run Egypt for King Khufu, and build the Great Pyramid.",
     "Grow grain in real towns on a real map of the Nile. Build bakeries and breweries to feed your builders, and watch the pyramid rise.",

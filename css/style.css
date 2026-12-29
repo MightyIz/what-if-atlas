@@ -333,12 +333,12 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .nile20.open .hit { cursor: pointer; touch-action: none; }
 .nile20 .hit:focus-visible rect { stroke: #0a84ff; stroke-width: 6; }
 .nile20 .aim { pointer-events: none; }
-.heap { transform-box: fill-box; transform-origin: 50% 100%; }
-.twinkle { animation: twinkle 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
-@keyframes twinkle { from { transform: scale(.5); opacity: .4; } }
-.pyramid svg { display: block; width: min(100%, 62vh, 460px); margin: 0 auto; }
+.pyramid svg { display: block; width: min(100%, 52vh, 460px); margin: 0 auto; }
 .play.years .panel { position: absolute; }                    /* the map screen in chapter 1 makes it sticky on phones */
 .play.years { overflow: hidden; }
+.town > .two { position: sticky; bottom: -12px; margin: 0 -4px -12px; padding: 8px 4px 14px; background: var(--page); }
+.scene svg { display: block; height: clamp(58px, 17vh - 62px, 130px); max-width: 100%; margin: 0 auto 4px; }
+.fed .icon { display: inline-block; width: 24px; height: 24px; margin: -4px 4px -4px 0; }
 .two { display: flex; gap: 10px; }
 .undo { min-height: 56px; min-width: 84px; border: var(--line); border-radius: var(--round); background: #fff; font-weight: 700; }
 .undo:disabled { opacity: .45; }

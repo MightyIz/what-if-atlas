@@ -12,9 +12,6 @@ export async function loadStudio() {
   for (const g of graphics) { art[g.key] = g; new Image().src = src(g); }            // starts loading, so nothing pops in late
 }
 
-/** Whether the studio has made this picture yet. */
-export const hasArt = key => !!art[key];
-
 /** The sheet, moved along one frame at a time by the `frames` rule in css/style.css. `anim` null keeps it still. */
 function film(g, anim, once) {
   const row = Math.max(0, g.animations.findIndex(a => a.key === anim)), a = g.animations[row], time = a.frames / a.fps;
@@ -28,10 +25,10 @@ export function sprite(key, x, y, size, anim = 'idle', { once = false } = {}) {
   return `<svg x="${x + (cell.x - anchor.x * g.frameSize) * k}" y="${y + (cell.y - anchor.y * g.frameSize) * k}" width="${cell.w * k}" height="${cell.h * k}" viewBox="0 0 ${cell.w} ${cell.h}">${film(g, anim, once)}</svg>`;
 }
 
-/** The same picture as an element of its own, for lists and cards. */
-export function picture(key, anim = null, name = 'icon') {
-  const g = art[key];
-  return svg(`<svg class="${name}" viewBox="0 0 ${g.cell.w} ${g.cell.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${g.cell.w}" height="${g.cell.h}">${film(g, anim)}</svg></svg>`);
+/** The same picture as an element of its own, for lists and cards. `tight` leaves out the empty room its animations need. */
+export function picture(key, anim = null, name = 'icon', tight = false) {
+  const g = art[key], b = tight ? g.still : { ...g.cell, x: 0, y: 0 };
+  return svg(`<svg class="${name}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${g.cell.w}" height="${g.cell.h}">${film(g, anim)}</svg></svg>`);
 }
 
 /** How long one run of an animation takes, in milliseconds. */

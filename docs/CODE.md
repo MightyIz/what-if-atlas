@@ -45,15 +45,15 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 ### Art from the studio
 
-`assets/studio/` holds the families, farmers, village child, food, basket and store rooms from the game folder "The What If Atlas" in Iz's cartoon studio, listed in its `manifest.json`. To refresh them:
+`assets/studio/` holds the people, buildings, boats and food from the game folder "The What If Atlas" in Iz's cartoon studio, listed in its `manifest.json`. To refresh them:
 
-1. Export the folder at size 512 with the cartoon studio skill (`studio.cjs folder`).
-2. Export the food basket again with everything inside its `back` part removed, as `prop/food_basket_front`, so food can sit between the back and the front.
+1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, and adds the front of the food basket on its own, so food can sit inside it.
+2. Export the folder from `ready.txt` at size 512 with the cartoon studio skill (`studio.cjs folder`).
 3. Run `python3 tools/pack_art.py EXPORT_FOLDER`.
 
 ### Art for 20 Years on the Nile
 
-`js/art/nile20.js` has simple stand-in drawings. When the studio's graphics are packed into `assets/studio/` with these keys, they take over by themselves: `pyramid_stage_1` to `pyramid_stage_5`, `nile_town_small`, `nile_town_medium`, `nile_town_large`, `nile_boat_sail_up`, `nile_boat_sail_down`, `stone_haulers`, `bakery`, `brewery`, `grain_basket`, `granite_block`, `limestone_block`, `hippo`. Check the sizes on screen afterwards.
+The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards' pictures are in `townScene`, and the surprise visitors are in `surprise` in `js/chapter/nile20.js`.
 
 ## Common changes
 

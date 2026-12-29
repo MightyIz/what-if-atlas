@@ -66,7 +66,7 @@ export function makeStage(g, me) {
       readOut([words.textContent, ...options.filter(o => !off.includes(o.id)).map(o => o.label + '.')].join(' '));
       s.acts(h('div', { class: 'cards n' + options.length }, options.map(o =>
       h('button', { class: 'card', type: 'button', 'data-id': o.id, disabled: off.includes(o.id), onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(o.id); } } },
-        o.icon && icon(o.icon), h('span', {}, h('b', {}, o.label), o.note && h('small', {}, o.note))))));
+        typeof o.icon === 'string' ? icon(o.icon) : o.icon, h('span', {}, h('b', {}, o.label), o.note && h('small', {}, o.note))))));
     }),
     /** A question from the Sage. A wrong answer gets a hint (except at level 12) and another try. */
     async ask(q) {
