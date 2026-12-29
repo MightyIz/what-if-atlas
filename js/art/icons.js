@@ -2,6 +2,7 @@
  * TAG: ART-ICONS
  * Each is drawn in a 64 by 64 box. Use icon('name'). */
 import { svg } from '../core/dom.js';
+import { pageOf } from '../data/words.js';
 const I = '#1b1b1b';
 const p = (d, f = 'none', w = 3.5) => `<path d="${d}" fill="${f}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const stalk = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">` + p('M0 0V-34') + [-1, 1].map(k => [0, 9, 18].map(d => `<ellipse cx="${k * 5}" cy="${-22 - d}" rx="4" ry="6.500" transform="rotate(${k * 24} ${k * 5} ${-22 - d})" fill="#f3bd3c" stroke="${I}" stroke-width="2.500"/>`).join('')).join('') + '</g>';
@@ -46,5 +47,5 @@ const ICONS = {
   speaker: p('M6 24H18L34 10V54L18 40H6Z', '#fff') + p('M42 22Q50 32 42 42M50 14Q64 32 50 50'),
   quiet: p('M6 24H18L34 10V54L18 40H6Z', '#fff') + p('M44 24L58 40M58 24L44 40'),
 };
-export const icon = (name, label = '') => svg(`<svg class="icon" viewBox="0 0 64 64" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ICONS[name]}</svg>`);
+export const icon = (name, label = '') => svg(`<svg class="icon" ${pageOf(name) && `data-item="${pageOf(name)}"`} viewBox="0 0 64 64" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ICONS[name]}</svg>`);
 export const iconShape = name => ICONS[name];

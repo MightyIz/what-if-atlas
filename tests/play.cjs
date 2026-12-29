@@ -37,7 +37,7 @@ const problems = [];
     let n = 0;
     const look = async name => {
       const r = await page.evaluate(() => {
-        const small = [...document.querySelectorAll('button, a, input, textarea, summary, .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
+        const small = [...document.querySelectorAll('button:not(.w), a, input, textarea, summary, .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
           .filter(([, b]) => b.width && (b.width < 43.5 || b.height < 43.5) ).filter(([e]) => e.tagName !== 'A').map(([e, b]) => `${e.className.baseVal ?? e.className ?? ''}#${e.id} ${e.textContent.slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
         const chips = [...document.querySelectorAll('.chip')].map(e => e.getBoundingClientRect()), map = document.querySelector('.map, .atlas')?.getBoundingClientRect();
         const clash = chips.some((a, i) => chips.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)), cut = map && chips.some(c => c.left < map.left || c.right > map.right || c.top < map.top || c.bottom > map.bottom);

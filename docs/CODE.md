@@ -14,6 +14,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-UPDATE` | `js/core/update.js` | Tap the version to update |
 | `CORE-VOICE` | `js/core/voice.js` | Reading aloud |
 | `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
+| `CORE-WORDS` | `js/core/words.js` | Tappable words, how to say them, and the encyclopedia |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `ART-LOAD` | `js/art/people.js` | Loads the Sage and the players, changes their faces, and places families and farmers |
 | `ART-STUDIO` | `js/art/studio.js` | Moving pictures from Iz's cartoon studio |
@@ -33,11 +34,14 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DATA-NILE20` | `js/data/nile20.js` | 20 Years on the Nile: all the words, at four levels |
 | `ART-NILE20` | `js/art/nile20.js` | 20 Years on the Nile: the map with towns, boats and the pyramid |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
+| `DATA-WORDS` | `js/data/words.js` | Every encyclopedia page: how to say it, what it is, its picture and facts |
 | `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the players into `assets/art/` |
 | `ART-PACK` | `tools/pack_art.py` | Packs the studio's art into `assets/studio/` |
 | `MAP-BUILD` | `tools/build_map.py` | Builds the maps into `assets/map/` |
 | `MAP-RIVER` | `tools/river_line.py` | Writes the line that boats follow into `assets/map/nile.json` |
 | `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
+| `WORDS-SHEET` | `tools/words_sheet.mjs` | Fills or compares the encyclopedia's Google Sheet |
+| `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
 | `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
 
@@ -57,6 +61,8 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 
 ## Common changes
 
+- **Add or change an encyclopedia page:** `js/data/words.js`. Any new name in the game needs a page there, or `npm test` fails. Text on screen goes through `rich()` in `js/core/words.js`, which makes the words tappable.
+- **Bring in edits from Iz's Google Sheet:** download it as CSV and run `node tools/words_sheet.mjs --compare FILE`. Check any new fact first and add its source. Then update `js/data/words.js`, and the sheet if the wording changed on the way.
 - **Change words:** `js/data/nile1.js`.
 - **Make it easier or harder:** `RULES` in `js/chapter/nile1.js`.
 - **Add or change an ending:** the rule in `js/chapter/endings.js`, the words in `ENDINGS` in `js/data/nile1.js`, and the picture in `js/art/endings.js`.

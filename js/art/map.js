@@ -4,6 +4,7 @@
  * real longitude and latitude. The maps are built by tools/build_map.py (see docs/MAPS.md). */
 import { h, svg, calm } from '../core/dom.js';
 import { iconShape } from './icons.js';
+import { rich } from '../core/words.js';
 
 let maps, nile;
 export const loadMaps = async () => { [maps, nile] = await Promise.all(['projection', 'nile'].map(async f => (await fetch(`assets/map/${f}.json`)).json())); };
@@ -22,7 +23,7 @@ export function fullMap(name, { places, labels = [], focus, alt, onPick }) {
   const m = maps[name], pct = at => { const [x, y] = spot(name, ...at); return `left:${x / m.w * 100}%;top:${y / m.h * 100}%`; };
   const pins = {}, chips = {};
   const board = h('div', { class: 'sheet' }, h('img', { src: `assets/map/${name}.svg`, alt, draggable: 'false' }),
-    labels.map(l => h('span', { class: 'label on-' + l.kind, style: pct(l.at) }, l.name)),
+    labels.map(l => h('span', { class: 'label on-' + l.kind, style: pct(l.at) }, rich(l.name, { spell: 'never' }))),
     places.map(p => pins[p.id] = h('span', { class: 'pin', style: pct(p.at), 'aria-hidden': 'true', onclick: () => pick(p.id) })),
     places.map(p => chips[p.id] = h('button', { class: `chip side-${p.side}`, type: 'button', style: pct(p.at), 'aria-pressed': 'false', onclick: () => pick(p.id) }, p.name)));
   const el = h('div', { class: 'atlas' }, board);
@@ -60,7 +61,7 @@ export function mapBoard(name, { places = [], labels = [], alt, onPick } = {}) {
   board.style.setProperty('--shape', m.w / m.h);
   for (const l of labels) {
     const [x, y] = spot(name, ...l.at);
-    board.append(h('span', { class: 'label on-' + l.kind, style: `left:${x / m.w * 100}%;top:${y / m.h * 100}%` }, l.name));
+    board.append(h('span', { class: 'label on-' + l.kind, style: `left:${x / m.w * 100}%;top:${y / m.h * 100}%` }, rich(l.name, { spell: 'never' })));
   }
   const chips = {};
   for (const p of places) {

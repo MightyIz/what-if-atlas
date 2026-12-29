@@ -1,6 +1,8 @@
 /* The What If Atlas: reading aloud.
  * TAG: CORE-VOICE
  * Uses Claude's voice where the game is opened in Claude, and the device's own voice elsewhere. */
+import { forVoice } from '../data/words.js';
+
 let claudeVoice = null, on = false;
 const ready = window.claude?.use ? window.claude.use('tts').then(t => { claudeVoice = t; }).catch(() => {}) : Promise.resolve();
 
@@ -11,6 +13,7 @@ export const isReading = () => on;
 
 export async function speak(text) {
   hush();
+  text = forVoice(text);
   await Promise.race([ready, new Promise(r => setTimeout(r, 1500))]);
   if (claudeVoice) {
     try { await claudeVoice.speak(text.slice(0, 1900), { language: 'en', rate: .95 }); return true; }
