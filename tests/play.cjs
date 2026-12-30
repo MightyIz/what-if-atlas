@@ -220,8 +220,8 @@ const problems = [];
         await deck.nth(i).locator('.side.real .kin').waitFor();
       }
       if (!/every card/.test(await page.locator('.flips').textContent())) bad('the flipped cards are not counted');
-      await look('real'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-real.png`) });
-      await page.waitForTimeout(450); await deck.first().locator('.side.real .flip').click(); await deck.first().locator('.side.mine').waitFor();
+      await page.waitForTimeout(450); await look('real'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-real.png`) });
+      await deck.first().locator('.side.real .flip').click(); await deck.first().locator('.side.mine').waitFor();
       await big(); await page.locator('.acts .card').first().click(); await big();
       for (const l of t.levels) {                                                                // 7 journal
         await pass(); await page.locator('.page').waitFor();
