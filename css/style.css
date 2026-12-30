@@ -259,15 +259,22 @@ main { flex: 1; width: 100%; }
 .folk .person { width: auto; height: 150px; margin: 0 -6px; }
 .whose:has(.person:nth-child(4)) { flex-direction: column; align-items: center; gap: 0; }
 .whose:has(.person:nth-child(4)) .folk { max-width: 100%; }
-.kin { display: block; height: 150px; width: auto; max-width: 100%; }
-.times article { padding: 10px 14px 12px; border: var(--line); border-radius: var(--round); font-size: 18px; line-height: 1.4; }
-.times h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 21px; }
-.times h2 > .icon { flex: none; width: 40px; height: 40px; }
-.times h2 > span { flex: 1; }
-.times p { margin: 4px 0 0; }
+.flips { margin: 0; color: #fff; text-align: center; font-weight: 700; }
+.deck { display: grid; gap: 14px; }
+.times article { display: grid; border: var(--line); border-radius: var(--round); box-shadow: 0 5px 0 var(--ink); font-size: 18px; line-height: 1.4; cursor: pointer; overflow: hidden; }
+.side { display: flex; flex-direction: column; padding: 10px 14px 14px; }
+.side[hidden] { display: none; }
+.side h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 21px; }
+.side h2 > .icon { flex: none; width: 40px; height: 40px; }
+.side h2 > span { flex: 1; }
+.side h2 small { display: block; font: 700 15px/1.2 Andika, sans-serif; }
+.side p { margin: 4px 0 10px; }
+.kin { display: block; height: 130px; width: auto; max-width: 100%; margin: 6px auto 4px; }
+.flip { min-height: 48px; margin-top: auto; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-weight: 700; }
 .mine { background: var(--wheat); }
-.times .mine .hear { background: #fff; }
+.mine .hear { background: #fff; }
 .real { background: var(--page); }
+.real .flip { background: var(--wheat); }
 summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .real a { display: block; padding: 8px 0; font-size: 15px; line-height: 1.3; color: #0d4f86; overflow-wrap: anywhere; }
 
@@ -359,9 +366,11 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
   .words { font-size: 21px; }
   .sage { width: 112px; height: 112px; }
   .panel { padding-left: max(24px, calc(50% - 380px)); padding-right: max(24px, calc(50% - 380px)); }
-  .times article { font-size: 20px; }
   .whose h1 { font-size: 52px; }
-  .folk .person, .kin { height: 200px; }
+  .folk .person { height: 200px; }
+  .kin { height: 170px; }
+  .deck { grid-template-columns: 1fr 1fr; }
+  .times article { font-size: 18px; }
 }
 @media (min-width: 960px) and (orientation: landscape) {
   body:has(.play) { height: 100dvh; }

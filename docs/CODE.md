@@ -16,7 +16,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
 | `CORE-WORDS` | `js/core/words.js` | Tappable words, how to say them, and the encyclopedia |
 | `CORE-DATES` | `js/core/dates.js` | Finds the dates in the game's text and draws the timeline that a tap opens |
-| `CORE-TWOPAGES` | `js/core/twopages.js` | The Your Egypt page and the Real Egypt page, with the links to sources |
+| `CORE-FLIPCARDS` | `js/core/flipcards.js` | The cards that flip from Your Egypt to Real Egypt, with the links to sources |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `NOTES` | `js/notes/notes.js` | Iz's pencil: project notes that go straight to Claude. A separate piece that imports nothing from the game |
 | `NOTES-STYLE` | `js/notes/notes.css` | How the pencil and its box look |

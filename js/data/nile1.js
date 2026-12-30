@@ -197,10 +197,9 @@ export const END = {
   more: 'There are more endings to find.', all: 'And you have found every ending. You know this river better than anyone!',
 };
 
-// --- 6. YOUR EGYPT, THEN REAL EGYPT ---------------------------------------------------------------------
+// --- 6. FLIP CARDS: YOUR EGYPT AND REAL EGYPT ---------------------------------------------------------------------
 export const TIMELINES = {
-  mine: { 6: 'Look! This is your Egypt. This is the story you made!', 8: 'This is your Egypt: the story you made. Remember it, because next you will see what really happened.', 10: 'This is the Egypt you made. Keep your choices in mind, and compare them with the real Egypt next.' },
-  real: { 6: 'And this is what really happened! What is the same as your story? Tap a date to see how long ago it was!', 8: 'This is the real Egypt. What is the same as your story, and what is different? Tap a date to see how long ago it was.', 10: 'This is what really happened. Look for what matched your story, and what you changed. Tap a date to see it on a timeline.' },
+  intro: { 6: 'These cards tell your story. Flip each one to see what really happened! Tap a date to see how long ago it was.', 8: 'Each card tells a part of your story. Flip it to see what really happened in Egypt. What is the same, and what is different?', 10: 'Each card shows a part of the Egypt you made. Flip it to compare it with the real one. Look for what matched, and what you changed.' },
   why: { 6: 'Why is your story different?', 8: 'Why did your Egypt turn out differently? Pick the reason you like best. There is no wrong answer.', 10: 'What do you think made the biggest difference in your Egypt? There is no wrong answer.' },
   reasons: [['Where we lived', 'hut'], ['How high the river came', 'water'], ['The food we saved', 'pit'], ['Our big idea', 'star']],
 };

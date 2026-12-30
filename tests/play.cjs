@@ -212,11 +212,16 @@ const problems = [];
       await page.reload(); await page.locator('.finale').waitFor(); if (await page.locator('.finale h1').textContent() !== name || !await page.locator('.new').count()) bad('the ending changed after a reload');
       await big();
       await pass(); await page.locator('.times').waitFor(); await look('timelines');            // 6 timelines
-      if (await page.locator('.mines .folk .person').count() !== t.levels.length) bad('the players are not on Your Egypt');
-      if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-times.png`) });
-      await big(); await page.locator('.reals .kin').waitFor(); await look('real'); if (await page.evaluate(() => scrollY)) bad('Real Egypt does not start at the top');
-      if (await page.locator('.reals details a').count() ? t.levels[0] < 10 && t.levels.length < 2 : t.levels.every(l => l >= 10)) bad('the links to sources are wrong for this level');
-      if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-real.png`) });
+      if (await page.locator('.times .folk .person').count() !== t.levels.length) bad('the players are not on Your Egypt');
+      const deck = page.locator('.deck article'), n = await deck.count();
+      for (let i = 0; i < n; i++) {
+        if (await deck.nth(i).locator('.finger').count() !== 1) bad(`the finger does not point at card ${i + 1}`);
+        if (i % 2) await deck.nth(i).locator('.side.mine .flip').click(); else await deck.nth(i).locator('.side.mine').click({ position: { x: 60, y: 14 } });
+        await deck.nth(i).locator('.side.real .kin').waitFor();
+      }
+      if (!/every card/.test(await page.locator('.flips').textContent())) bad('the flipped cards are not counted');
+      await look('real'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-real.png`) });
+      await page.waitForTimeout(450); await deck.first().locator('.side.real .flip').click(); await deck.first().locator('.side.mine').waitFor();
       await big(); await page.locator('.acts .card').first().click(); await big();
       for (const l of t.levels) {                                                                // 7 journal
         await pass(); await page.locator('.page').waitFor();

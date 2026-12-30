@@ -151,10 +151,7 @@ export const WHATIF = {
   ask: { 6: 'What if you could play it again? What would you change?', 8: 'What if you could go back? Pick one thing to change.' },
   options: [['More canals', 'ditch'], ['More store rooms', 'pit'], ['More boats', 'boat'], ['More bakers and brewers', 'bread']],
 };
-export const TIMELINES = {
-  mine: { 6: 'Look! This is your Egypt. You made it!', 8: 'This is your Egypt, after all your years on the Nile. Next you will see what really happened.' },
-  real: { 6: 'And this is the real Egypt! What is the same as yours?', 8: 'This is the real Egypt. What is the same as yours, and what is different?' },
-};
+export const TIMELINES = { 6: 'These cards tell your story. Flip each one to see the real Egypt!', 8: 'Each card tells a part of your story. Flip it to see the real Egypt. What is the same, and what is different?' };
 export const JOURNAL = {
   intro: { 6: 'Now your journal! Pick a picture and a word.', 8: 'Write in your journal, so you remember what you did.' },
   pictures: ['pyramid', 'boat', 'bread', 'granite', 'hippo', 'family'], words: ['big', 'busy', 'hungry', 'happy', 'clever'],

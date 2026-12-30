@@ -13,7 +13,7 @@ import { pot, SOILS } from '../art/pots.js';
 import { player, savePlayer } from '../core/store.js';
 import { rich } from '../core/words.js';
 import { buildable, everyTile, kindOf, level } from '../data/land.js';
-import { twoPages } from '../core/twopages.js';
+import { flipCards } from '../core/flipcards.js';
 import * as T from '../data/nile1.js';
 import { endingPicture } from '../art/endings.js';
 import { endingOf, pickFloods } from './endings.js';
@@ -429,7 +429,7 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  await twoPages(s, compare(s.g), icon, T.TIMELINES);
+  await flipCards(s, compare(s.g), icon, T.TIMELINES.intro);
   s.say(T.TIMELINES.why);
   const why = await s.pick(T.TIMELINES.reasons.map(([label, pic]) => ({ id: label, label, icon: pic })));
   s.g.why = why; s.save();

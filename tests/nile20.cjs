@@ -161,7 +161,7 @@ const problems = [];
       if (!process.env.YEARS) {
         await page.locator('.finale').waitFor(); const g = await game(); await look('ending'); console.log(`  level ${t.level}: ${g.ending}, ${g.blocks} of ${g.need} stones in ${g.took} years`);
         await big(); await page.locator('.times').waitFor(); await look('times'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `n20-${t.level}-times.png`) });
-        await big(); await page.locator('.reals .kin').waitFor(); await look('real');
+        for (const f of await page.locator('.side.mine .flip').all()) await f.click(); await page.locator('.side.real .kin').last().waitFor(); await look('real');
         await big(); await page.locator('.acts .card').first().click();
         await page.locator('.page').waitFor();
         if (t.level === 6) { await page.locator('.chips.picture button').first().click(); await page.locator('.chips.word button').first().click(); } else for (const x of await page.locator('textarea').all()) await x.fill('I built <b>it</b>.');

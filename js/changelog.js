@@ -3,6 +3,11 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0022", "date": "2026-12-30", "notes": [
+    "Your Egypt is now a list of cards, one for each topic, in both games. Tap a card and it flips over to Real Egypt, with a picture of an Egyptian family.",
+    "Tap again to flip it back and compare. The finger points at the next card to flip, and a line at the top counts them.",
+    "With reading aloud on, each card reads itself when it flips.",
+  ] },
   { "v": "v01.0021", "date": "2026-12-30", "notes": [
     "Your Egypt and Real Egypt are now a page each, in both games. Your own character stands on Your Egypt, with everyone who is playing.",
     "The next button opens Real Egypt, where an Egyptian family welcomes you. Back goes to your page again, to compare.",

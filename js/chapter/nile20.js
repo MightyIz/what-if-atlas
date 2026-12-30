@@ -10,7 +10,7 @@ import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20
 import { player, savePlayer } from '../core/store.js';
 import { hush } from '../core/voice.js';
 import { meet, rich } from '../core/words.js';
-import { twoPages } from '../core/twopages.js';
+import { flipCards } from '../core/flipcards.js';
 import * as T from '../data/nile20.js';
 import * as R from './rules20.js';
 
@@ -315,7 +315,7 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  await twoPages(s, compare(s.g), pic, T.TIMELINES);
+  await flipCards(s, compare(s.g), pic, T.TIMELINES);
   s.say(T.WHATIF.ask);
   s.g.whatif = await s.pick(T.WHATIF.options.map(([label, i]) => ({ id: label, label, icon: pic(i) }))); s.save();
 }
