@@ -88,4 +88,6 @@ The artifact must declare `comments` with `customAnchors`, and `db` with the rul
 2. Makes the change as a new version, or sets `status` to `question` with a short `reply` and asks Iz in the chat.
 3. Sets `status` to `done` with `version`, and resolves the comment.
 
+Only one chat answers notes. Updating the artifact makes any chat start watching it, so every other chat that updates the game must stop watching afterwards (`unwatch`), or two chats act on one note.
+
 Notes are private. Never copy one that names a child into this repository.
