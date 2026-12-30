@@ -15,6 +15,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-VOICE` | `js/core/voice.js` | Reading aloud |
 | `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
 | `CORE-WORDS` | `js/core/words.js` | Tappable words, how to say them, and the encyclopedia |
+| `CORE-DATES` | `js/core/dates.js` | Finds the dates in the game's text and draws the timeline that a tap opens |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `NOTES` | `js/notes/notes.js` | Iz's pencil: project notes that go straight to Claude. A separate piece that imports nothing from the game |
 | `NOTES-STYLE` | `js/notes/notes.css` | How the pencil and its box look |
@@ -36,6 +37,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DATA-NILE20` | `js/data/nile20.js` | 20 Years on the Nile: all the words, at four levels |
 | `ART-NILE20` | `js/art/nile20.js` | 20 Years on the Nile: the map with towns, boats and the pyramid |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
+| `DATA-DATES` | `js/data/dates.js` | What BCE and CE mean, and the landmarks on the timeline |
 | `DATA-WORDS` | `js/data/words.js` | Every encyclopedia page: how to say it, what it is, its picture and facts |
 | `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the players into `assets/art/` |
 | `ART-PACK` | `tools/pack_art.py` | Packs the studio's art into `assets/studio/` |

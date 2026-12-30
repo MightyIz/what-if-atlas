@@ -17,10 +17,17 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   }
   if (forVoice('King Khufu') !== 'King Koofoo') problems.push('the reading voice does not get help with Khufu');
   // Names that need no help, or (Lehner) have no source for how they are said
-  const EASY = 'Red Blue White Great Sea Pyramid Year Years King Greek English Real Mark Lehner Big River Town Village Fields Friends Hungry Land Many Hilltop Storehouse Green Desert Edge Hill Little Stone Almost Hard Won What If Atlas That Came Back Towns Bakery Brewery Done Finish Sage Wise Old I BC The'.split(' ');
+  const EASY = 'Red Blue White Great Sea Pyramid Year Years King Greek English Real Mark Lehner Big River Town Village Fields Friends Hungry Land Many Hilltop Storehouse Green Desert Edge Hill Little Stone Almost Hard Won What If Atlas That Came Back Towns Bakery Brewery Done Finish Sage Wise Old I BC BCE The'.split(' ');
   const strings = []; const walk = x => { if (typeof x === 'string') strings.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
   walk({ ...await import('../js/data/nile1.js') }); walk({ ...await import('../js/data/nile20.js') });
   for (const t of strings) for (const p of split(t)) if (!p.id) for (const m of p.text.matchAll(/(?<=[a-z,] )[A-Z][a-z]+/g)) if (!EASY.includes(m[0])) problems.push(`the name ${m[0]} has no page: ${t.slice(0, 70)}`);
+
+  // Dates: found where they should be, and counted right (there is no year 0)
+  const { findDates, ago, tellDate } = await import('../js/core/dates.js'), Y = new Date().getFullYear();
+  for (const [text, want] of [['in about 5000 to 4000 BCE. They', '5000 to 4000 BCE:-5000'], ['In about 3150 BCE, Egypt', '3150 BCE:-3150'], ['about 7,000 years ago.', '7,000 years ago:-5000'], ['Egypt, about 4,600 years ago', '4,600 years ago:-2600'], ['stopped it in 1970.', '1970:1970'], ['written about 2,000 years later', ''], ['about 5,000 years old, shows', '5,000 years old:-3000'], ['more than 3,700 years', ''], ['2,000 pieces in 100 pots', '']])
+    { const got = findDates(text).map(d => `${d.text}:${d.from}`).join(); if (got !== want) problems.push(`dates in "${text}": found ${got || 'none'}`); }
+  if (ago(-1) !== Y || ago(1) !== Y - 1 || !tellDate(findDates('3150 BCE')[0]).past.includes('5,200')) problems.push('years ago are counted wrong');
+  for (const t of strings) if (/\d BC\b/.test(t)) problems.push(`BC should be BCE: ${t.slice(0, 60)}`);
 
   // --- Using it by touch ------------------------------------------------------------------------------------------------------
   const server = http.createServer((q, r) => {
@@ -68,6 +75,12 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
       await page.locator('#home').tap(); await page.locator('[data-player]').tap(); await page.getByText(/My encyclopedia/).tap(); await page.locator('#words .wlist').first().waitFor(); await shut();
       // Chapter 1: a word on the map
       await page.locator('[data-page=nile1] .big').tap(); await page.locator('.map .label [data-word=egypt]').tap(); if (await entry() !== 'egypt') bad('tapping Egypt on the map did not open its page'); await shut(); await look('chapter1');
+      // A date opens the timeline, and from a page of the book, Back returns to that page
+      await page.locator('#words').evaluate(d => d.open && d.close());
+      await page.evaluate(async () => (await import('./js/core/words.js')).openWord(JSON.parse(localStorage['whatif.players'])[0].level < 8 ? 'nile' : 'egypt'));
+      if (level >= 8) { await page.locator('#words [data-date="-3150"]').tap(); await page.locator('.tline').waitFor(); await look('date'); if (!/About 5,\d00 years ago/.test(await page.locator('.date h1').textContent())) bad('the timeline has the wrong age'); await page.getByText('‹ Back').tap(); if (await entry() !== 'egypt') bad('Back did not return to Egypt'); }
+      for (const [k, t] of ['in about 5000 to 4000 BCE', 'about 4,600 years ago', 'in 1970', 'more than 6,000 years ago'].entries()) { await page.evaluate(async t => { const w = await import('./js/core/words.js'), d = await import('./js/core/dates.js'); w.openDate(d.findDates(t)[0]); }, t); await look('date' + k); if (await page.evaluate(() => { const r = [...document.querySelectorAll('.tevent')].map(e => e.getBoundingClientRect()); return r.some((a, i) => i && a.top < r[i - 1].bottom - 1); })) bad('names on the timeline touch'); }
+      await shut();
     } catch (e) { bad('stopped: ' + e.message.split('\n').slice(0, 14).join(' ~ ').slice(0, 900)); if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `FAILED-words-${level}.png`) }); }
     await ctx.close();
   }));

@@ -8,6 +8,8 @@ import { picture, isStudio } from '../art/studio.js';
 import { player, savePlayer } from './store.js';
 import { hush, isReading, speak } from './voice.js';
 import { PARTS, WORDS, split } from '../data/words.js';
+import { BCE, CE, SUM } from '../data/dates.js';
+import { findDates, tellDate, timeline } from './dates.js';
 
 const ALL = Object.keys(WORDS);
 let readers = [], me = null, spelled = new Set(), timer;
@@ -34,13 +36,13 @@ export function meet(...ids) {
 }
 
 /** Text with tappable words, as a list for h(). `spell` writes how to say a word: 'new' the first time, 'end' always, after the whole text (for titles), or 'never'.
- * `tap: false` is for text inside a button. */
+ * `tap: false` is for text inside a button. Dates can be tapped too. */
 export function rich(text, { tap = true, spell = 'new' } = {}) {
   const parts = split(text), ids = new Set(parts.filter(p => p.id).map(p => p.id));
   if (ids.size) meet(...ids);
   const out = parts.flatMap(p => {
     const w = WORDS[p.id];
-    if (!w || w.plain) return p.text;
+    if (!w || w.plain) return tap ? withDates(p.text) : p.text;
     const tell = p.say && spell === 'new' && !spelled.has(p.id);
     if (tell) spelled.add(p.id);
     return [tap ? h('button', { class: 'w', type: 'button', 'data-word': p.id, onclick: () => openWord(p.id) }, p.text) : p.text, tell ? [' ', h('i', { class: 'say' }, `(${p.say})`)] : null].flat();
@@ -48,6 +50,16 @@ export function rich(text, { tap = true, spell = 'new' } = {}) {
   const last = spell === 'end' && parts.filter(p => p.say && !WORDS[p.id].plain);
   if (last?.length) { last.forEach(p => spelled.add(p.id)); out.push(' ', h('i', { class: 'say' }, `(${last.map(p => p.say).join(', ')})`)); }
   return out;
+}
+
+/** Plain text with its dates as buttons that open the timeline. */
+function withDates(text) {
+  const out = []; let at = 0;
+  for (const d of findDates(text)) {
+    out.push(text.slice(at, d.at), h('button', { class: 'w', type: 'button', 'data-date': d.from, onclick: () => openDate(d) }, d.text));
+    at = d.at + d.text.length;
+  }
+  return [...out, text.slice(at)].filter(Boolean);
 }
 
 // --- The button in the top bar. It shows the newest find for a few seconds, and a tap then opens that page ---------------
@@ -85,6 +97,20 @@ export function openWord(id) {
     w.say && h('button', { class: 'sayit', type: 'button', onclick: () => speak(w.word) }, icon('speaker'), h('span', {}, h('small', {}, 'Say it: '), w.say)),
     h('p', { class: 'what' }, rich(what)),
     w.old && h('p', { class: 'small' }, 'This is an ancient Egyptian word. Experts say it this way today, but nobody knows exactly how it sounded.'),
+    h('button', { class: 'big', type: 'button', onclick: () => speak(all) }, 'Read it to me')));
+  if (isReading()) speak(all);
+}
+
+/** A date on a timeline: how many years ago it was, and what BCE means. From a page of the encyclopedia, Back returns to it. */
+export function openDate(d) {
+  const from = $('words').open && $('words').querySelector('[data-entry]')?.dataset.entry, level = player(me)?.level ?? 8, t = tellDate(d);
+  const by = words => words[Math.max(...Object.keys(words).map(Number).filter(n => n <= level))], means = by(d.from < 0 ? BCE : CE);
+  const lives = t.lives > 0 && `Picture people who each live to be 80. It takes about ${t.lives} of those lives, one after another, to reach back that far!`;
+  const all = [t.name, t.past, lives, means].filter(Boolean).join('. ').replaceAll('!.', '!');
+  put(top(from && h('button', { class: 'plain', type: 'button', onclick: () => openWord(from) }, '‹ Back')), h('div', { class: 'entry date' },
+    h('h1', {}, t.past), h('p', { class: 'dname' }, t.name), timeline(d),
+    lives && h('p', { class: 'what' }, lives), h('p', { class: 'what' }, means),
+    level >= 10 && t.sum && h('p', { class: 'what' }, SUM, h('b', { class: 'dsum' }, t.sum)),
     h('button', { class: 'big', type: 'button', onclick: () => speak(all) }, 'Read it to me')));
   if (isReading()) speak(all);
 }

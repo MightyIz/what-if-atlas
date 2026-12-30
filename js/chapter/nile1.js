@@ -426,7 +426,7 @@ export function compare(g) {
     { pic: 'mud', title: 'The soil', mine: `You tested the soil. Your guess was ${SOILS[g.guess].name.toLowerCase()}, and flood mud grew the best wheat.`, real: 'Real farmers planted in the wet mud after each flood. They called their country Kemet, the “black land”.', facts: ['sowing', 'kemet', 'soil'] },
     { pic: 'water', title: 'The floods', mine: `The river brought ${floods.slice(0, -1).join(', ')} and ${floods.at(-1)}. ` + (bad ? `${bad} ${bad === 1 ? 'family' : 'families'} had to leave when food ran out.` : g.years.some(y => y.helped) ? 'You ran short of food, but neighbors shared theirs.' : 'Nobody had to leave.'), real: 'Low floods could bring hunger, and very high floods could wreck villages. Saving grain mattered.', facts: ['badfloods', 'faiyum'] },
     { pic: big.icon, title: 'The big idea', mine: `Your village ${big.did}.`, real: big.real, facts: [big.fact] },
-    { pic: 'star', title: 'What came next', mine: `After 3 years you had ${g.families} ${g.families === 1 ? 'family' : 'families'} and ${g.stored} ${g.stored === 1 ? 'piece' : 'pieces'} of saved food.`, real: 'Villages grew into towns. Egypt became one country in about 3150 BC. The Nile flooded every summer until a big dam stopped it in 1970.', facts: ['king', 'dam'] },
+    { pic: 'star', title: 'What came next', mine: `After 3 years you had ${g.families} ${g.families === 1 ? 'family' : 'families'} and ${g.stored} ${g.stored === 1 ? 'piece' : 'pieces'} of saved food.`, real: 'Villages grew into towns. Egypt became one country in about 3150 BCE. The Nile flooded every summer until a big dam stopped it in 1970.', facts: ['king', 'dam'] },
   ];
 }
 async function timelines(s) {

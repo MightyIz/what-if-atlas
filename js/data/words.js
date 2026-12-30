@@ -35,7 +35,7 @@ export const WORDS = {
   nile: { part: 'places', word: 'Nile', say: 'NYLE', src: 'mw', art: ['water'], facts: ['length', 'flow', 'season'],
     what: { 6: 'A very, very long river in Africa. It runs through Egypt to the sea.', 8: 'A river in Africa, more than 6,800 kilometers long. It flows north to the Mediterranean Sea, and every summer it used to flood Egypt.' } },
   egypt: { part: 'places', word: 'Egypt', forms: ['Egypt', ['Egyptian', 'ih-JIP-shun'], ['Egyptians', 'ih-JIP-shunz']], say: 'EE-jipt', src: 'mw', art: ['pyramid_stage_5'], facts: ['kemet', 'king'],
-    what: { 6: 'A land in Africa. The Nile runs through it, and the rest is mostly desert.', 8: 'A country in northeast Africa, with the Nile running through its desert. It became one country under one king in about 3150 BC.' } },
+    what: { 6: 'A land in Africa. The Nile runs through it, and the rest is mostly desert.', 8: 'A country in northeast Africa, with the Nile running through its desert. It became one country under one king in about 3150 BCE.' } },
   ethiopia: { part: 'places', word: 'Ethiopia', forms: ['Ethiopia', ['Ethiopian', 'ee-thee-OH-pee-un']], say: 'ee-thee-OH-pee-uh', src: 'mw', art: ['mountain'], facts: ['cause'],
     what: { 6: 'A land with tall mountains. Its summer rain made the Nile flood!', 8: 'A country with high mountains, south of Egypt. Its summer rains fed the Blue Nile and made the river flood.' } },
   victoria: { part: 'places', word: 'Lake Victoria', forms: ['Lake Victoria'], say: 'LAYK vik-TOR-ee-uh', src: 'mw', page: 'victoria', art: ['sea'], facts: ['length'],

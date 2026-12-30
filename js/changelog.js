@@ -3,6 +3,12 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0020", "date": "2026-12-30", "notes": [
+    "Dates can be tapped. A timeline pops up and shows how many years ago it was, next to the first farms, the first king, the Great Pyramid, year 1 and today.",
+    "The pop-up explains BCE, Before the Common Era, and why its numbers count backward. Older players also see how to work out the years.",
+    "It counts long lives, too: about 88 people who each live to be 80, one after another, reach back to the first villages.",
+    "The game now writes BCE instead of BC. They are the same years.",
+  ] },
   { "v": "v01.0019", "date": "2026-12-30", "notes": [
     "The side view of the river rising and falling is much bigger. It fills all the space above the Sage, or beside him on an iPad on its side.",
     "The fields step up much higher, so the water has a long way to climb and to go back down.",
