@@ -16,6 +16,8 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-DRAG` | `js/core/drag.js` | Dragging things by finger or mouse |
 | `CORE-WORDS` | `js/core/words.js` | Tappable words, how to say them, and the encyclopedia |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
+| `NOTES` | `js/notes/notes.js` | Iz's pencil: project notes that go straight to Claude. A separate piece that imports nothing from the game |
+| `NOTES-STYLE` | `js/notes/notes.css` | How the pencil and its box look |
 | `ART-LOAD` | `js/art/people.js` | Loads the Sage and the players, changes their faces, and places families and farmers |
 | `ART-STUDIO` | `js/art/studio.js` | Moving pictures from Iz's cartoon studio |
 | `ART-ICONS` | `js/art/icons.js` | Little pictures for buttons and cards |
@@ -42,6 +44,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
 | `WORDS-SHEET` | `tools/words_sheet.mjs` | Fills or compares the encyclopedia's Google Sheet |
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
+| `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
 | `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
 | `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
 
@@ -74,3 +77,17 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 ## Publishing
 
 The playable copy is a private Claude artifact holding `index.html`, `css/`, `js/` and `assets/`. After publishing a new version, set `v` in its database document `meta/latest` to the new version number, so that tapping the version finds it.
+
+## Project notes
+
+Iz's pencil saves each note in the artifact's database at `notes/<id>` and sends it to Claude as a comment in the same tap. What goes with a note is set in `whereNow` in `js/main.js`; players' names are taken out there.
+
+The artifact must declare `comments` with `customAnchors`, and `db` with the rule `{path: "notes", read: "owner", write: "owner"}`. The chat that answers must be watching the artifact. For each note, that chat:
+
+1. Sets `status` to `working` in `notes/<id>`.
+2. Makes the change as a new version, or sets `status` to `question` with a short `reply` and asks Iz in the chat.
+3. Sets `status` to `done` with `version`, and resolves the comment.
+
+Only one chat answers notes. Updating the artifact makes any chat start watching it, so every other chat that updates the game must stop watching afterwards (`unwatch`), or two chats act on one note.
+
+Notes are private. Never copy one that names a child into this repository.

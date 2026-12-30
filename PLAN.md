@@ -35,6 +35,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Replay value | Endings to collect, shown on a journal page, and surprise floods that change from game to game (2026-12-28) |
 | Hard words | Show how to say every name, hard word and Egyptian word, like in Global Gumshoes (2026-12-29) |
 | Encyclopedia | Tapping a tool or item that was discovered brings up what it is. One Google Sheet holds every entry (2026-12-29) |
+| Project notes | A button on every screen opens a text box for project changes, and each note goes to Claude instantly. Notes can also be copied as text to paste into the chat. It becomes a skill for other projects after Iz has used it for a few days (2026-12-30) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |

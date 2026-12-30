@@ -12,6 +12,15 @@ import { speak, hush, isReading, setReading } from './voice.js';
 let run = 0;
 export const stopRun = () => { run++; hush(); };
 
+/** Holds the game still while something else is open, such as Iz's notes. The Sage's waits finish once it is let go. */
+let letGo = null, held = null, still = [];
+export function pause(on) {
+  if (on && !held) {
+    hush(); held = new Promise(r => { letGo = r; });
+    still = document.getAnimations().filter(a => a.playState === 'running'); still.forEach(a => a.pause());
+  } else if (!on && held) { still.forEach(a => a.play()); still = []; held = null; letGo(); }
+}
+
 /** Picks the words for a level: the player's own, or the next younger one. */
 export const forLevel = (words, level) => typeof words === 'string' ? words : words[[12, 10, 8, 6].find(a => a <= level && words[a] !== undefined)];
 
@@ -36,7 +45,7 @@ export function makeStage(g, me) {
     t: w => forLevel(w, s.level),
     save() { if (alive()) saveGame(g); },
     /** Waits, and never comes back if the player has left. */
-    wait: ms => new Promise(r => setTimeout(() => alive() && r(), ms)),
+    wait: ms => new Promise(r => setTimeout(async () => { await held; if (alive()) r(); }, ms)),
     show(...els) { if (alive()) { show.replaceChildren(...els); scrollTo(0, 0); } },
     face(f) { setFace(sage, f); },
     say(w, face = 'face') {

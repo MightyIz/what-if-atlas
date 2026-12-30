@@ -3,6 +3,14 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0015 (2026-12-30)
+
+- Iz has a pencil on every screen. Tap it to write down a change, tap Send, and the note goes straight to Claude. The game waits, then carries on right where it was.
+- Each note takes along the screen, the step and the version, so there is no need to explain where you were.
+- The box lists past notes as New, Working or Done, with the version that fixed each one. A green dot on the pencil means there is news.
+- Copy my notes puts every note that is not done on the clipboard, ready to paste into the chat.
+- Drag the pencil if it is in the way. To hide it on a device that children use, tap the version, then the button at the bottom. Nobody but Iz ever sees it.
+
 ## v01.0014 (2026-12-29)
 
 - New to 20 Years on the Nile? Play a short practice year first. The Sage shows you each step, and nothing in it counts.

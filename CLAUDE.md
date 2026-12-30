@@ -30,6 +30,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Show how to say every name, hard word and Egyptian word. (2026-12-29)
 - The game has an encyclopedia: tapping a tool or item that was discovered shows what it is. Entries are in `js/data/words.js`. (2026-12-29)
 - One Google Sheet, "The What If Atlas Encyclopedia" in the Drive folder, has a row for each entry. Keep it and the game the same with `tools/words_sheet.mjs`. (2026-12-29)
+- Iz's notes pencil is on every screen and sends each note to Claude instantly. Keep it a separate piece in `js/notes/`, because it will become a skill for other projects. (2026-12-30)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 
 ## Working on the code
