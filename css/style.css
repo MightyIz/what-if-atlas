@@ -2,7 +2,7 @@
  * TAG: STYLE
  * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP, 7B FULL-SCREEN MAP,
  * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE,
- * 13B ENDINGS, 14 PAGES OF THE BOOK, 15 20 YEARS ON THE NILE */
+ * 13B ENDINGS, 13E THE BOUNCY FINGER, 14 PAGES OF THE BOOK, 15 20 YEARS ON THE NILE */
 
 /* ---- 1 BASICS ---- */
 :root { color-scheme: light; --ink: #1b1b1b; --river: #17588c; --deep: #0f3f66; --page: #fff8e3; --wheat: #ffc93c; --clay: #d8483e; --leaf: #7cc04b; --line: 4px solid var(--ink); --round: 18px; }
@@ -432,3 +432,15 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
   .years .big, .years .undo { min-height: 48px; }
 }
 @media (min-width: 960px) and (orientation: landscape) { .years .hud { right: 420px; } .years .panel { bottom: 18px; } .years .talk { margin-bottom: 0; } }
+
+/* ---- 13E THE BOUNCY FINGER: points at the one thing to tap. Put class `finger` on a .big button; it hides while the button is off. ---- */
+.finger, .big.point { position: relative; }
+.finger:not(:disabled), .big.point:not(:disabled) { padding-inline: 14px 72px; }
+.finger:not(:disabled)::after, .big.point:not(:disabled)::after { content: ''; position: absolute; right: 12px; top: 50%; width: 56px; height: 43px; margin-top: -21px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -46 108 80'%3E%3Cpath transform='rotate(-90)' d='M-9 6Q-9 -5 0 -5Q9 -5 9 6V34Q13 29 19 32Q23 34 23 40Q28 36 32 40Q35 43 34 49Q40 47 42 54V72Q42 92 24 95H6Q-6 94 -14 80L-27 60Q-29 51 -21 50Q-15 49 -9 57Z' fill='%23fff' stroke='%231b1b1b' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: finger-side .45s ease-in-out infinite alternate; }
+.cell { position: relative; }
+.cell.glow:not(.cell.glow ~ .cell)::after { content: ''; position: absolute; left: 50%; top: 58%; width: 54px; height: 74px; margin-left: -20px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-33 -10 80 110'%3E%3Cpath d='M-9 6Q-9 -5 0 -5Q9 -5 9 6V34Q13 29 19 32Q23 34 23 40Q28 36 32 40Q35 43 34 49Q40 47 42 54V72Q42 92 24 95H6Q-6 94 -14 80L-27 60Q-29 51 -21 50Q-15 49 -9 57Z' fill='%23fff' stroke='%231b1b1b' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: finger-up .45s ease-in-out infinite alternate; }
+@keyframes finger-side { from { transform: translateX(8px); } to { transform: translateX(-6px); } }
+@keyframes finger-up { from { transform: translateY(9px); } to { transform: translateY(-9px); } }
+/* On a small phone the button stays in sight at the bottom while the list above it scrolls. */
+.places ~ .withback, .places ~ .finger { position: sticky; bottom: 0; z-index: 1; }
+.places ~ .withback { padding: 6px 0 8px; background: var(--page); }

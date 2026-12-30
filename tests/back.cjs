@@ -80,6 +80,8 @@ const RUNS = [
         const here = before = await see(), hud = await page.evaluate(() => !!document.querySelector('.finale .new'));
         if (hud) { if (await back.count()) bad('Back shows on chapter 1’s ending'); await big(); await still(); if (await back.count()) bad('Back goes behind the ending'); await big(); await still(); }
         const from = hud ? await see() : here;
+        const lost = await page.evaluate(() => [...document.querySelectorAll('.acts .big:enabled')].find(b => /^(Build on the map|Share out the food|Grow the wheat)$/.test(b.textContent) && !b.matches('.finger'))?.textContent);
+        if (lost) bad(`no finger points at ${lost}`);
         await forward(); if (await still() === 'over') break;
         const there = await see();
         if (!await back.count() && (await page.locator('.finale .new').count() || /Pass to/.test(there) && /Good thinking/.test(from))) continue;   // the ending, or the journals

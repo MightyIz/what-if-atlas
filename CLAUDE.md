@@ -33,6 +33,8 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Iz's notes pencil is on every screen and sends each note to Claude instantly. Keep it a separate piece in `js/notes/`, because it will become a skill for other projects. (2026-12-30)
 - The Sage flashes and blinks each time he starts to talk. (2026-12-30)
 - Show a Back button most of the time, because children tap ahead by accident. How it works is in `docs/CODE.md`. (2026-12-30)
+- A bouncy finger points at the button to tap on certain parts, such as Build on the map: add the class `finger`. Never point it at the answer to a choice or question. (2026-12-30)
+- A scientist character pops up for the science parts, once Iz's studio art arrives. (2026-12-30)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 
 ## Working on the code

@@ -131,7 +131,7 @@ async function placeHuts(s, map, count, { words, where = null, done = 'Build her
   s.say(words, 'face-talk');
   await s.turn((before = []) => new Promise(r => {
     const fresh = [...before];
-    const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); r(fresh); } } }, done);
+    const left = h('p', { class: 'left' }), go = h('button', { class: 'big finger', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); r(fresh); } } }, done);
     const show = moved => {
       const k = count - fresh.length;
       g.huts = [...old, ...fresh];
@@ -162,7 +162,7 @@ async function home(s) {
   v.spots(T.HOMES.map((o, i) => ({ id: o.id, n: i + 1 })));
   s.show(v.el);
   s.say(T.BUILD);
-  await s.turn(() => new Promise(r => s.acts(h('ul', { class: 'sums places' }, T.HOMES.map((o, i) => h('li', {}, icon(o.icon), h('span', {}, h('b', {}, `${i + 1}. ${o.label}`), h('small', {}, o.note))))), h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Build on the map'))));
+  await s.turn(() => new Promise(r => s.acts(h('ul', { class: 'sums places' }, T.HOMES.map((o, i) => h('li', {}, icon(o.icon), h('span', {}, h('b', {}, `${i + 1}. ${o.label}`), h('small', {}, o.note))))), h('button', { class: 'big finger', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Build on the map'))));
   openMap(s, map);
   await placeHuts(s, map, g.families, { words: T.PLACE.start, done: 'This is our village' });
   g.homeFirst = [...new Set(homes(g))];
@@ -205,7 +205,7 @@ async function soil(s) {
 
 /** The food basket. Nobody can finish while a family is hungry and there is still food. */
 async function share(s, { basket, store }) {
-  const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big', type: 'button' });
+  const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big finger', type: 'button' });
   let finished = false;
   const show = extra => {
     if (finished) return;
@@ -272,7 +272,7 @@ const year = n => async s => {
   const sowAll = tiles => tiles.forEach(t => map.sow(t));
   await s.turn((before = []) => new Promise(done => {
     sowAll(before);
-    const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); done(sown()); } } }, 'Grow the wheat');
+    const left = h('p', { class: 'left' }), go = h('button', { class: 'big finger', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); done(sown()); } } }, 'Grow the wheat');
     const show = note => {
       const k = seeds - sown().length;
       left.textContent = (note ? s.t(note) + ' ' : '') + (k ? `Fields left to plant: ${k}` : 'All planted!');
@@ -320,7 +320,7 @@ const year = n => async s => {
   const row = (pic, text, amount) => h('li', {}, picture(pic), h('span', {}, text), h('b', {}, amount));
   s.say(T.YEAR.harvest, 'face-happy');
   const sums = h('ul', { class: 'sums' }, row('wheat_bundle', 'Wheat from your fields', '+' + crop), fish ? row('fish', 'Fish from the lake', '+' + fish) : null, start ? row('store_room_half_full', 'Saved from before', '+' + start) : null, row('nile_family_1', `Food for ${g.families} ${g.families === 1 ? 'family' : 'families'}`, '−' + need));
-  await s.turn(() => new Promise(r => s.acts(sums, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food'))));
+  await s.turn(() => new Promise(r => s.acts(sums, h('button', { class: 'big finger', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food'))));
   map.clear();
 
   // Share it out: every piece is dragged from the basket to a family or the store room

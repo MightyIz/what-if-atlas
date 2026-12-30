@@ -3,6 +3,12 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0018", "date": "2026-12-30", "notes": [
+    "A bouncy finger points at what to tap. Look for it on Build on the map, Share out the food, the pots in the soil test, and the button that finishes building, planting or sharing.",
+    "The finger moves on to the next pot after each one is watered. On a button that is not ready yet, it waits until the job is done.",
+    "Build on the map always stays in sight. On a phone it could slip below the bottom of the screen.",
+    "The yellow buttons in the 20 Years on the Nile practice year have the finger too.",
+  ] },
   { "v": "v01.0017", "date": "2026-12-30", "notes": [
     "A Back button beside Next, in both games. Tapped ahead by accident? Back returns to the page before, and the choice made there can be changed.",
     "Back also works across turns, so an early tap on I'm ready is easy to fix. Huts, fields and town plans are still there when you go back.",
