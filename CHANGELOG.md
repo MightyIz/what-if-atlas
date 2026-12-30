@@ -3,6 +3,12 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0021 (2026-12-30)
+
+- Your Egypt and Real Egypt are now a page each, in both games. Your own character stands on Your Egypt, with everyone who is playing.
+- The next button opens Real Egypt, where an Egyptian family welcomes you. Back goes to your page again, to compare.
+- The words are bigger, because each story now has the whole width of the screen. The links to sources are still on Real Egypt at levels 10 and 12.
+
 ## v01.0020 (2026-12-30)
 
 - Dates can be tapped. A timeline pops up and shows how many years ago it was, next to the first farms, the first king, the Great Pyramid, year 1 and today.

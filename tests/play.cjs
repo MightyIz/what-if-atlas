@@ -212,7 +212,11 @@ const problems = [];
       await page.reload(); await page.locator('.finale').waitFor(); if (await page.locator('.finale h1').textContent() !== name || !await page.locator('.new').count()) bad('the ending changed after a reload');
       await big();
       await pass(); await page.locator('.times').waitFor(); await look('timelines');            // 6 timelines
+      if (await page.locator('.mines .folk .person').count() !== t.levels.length) bad('the players are not on Your Egypt');
       if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-times.png`) });
+      await big(); await page.locator('.reals .kin').waitFor(); await look('real'); if (await page.evaluate(() => scrollY)) bad('Real Egypt does not start at the top');
+      if (await page.locator('.reals details a').count() ? t.levels[0] < 10 && t.levels.length < 2 : t.levels.every(l => l >= 10)) bad('the links to sources are wrong for this level');
+      if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-real.png`) });
       await big(); await page.locator('.acts .card').first().click(); await big();
       for (const l of t.levels) {                                                                // 7 journal
         await pass(); await page.locator('.page').waitFor();

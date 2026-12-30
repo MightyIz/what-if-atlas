@@ -8,9 +8,9 @@ import { person } from '../art/people.js';
 import { picture } from '../art/studio.js';
 import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20.js';
 import { player, savePlayer } from '../core/store.js';
-import { hush, speak } from '../core/voice.js';
+import { hush } from '../core/voice.js';
 import { meet, rich } from '../core/words.js';
-import { FACTS } from '../data/facts.js';
+import { twoPages } from '../core/twopages.js';
 import * as T from '../data/nile20.js';
 import * as R from './rules20.js';
 
@@ -315,9 +315,7 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, pic(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, rich(r.mine)),
-    h('div', { class: 'real' }, h('p', {}, rich(r.real)), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
-  await s.tell(T.TIMELINES, 'face-talk', 'I read them');
+  await twoPages(s, compare(s.g), pic, T.TIMELINES);
   s.say(T.WHATIF.ask);
   s.g.whatif = await s.pick(T.WHATIF.options.map(([label, i]) => ({ id: label, label, icon: pic(i) }))); s.save();
 }

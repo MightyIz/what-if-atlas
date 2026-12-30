@@ -11,10 +11,9 @@ import { board } from '../art/board.js';
 import { shareScene } from '../art/share.js';
 import { pot, SOILS } from '../art/pots.js';
 import { player, savePlayer } from '../core/store.js';
-import { speak } from '../core/voice.js';
 import { rich } from '../core/words.js';
 import { buildable, everyTile, kindOf, level } from '../data/land.js';
-import { FACTS } from '../data/facts.js';
+import { twoPages } from '../core/twopages.js';
 import * as T from '../data/nile1.js';
 import { endingPicture } from '../art/endings.js';
 import { endingOf, pickFloods } from './endings.js';
@@ -430,9 +429,7 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, icon(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, rich(r.mine)),
-    h('div', { class: 'real' }, h('p', {}, rich(r.real)), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
-  await s.tell(T.TIMELINES.intro, 'face-talk', 'I read them');
+  await twoPages(s, compare(s.g), icon, T.TIMELINES);
   s.say(T.TIMELINES.why);
   const why = await s.pick(T.TIMELINES.reasons.map(([label, pic]) => ({ id: label, label, icon: pic })));
   s.g.why = why; s.save();

@@ -3,6 +3,11 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0021", "date": "2026-12-30", "notes": [
+    "Your Egypt and Real Egypt are now a page each, in both games. Your own character stands on Your Egypt, with everyone who is playing.",
+    "The next button opens Real Egypt, where an Egyptian family welcomes you. Back goes to your page again, to compare.",
+    "The words are bigger, because each story now has the whole width of the screen. The links to sources are still on Real Egypt at levels 10 and 12.",
+  ] },
   { "v": "v01.0020", "date": "2026-12-30", "notes": [
     "Dates can be tapped. A timeline pops up and shows how many years ago it was, next to the first farms, the first king, the Great Pyramid, year 1 and today.",
     "The pop-up explains BCE, Before the Common Era, and why its numbers count backward. Older players also see how to work out the years.",

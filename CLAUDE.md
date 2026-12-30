@@ -36,6 +36,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - A bouncy finger points at the button to tap on certain parts, such as Build on the map: add the class `finger`. Never point it at the answer to a choice or question. (2026-12-30)
 - The side view of the river rising and falling fills the screen above the Sage, and the water has a long way to move. (2026-12-30)
 - Dates can be tapped, and open a timeline that shows how many years ago something happened. The game writes BCE, not BC. Text that goes through `rich()` gets this by itself. (2026-12-30)
+- Your Egypt and Real Egypt are a page each: the players' own characters on the first, an Egyptian family on the second. Keep the links to sources. (2026-12-30)
 - A scientist character pops up for the science parts, once Iz's studio art arrives. (2026-12-30)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 
