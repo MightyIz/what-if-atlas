@@ -45,6 +45,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `WORDS-SHEET` | `tools/words_sheet.mjs` | Fills or compares the encyclopedia's Google Sheet |
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
+| `TESTS-BACK` | `tests/back.cjs` | Goes back and forth after every step of both games |
 | `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
 | `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
 
@@ -73,6 +74,15 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
 - **Change the practice year:** `LEARN` (one step at a time) and `HOWTO` (the ? card) in `js/data/nile20.js`. The steps run in `plan` in `js/chapter/nile20.js`.
 - **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
+
+## The Back button
+
+Back lives in `js/core/play.js`. It replays the step from its start with the answers given so far, and stops at the last one. So in a chapter:
+
+- Everything the player does goes through `s.next`, `s.pick`, `s.ask` or `s.turn(live, redo)`. A plain `new Promise` that waits for a tap breaks Back.
+- `live(before)` returns the answer, and starts from `before` when the player came back. `redo(answer)` must do the same thing at once.
+- A step marked `keep: true` writes in the players' journals, so Back stops there.
+- A question's star needs `s.miss` and `s.fresh`, so going back cannot earn it.
 
 ## Publishing
 

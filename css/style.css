@@ -45,6 +45,12 @@ main { flex: 1; width: 100%; }
 .card small { margin-top: 2px; }
 .card:disabled { opacity: .5; box-shadow: none; }
 
+/* Back sits beside the big button, smaller and white, so it is not tapped by mistake */
+.withback { display: flex; gap: 10px; }
+.withback .big { flex: 1; width: auto; padding-inline: 12px; }
+.back { flex: none; min-height: 48px; min-width: 88px; padding: 0 12px; border: var(--line); border-radius: var(--round); background: #fff; font-weight: 700; white-space: nowrap; }
+.cards + .back, .back:only-child { margin-top: 10px; }
+
 /* ---- 4 TITLE ---- */
 .title { position: relative; display: flex; }
 .cover { position: relative; flex: 1; margin: 12px; overflow: hidden; border: 6px solid var(--ink); border-radius: 12px 26px 26px 12px; background: #4fb3d9; box-shadow: inset 18px 0 0 #0f3f66, inset 23px 0 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 560px; }
@@ -89,9 +95,9 @@ main { flex: 1; width: 100%; }
 .talk { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
 .sage { flex: none; width: 84px; height: 84px; border: var(--line); border-radius: 50%; background: #a5dcf2; overflow: hidden; }
 /* He flashes gold and blinks each time he starts to talk. With less motion asked for, the gold ring shows without moving */
-.sage.talking { box-shadow: 0 0 0 5px var(--wheat); animation: look-here .6s ease-in-out 3; }
+.sage.talking { box-shadow: 0 0 0 5px var(--wheat); animation: look-here .6s ease-in-out 8; }
 @keyframes look-here { 0%, 100% { box-shadow: 0 0 0 0 var(--wheat); } 45% { box-shadow: 0 0 0 9px var(--wheat); background: #fff3b0; transform: scale(1.09); } }
-.sage.talking [data-part=blink] { animation: blink .6s step-end 3; }
+.sage.talking [data-part=blink] { animation: blink .6s step-end 8; }
 .sage [data-part=blink] { display: inline !important; opacity: 0; }
 @keyframes blink { 25% { opacity: 1; } 60% { opacity: 0; } }
 .bubble { flex: 1; display: flex; gap: 8px; align-items: flex-start; }

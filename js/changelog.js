@@ -3,6 +3,13 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0017", "date": "2026-12-30", "notes": [
+    "A Back button beside Next, in both games. Tapped ahead by accident? Back returns to the page before, and the choice made there can be changed.",
+    "Back also works across turns, so an early tap on I'm ready is easy to fix. Huts, fields and town plans are still there when you go back.",
+    "A question that was missed once does not earn a star after going back.",
+    "The Sage flashes and blinks for about 5 seconds when he starts to talk, up from 2.",
+    "Back stops at chapter 1's ending and at the journals, because those are already written down.",
+  ] },
   { "v": "v01.0016", "date": "2026-12-30", "notes": [
     "The Sage flashes gold and blinks each time he starts to talk, so children look at him for the message.",
   ] },

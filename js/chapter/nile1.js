@@ -74,7 +74,7 @@ async function river(s) {
   s.show(board.el);
   s.say(T.RIVER.intro, 'face-talk');
   for (;;) {
-    const id = await new Promise(r => { picked = r; });
+    const id = await s.turn(() => new Promise(r => { picked = r; }));
     if (id === 'ethiopia') break;
     board.mark(id, 'no');
     s.say(T.RIVER.wrong[id], 'face-surprised');
@@ -109,7 +109,8 @@ async function settle(s) {
   s.full();
   s.show(map.el);
   s.say(T.SETTLE);
-  s.g.site = await chosen;
+  const { site, tried } = await s.turn(async () => ({ site: await chosen, tried: s.g.triedDesert }));
+  s.g.site = site; if (tried) s.g.triedDesert = true;
   s.save();
 }
 
@@ -124,12 +125,13 @@ function openMap(s, map, title) {
 /** The player taps a tile for each new hut. A new hut can be dragged to
  * another tile, or tapped to pick it up again. */
 async function placeHuts(s, map, count, { words, where = null, done = 'Build here' }) {
-  const g = s.g, old = [...g.huts], fresh = [];
+  const g = s.g, old = [...g.huts];
   let last = null;                                             // the kind of place the Sage talked about last
   if (!count) return;
   s.say(words, 'face-talk');
-  await new Promise(r => {
-    const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); r(); } } }, done);
+  await s.turn((before = []) => new Promise(r => {
+    const fresh = [...before];
+    const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); r(fresh); } } }, done);
     const show = moved => {
       const k = count - fresh.length;
       g.huts = [...old, ...fresh];
@@ -150,7 +152,7 @@ async function placeHuts(s, map, count, { words, where = null, done = 'Build her
     };
     s.acts(left, go);
     show();
-  });
+  }), fresh => { g.huts = [...old, ...fresh]; map.huts(g.huts); });
 }
 
 // --- 3. WHERE TO BUILD: look at the diagram, then place each hut on the map ------------------------------------
@@ -160,7 +162,7 @@ async function home(s) {
   v.spots(T.HOMES.map((o, i) => ({ id: o.id, n: i + 1 })));
   s.show(v.el);
   s.say(T.BUILD);
-  await new Promise(r => s.acts(h('ul', { class: 'sums places' }, T.HOMES.map((o, i) => h('li', {}, icon(o.icon), h('span', {}, h('b', {}, `${i + 1}. ${o.label}`), h('small', {}, o.note))))), h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Build on the map')));
+  await s.turn(() => new Promise(r => s.acts(h('ul', { class: 'sums places' }, T.HOMES.map((o, i) => h('li', {}, icon(o.icon), h('span', {}, h('b', {}, `${i + 1}. ${o.label}`), h('small', {}, o.note))))), h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Build on the map'))));
   openMap(s, map);
   await placeHuts(s, map, g.families, { words: T.PLACE.start, done: 'This is our village' });
   g.homeFirst = [...new Set(homes(g))];
@@ -179,19 +181,20 @@ async function soil(s) {
     for (let got; (got = await s.pick(options, { off })) !== 0;) { off.push(got); s.say(s.level === 12 ? 'Not quite. Think again.' : `${f.hint} ${f.q}`, 'face-surprised'); }
   }
   s.say(T.SOIL.pour);
-  await Promise.all(cells.map((c, i) => new Promise(r => {
+  const water = async (c, i) => {
+    c.disabled = true; c.classList.remove('glow');
+    await pots[i].pour(s.wait);
+    c.lastChild.textContent = `kept ${pots[i].keeps} of 4 cups`;
+  };
+  await s.turn(async () => { await Promise.all(cells.map((c, i) => new Promise(r => {
     c.disabled = false; c.classList.add('glow');
-    c.onclick = async () => {
-      c.disabled = true; c.classList.remove('glow');
-      await pots[i].pour(s.wait);
-      c.lastChild.textContent = `kept ${pots[i].keeps} of 4 cups`;
-      r();
-    };
-  })));
+    c.onclick = () => water(c, i).then(r);
+  }))); }, () => Promise.all(cells.map(water)));
   await s.tell(T.SOIL.poured, 'face-surprised', 'Wait for the wheat to grow');
   pots.forEach(p => p.grow());
   const right = guess === 'mud';
-  if (right) s.g.stars++;
+  if (!right) s.miss('soil');
+  if (s.fresh('soil')) s.g.stars++;
   s.g.guess = guess; s.save();
   await s.wait(700);
   await s.tell(right ? T.SOIL.right : T.SOIL.wrong, 'face-happy');
@@ -203,7 +206,9 @@ async function soil(s) {
 /** The food basket. Nobody can finish while a family is hungry and there is still food. */
 async function share(s, { basket, store }) {
   const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big', type: 'button' });
+  let finished = false;
   const show = extra => {
+    if (finished) return;
     const k = scene.hungry(), stuck = scene.outOfFood();
     note.textContent = (extra ? s.t(extra) + ' ' : '') + (k && stuck ? 'All the food is gone.' : k ? `Hungry families: ${k}${scene.left() ? '' : '. Drag food from the store room!'}` : scene.left() ? 'Everyone is fed! Drag the rest to the store room, or tap the button.' : 'Everyone is fed, and the rest is stored!');
     go.textContent = !k && scene.left() ? 'Store the rest' : 'Done sharing';
@@ -213,7 +218,7 @@ async function share(s, { basket, store }) {
   s.show(h('div', { class: 'land share' }, scene.el));
   s.say(T.YEAR.share, 'face-talk');
   await new Promise(done => {
-    go.onclick = async () => { if (!s.alive()) return; go.disabled = true; scene.lock(); await scene.storeRest(s.wait); await s.wait(500); s.acts(); done(); };
+    go.onclick = async () => { if (!s.alive()) return; finished = go.disabled = true; go.previousElementSibling?.remove(); scene.lock(); await scene.storeRest(s.wait); await s.wait(500); s.acts(); done(); };
     s.acts(note, go); show();
   });
 }
@@ -264,8 +269,10 @@ const year = n => async s => {
   s.say(T.YEAR.sow, 'face-talk');
   const land = everyTile.filter(t => kindOf(g.site, t) && !g.huts.includes(t)), fields = land.filter(t => kindOf(g.site, t) !== 'high');
   const seeds = Math.min(plots(g), fields.length), sown = () => fields.filter(t => map.tiles[t].crop);
-  await new Promise(done => {
-    const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); done(); } } }, 'Grow the wheat');
+  const sowAll = tiles => tiles.forEach(t => map.sow(t));
+  await s.turn((before = []) => new Promise(done => {
+    sowAll(before);
+    const left = h('p', { class: 'left' }), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { map.pick(null); s.acts(); done(sown()); } } }, 'Grow the wheat');
     const show = note => {
       const k = seeds - sown().length;
       left.textContent = (note ? s.t(note) + ' ' : '') + (k ? `Fields left to plant: ${k}` : 'All planted!');
@@ -283,7 +290,7 @@ const year = n => async s => {
     };
     s.acts(left, go);
     show();
-  });
+  }), sowAll);
   // The wheat grows on the map and in the diagram, where tall wheat stands on mud and short wheat on dry land
   map.grow();
   s.say('The sun shines, and the wheat grows and grows.', 'face-happy');
@@ -299,27 +306,28 @@ const year = n => async s => {
   // The harvest season: tap the wheat to cut it, then share out the food
   const ripe = sown(), mud = ripe.filter(t => map.tiles[t].mud).length, dry = ripe.length - mud;
   s.say(T.YEAR.cut, 'face-happy');
-  await new Promise(done => {
+  const cutOne = t => map.cut(t, map.tiles[t].mud ? '+' + RULES.mudField : '+½');
+  await s.turn(() => new Promise(done => {
     let todo = [...ripe], over = false;
-    const cut = t => { todo = todo.filter(x => x !== t); map.cut(t, map.tiles[t].mud ? '+' + RULES.mudField : '+½'); };
+    const cut = t => { todo = todo.filter(x => x !== t); cutOne(t); };
     const finish = () => { if (over || !s.alive()) return; over = true; map.pick(null); s.acts(); s.wait(900).then(done); };
     const show = () => { if (todo.length) map.pick(todo, t => { cut(t); show(); }); else finish(); };
     s.acts(h('button', { class: 'big', type: 'button', onclick: () => { [...todo].forEach(cut); finish(); } }, 'Cut it all'));
     show();
-  });
+  }), () => ripe.forEach(cutOne));
   const fish = g.site === 'faiyum' ? RULES.fish : 0, crop = Math.floor(mud * RULES.mudField + dry * RULES.dryField);
   const need = g.families * RULES.eats, start = g.stored, total = start + crop + fish;
   const row = (pic, text, amount) => h('li', {}, picture(pic), h('span', {}, text), h('b', {}, amount));
   s.say(T.YEAR.harvest, 'face-happy');
   const sums = h('ul', { class: 'sums' }, row('wheat_bundle', 'Wheat from your fields', '+' + crop), fish ? row('fish', 'Fish from the lake', '+' + fish) : null, start ? row('store_room_half_full', 'Saved from before', '+' + start) : null, row('nile_family_1', `Food for ${g.families} ${g.families === 1 ? 'family' : 'families'}`, '−' + need));
-  await new Promise(r => s.acts(sums, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food')));
+  await s.turn(() => new Promise(r => s.acts(sums, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food'))));
   map.clear();
 
   // Share it out: every piece is dragged from the basket to a family or the store room
   let left = total - need, gone = 0;
   const helped = left < 0 && g.idea === 'trade';
   if (helped) { left += RULES.help; await s.tell(T.YEAR.helped, 'face-happy'); }
-  await share(s, { basket: [...Array(crop + (helped ? RULES.help : 0)).fill('wheat'), ...Array(fish).fill('fish')], store: start });
+  await s.turn(() => share(s, { basket: [...Array(crop + (helped ? RULES.help : 0)).fill('wheat'), ...Array(fish).fill('fish')], store: start }));
   if (left < 0) {
     gone = Math.min(g.families - 1, Math.ceil(-left / RULES.eats));
     g.families -= gone; left = 0;
@@ -335,15 +343,15 @@ const year = n => async s => {
   if (n < 3 && room() > 0) {
     s.say(T.YEAR.spare, 'face-talk');
     const most = room();
-    await new Promise(done => {
+    joined = await s.turn((before = 0) => new Promise(done => {
       const num = h('b', { class: 'num' }), say = h('p', { class: 'left' });
       const less = h('button', { class: 'step', type: 'button', 'aria-label': 'One family fewer', onclick: () => set(joined - 1) }, '−'), more = h('button', { class: 'step', type: 'button', 'aria-label': 'One family more', onclick: () => set(joined + 1) }, '+');
       const set = k => { joined = k; num.textContent = k; less.disabled = k <= 0; more.disabled = k >= most; say.textContent = `New families: ${k}. Food to save: ${g.stored - k * RULES.welcome}`; [...waiting.children].forEach((f, i) => f.classList.toggle('in', i < k)); };
       // The families who want to join. Each one steps forward when it is chosen
       const waiting = h('div', { class: 'waiting', role: 'img', 'aria-label': `Families who want to join: ${most}` }, Array.from({ length: most }, (_, i) => picture(`nile_family_${(g.families + i) % 6 + 1}`, 'walk', 'guest')));
-      set(0);
-      s.acts(waiting, h('div', { class: 'stepper' }, less, num, more), say, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(); } } }, 'That’s my choice'));
-    });
+      set(before);
+      s.acts(waiting, h('div', { class: 'stepper' }, less, num, more), say, h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(joined); } } }, 'That’s my choice'));
+    }));
     g.families += joined; g.stored -= joined * RULES.welcome; refresh();
     await placeHuts(s, map, joined, { words: T.PLACE.welcome });
     await s.tell(joined ? { 6: 'Welcome, new friends!', 8: `Your village grows to ${g.families} families. More hands for the fields!` } : { 6: 'You saved it all. Smart!', 8: 'All of it goes into the grain pits, safe for a bad year.' }, 'face-happy');
@@ -478,8 +486,8 @@ export const STEPS = [
   farm(1), farm(2),
   { job: T.JOBS.idea, run: idea },
   farm(3),
-  { run: ending },
+  { run: ending, keep: true },
   { job: T.JOBS.timelines, run: timelines },
-  { run: journal },
-  { run: end },
+  { run: journal, keep: true },
+  { run: end, keep: true },
 ];
