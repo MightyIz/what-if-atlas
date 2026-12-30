@@ -35,6 +35,7 @@ const problems = [];
     page.on('pageerror', e => bad('error: ' + e.message));
     page.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|Failed to load/.test(m.text())) bad('console: ' + m.text()); });
     let n = 0;
+    await page.addInitScript(() => new MutationObserver(all => all.forEach(m => { if (m.target.matches?.('.sage.talking')) window.flashes = (window.flashes || 0) + 1; })).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] }));
     const look = async name => {
       const r = await page.evaluate(() => {
         const small = [...document.querySelectorAll('button:not(.w), a, input, textarea, summary, .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
@@ -231,6 +232,7 @@ const problems = [];
       await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('[data-page=nile1] .big').click(); await page.locator('.play').waitFor();
       const again = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'])).at(-1));
       if (!again.again || again.floods.join() === (t.floods || firstFloods).join()) bad('the next game brought the same floods');
+      if (!(await page.evaluate(() => window.flashes) > 3)) bad('the Sage does not flash when he starts to talk');
       console.log(`✓ ${t.name} on ${t.screen}`);
     } catch (e) {
       bad('stopped: ' + e.message.split('\n')[0] + ' | words: ' + await words().catch(() => ''));

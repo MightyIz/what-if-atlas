@@ -88,6 +88,12 @@ main { flex: 1; width: 100%; }
 .panel { background: var(--page); border-top: 5px solid var(--ink); padding: 12px 14px calc(18px + env(safe-area-inset-bottom)); }
 .talk { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
 .sage { flex: none; width: 84px; height: 84px; border: var(--line); border-radius: 50%; background: #a5dcf2; overflow: hidden; }
+/* He flashes gold and blinks each time he starts to talk. With less motion asked for, the gold ring shows without moving */
+.sage.talking { box-shadow: 0 0 0 5px var(--wheat); animation: look-here .6s ease-in-out 3; }
+@keyframes look-here { 0%, 100% { box-shadow: 0 0 0 0 var(--wheat); } 45% { box-shadow: 0 0 0 9px var(--wheat); background: #fff3b0; transform: scale(1.09); } }
+.sage.talking [data-part=blink] { animation: blink .6s step-end 3; }
+.sage [data-part=blink] { display: inline !important; opacity: 0; }
+@keyframes blink { 25% { opacity: 1; } 60% { opacity: 0; } }
 .bubble { flex: 1; display: flex; gap: 8px; align-items: flex-start; }
 .words { flex: 1; margin: 4px 0; font-size: 19px; }
 .hear { flex: none; width: 44px; height: 44px; padding: 6px; border: 3px solid var(--ink); border-radius: 50%; background: var(--wheat); }

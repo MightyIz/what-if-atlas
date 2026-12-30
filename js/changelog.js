@@ -3,6 +3,9 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0016", "date": "2026-12-30", "notes": [
+    "The Sage flashes gold and blinks each time he starts to talk, so children look at him for the message.",
+  ] },
   { "v": "v01.0015", "date": "2026-12-30", "notes": [
     "Iz has a pencil on every screen. Tap it to write down a change, tap Send, and the note goes straight to Claude. The game waits, then carries on right where it was.",
     "Each note takes along the screen, the step and the version, so there is no need to explain where you were.",

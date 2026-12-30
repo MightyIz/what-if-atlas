@@ -3,6 +3,10 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0016 (2026-12-30)
+
+- The Sage flashes gold and blinks each time he starts to talk, so children look at him for the message.
+
 ## v01.0015 (2026-12-30)
 
 - Iz has a pencil on every screen. Tap it to write down a change, tap Send, and the note goes straight to Claude. The game waits, then carries on right where it was.

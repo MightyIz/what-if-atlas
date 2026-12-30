@@ -30,8 +30,12 @@ export function makeStage(g, me) {
   let now = '';                                               // the Sage's words as plain text, for reading aloud
   const put = w => { now = s.t(w); words.replaceChildren(...rich(now).filter(Boolean)); };
   const sage = person('sage', { bust: true, label: 'The Wise Old Sage' });
+  const round = h('div', { class: 'sage' }, sage);
+  /** The Sage flashes and blinks as he starts to talk, so that children look at him and not at the picture. */
+  let hushed;
+  const lookHere = () => { clearTimeout(hushed); round.classList.remove('talking'); void round.offsetWidth; round.classList.add('talking'); hushed = setTimeout(() => round.classList.remove('talking'), 1900); };
   const again = h('button', { class: 'hear', type: 'button', 'aria-label': 'Read this to me', onclick: () => speak(now) }, icon('speaker'));
-  const head = h('div', { class: 'head' }), panel = h('section', { class: 'panel' }, head, h('div', { class: 'talk' }, h('div', { class: 'sage' }, sage), h('div', { class: 'bubble' }, words, again)), acts);
+  const head = h('div', { class: 'head' }), panel = h('section', { class: 'panel' }, head, h('div', { class: 'talk' }, round, h('div', { class: 'bubble' }, words, again)), acts);
   $('app').className = 'play';
   $('app').replaceChildren(show, panel);
 
@@ -53,6 +57,7 @@ export function makeStage(g, me) {
       put(w); setFace(sage, face); acts.replaceChildren();
       head.replaceChildren(); panel.hidden = false;
       panel.scrollTop = 0;
+      lookHere();
       readOut(now);
     },
     /** The picture fills the screen, and the Sage's panel becomes a card on top of it. Lasts until the step ends. */
@@ -68,7 +73,7 @@ export function makeStage(g, me) {
       if (!calm()) panel.animate([{ transform: 'translateY(70px)', opacity: 0 }, {}], { duration: 240, easing: 'cubic-bezier(.2, 1.2, .4, 1)' });
     },
     /** Changes the Sage's words and keeps the buttons that are showing. */
-    react(w, face = 'face') { if (alive()) { put(w); setFace(sage, face); readOut(now); } },
+    react(w, face = 'face') { if (alive()) { put(w); setFace(sage, face); lookHere(); readOut(now); } },
     acts(...els) { if (alive()) acts.replaceChildren(...els); },
     /** One big button. Resolves on a tap. */
     next: (label = 'Next') => new Promise(r => s.acts(h('button', { class: 'big', type: 'button', onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(); } } }, label))),
