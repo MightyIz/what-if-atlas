@@ -5,6 +5,6 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "docs": "node tools/make_docs.mjs",
-    "test": "node tools/make_docs.mjs --check && node tests/words.cjs && node tests/play.cjs && node tests/nile20.cjs"
+    "test": "node tools/make_docs.mjs --check && node tests/words.cjs && node tests/notes.cjs && node tests/play.cjs && node tests/nile20.cjs"
   }
 }

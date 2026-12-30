@@ -1,0 +1,25 @@
+/* Project notes: the pencil and its box. TAG: NOTES-STYLE
+ * Goes with notes.js. Colors come from the page's own --ink, --page, --wheat and --deep where it has them. */
+#pencil { position: fixed; z-index: 6; width: 48px; height: 48px; padding: 8px; border: 3px solid var(--ink, #1b1b1b); border-radius: 50%; background: #fff; box-shadow: 0 3px 0 var(--ink, #1b1b1b); touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+#pencil svg { display: block; width: 100%; height: 100%; stroke: var(--ink, #1b1b1b); stroke-width: 4; stroke-linejoin: round; pointer-events: none; }
+#pencil i { position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; border: 2px solid var(--ink, #1b1b1b); border-radius: 50%; background: #7cc04b; }
+/* At the top of the screen, so that the box and its Send button stay above the keyboard */
+#notes { margin: 8px auto auto; padding: 10px 14px 14px; max-height: calc(100dvh - 16px); overflow-y: auto; }
+#notetop { position: sticky; top: -10px; z-index: 1; display: flex; align-items: center; gap: 10px; margin: -10px -14px 0; padding: 10px 14px 8px; background: var(--page, #fff); }
+#notetop h2 { flex: 1; margin: 0; font-size: 21px; }
+#noteshut { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ebdfba; font-weight: 700; }
+#notesend { min-width: 84px; min-height: 46px; padding: 0 18px; border: 3px solid var(--ink, #1b1b1b); border-radius: 14px; background: var(--wheat, #ffc93c); font-size: 19px; font-weight: 700; }
+#notesend:disabled { background: #e6dcc0; color: #6b6456; border-color: #9a9280; }
+#notetext, #notesheet { display: block; width: 100%; min-height: 104px; padding: 10px 12px; border: 3px solid var(--ink, #1b1b1b); border-radius: 14px; background: #fff; font-size: 18px; line-height: 1.35; resize: vertical; -webkit-user-select: text; user-select: text; }
+#noteabout { margin: 6px 2px 14px; font-size: 14px; line-height: 1.3; color: #5b5340; }
+#noteabout.warn { color: #9c241b; font-weight: 700; }
+#notelist article { padding: 10px 0; border-top: 2px solid #e6d9b2; overflow-wrap: anywhere; }
+#notelist article p { margin: 4px 0 0; font-size: 16px; line-height: 1.35; white-space: pre-wrap; }
+#notelist article b { display: inline-block; padding: 1px 10px; border-radius: 20px; background: #ebdfba; font-size: 14px; }
+#notelist .working b { background: #a5dcf2; }
+#notelist .question b { background: var(--wheat, #ffc93c); }
+#notelist .done b { background: #b9e29a; }
+#notelist .reply { color: var(--deep, #0f3f66); }
+#notelist button, #notecopy { min-height: 44px; margin-top: 6px; padding: 0 16px; border: 3px solid var(--ink, #1b1b1b); border-radius: 14px; background: #fff; font-size: 16px; font-weight: 700; }
+#notecopy { display: block; margin: 0 0 12px; }
+#notesheet { margin-bottom: 12px; font-size: 16px; }

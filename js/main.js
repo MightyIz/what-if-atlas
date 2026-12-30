@@ -9,7 +9,9 @@ import { openBook, setReaders, startWords } from './core/words.js';
 import { icon } from './art/icons.js';
 import * as store from './core/store.js';
 import * as voice from './core/voice.js';
-import { playChapter, stopRun } from './core/play.js';
+import { pause, playChapter, stopRun } from './core/play.js';
+import { startNotes } from './notes/notes.js';
+import { VERSION } from './changelog.js';
 import * as nile1 from './chapter/nile1.js';
 import * as nile20 from './chapter/nile20.js';
 import * as screens from './screens.js';
@@ -42,7 +44,23 @@ function play(ids, fresh, page = 'nile1') {
   playChapter(g, PAGES[page].STEPS, () => { store.removeGame(ids, page); showWho(); });
 }
 
+/** What is on the screen, to go with Iz's project notes. Players' names are taken out. */
+function whereNow() {
+  const app = $('app'), was = store.flag.get('playing'), g = $('home').hidden ? null : store.game(was?.ids, was?.page);
+  const text = sel => [...app.querySelectorAll(sel)].find(e => e.offsetParent)?.innerText.replace(/\s+/g, ' ').trim();
+  const clean = t => t && store.players().reduce((s, p) => p.name ? s.replaceAll(p.name, '(player)') : s, t).slice(0, 220);
+  const box = $('log').open ? 'What’s new' : $('words').open ? 'Encyclopedia: ' + $('words').querySelector('h1')?.textContent : '';
+  const facts = {
+    Screen: g ? PAGES[was.page].name : app.classList.contains('title') ? 'Title' : clean(text('h1')) || 'Opening',
+    Box: box, Step: g && [text('.when'), `step ${g.step + 1} of ${PAGES[was.page].STEPS.length}`].filter(Boolean).join(', '),
+    Version: VERSION, Card: g && clean(text('.panel .head h2')), 'The Sage says': g && clean(text('.words')), 'Buttons showing': g && clean([...app.querySelectorAll('.acts button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/\s+/g, ' ')).join(' | ')),
+    Level: g && String(store.player(g.players[g.turn % g.players.length])?.level), Players: g && String(g.players.length), 'Window size': `${innerWidth} by ${innerHeight}`,
+  };
+  return Object.fromEntries(Object.entries(facts).filter(([, v]) => v));
+}
+
 startUpdates(); startWords();
+startNotes({ where: whereNow, pause, say: toast, anchor: $('place'), toggle: $('notetoggle') });
 $('home').onclick = () => { showWho(); toast('Saved. Come back any time.'); };
 $('voice').onclick = () => { voice.setReading(!voice.isReading()); if (voice.isReading()) document.querySelector('.hear')?.click(); };
 voice.onChange(paintVoice); paintVoice();
