@@ -227,8 +227,9 @@ async function share(s, { basket, store }) {
 const year = n => async s => {
   const g = giveTiles(s.g), flood = g.floods[n - 1], title = `Year ${n} of 3`;
   if (g.years[n - 1]) return n === 2 && s.ask(T.QUESTIONS.years);   // came back after the harvest: only the question is left
-  const map = board(g.site, s.p.who), v = valley({ lake: g.site === 'faiyum' });
-  const diagram = () => { v.homes(homes(g)); s.show(h('div', { class: 'scene' }, h('div', { class: 'when' }, title), v.el, stats(g))); };
+  // The side view of the flood fills the space beside or above the Sage. A phone on its side has no room for the tall picture
+  const upright = matchMedia('(orientation: portrait), (min-width: 960px)').matches, map = board(g.site, s.p.who), v = valley({ lake: g.site === 'faiyum', tall: upright });
+  const diagram = () => { v.homes(homes(g)); s.show(h('div', { class: 'scene' + (upright ? ' tall' : '') }, ...upright ? [v.el, h('div', { class: 'hud' }, h('div', { class: 'stats' }, badges(g)), h('div', { class: 'when' }, title))] : [h('div', { class: 'when' }, title), v.el, stats(g)])); };
   map.huts(g.huts);
   if (g.idea === 'ditch') { v.ditch(); map.ditch(); }
 

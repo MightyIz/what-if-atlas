@@ -3,6 +3,12 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0019 (2026-12-30)
+
+- The side view of the river rising and falling is much bigger. It fills all the space above the Sage, or beside him on an iPad on its side.
+- The fields step up much higher, so the water has a long way to climb and to go back down.
+- Fixed: since v01.0011, this picture had been squeezed into a thin strip.
+
 ## v01.0018 (2026-12-30)
 
 - A bouncy finger points at what to tap. Look for it on Build on the map, Share out the food, the pots in the soil test, and the button that finishes building, planting or sharing.

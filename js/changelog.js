@@ -3,6 +3,11 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0019", "date": "2026-12-30", "notes": [
+    "The side view of the river rising and falling is much bigger. It fills all the space above the Sage, or beside him on an iPad on its side.",
+    "The fields step up much higher, so the water has a long way to climb and to go back down.",
+    "Fixed: since v01.0011, this picture had been squeezed into a thin strip.",
+  ] },
   { "v": "v01.0018", "date": "2026-12-30", "notes": [
     "A bouncy finger points at what to tap. Look for it on Build on the map, Share out the food, the pots in the soil test, and the button that finishes building, planting or sharing.",
     "The finger moves on to the next pot after each one is watered. On a button that is not ready yet, it waits until the job is done.",

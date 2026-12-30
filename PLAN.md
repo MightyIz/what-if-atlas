@@ -38,6 +38,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Project notes | A button on every screen opens a text box for project changes, and each note goes to Claude instantly. Notes can also be copied as text to paste into the chat. It becomes a skill for other projects after Iz has used it for a few days (2026-12-30) |
 | Back button | A Back button most of the time, because children click forward by accident (2026-12-30) |
 | Bouncy finger | A bouncy pointing finger on certain parts, such as Build on the map (2026-12-30) |
+| River picture | The river rising and falling is shown big on the screen, not small and wide (2026-12-30) |
 | Scientist | A scientist character who pops up for the science parts. The art is requested from the studio (2026-12-30) |
 | Sage gets attention | The Sage flashes or blinks each time he starts to talk, so children look at him for messages (2026-12-30) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
