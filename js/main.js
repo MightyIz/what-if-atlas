@@ -13,11 +13,12 @@ import { pause, playChapter, stopRun } from './core/play.js';
 import { startNotes } from './notes/notes.js';
 import { VERSION } from './changelog.js';
 import * as nile1 from './chapter/nile1.js';
+import * as lands2 from './chapter/lands2.js';
 import * as nile20 from './chapter/nile20.js';
 import * as screens from './screens.js';
 
 /** The pages of the book. Each has newGame(ids) and STEPS. */
-const PAGES = { nile1: { ...nile1, name: 'The Nile: The River' }, nile20: { ...nile20, name: '20 Years on the Nile' } };
+const PAGES = { nile1: { ...nile1, name: 'The Nile: The River' }, lands2: { ...lands2, name: 'The Nile: The Two Lands' }, nile20: { ...nile20, name: '20 Years on the Nile' } };
 
 const bar = playing => {
   $('home').hidden = $('voice').hidden = $('wordbook').hidden = !playing;

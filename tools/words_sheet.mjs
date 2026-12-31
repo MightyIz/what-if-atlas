@@ -9,7 +9,7 @@ import { PARTS, SAID, WORDS, split } from '../js/data/words.js';
 import { FACTS } from '../js/data/facts.js';
 
 const root = new URL('../js/', import.meta.url), read = f => fs.readFileSync(new URL(f, root), 'utf8').replace(/^import .*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
-const used = Object.fromEntries([['Chapter 1: The River', 'nile1'], ['20 Years on the Nile', 'nile20']].map(([name, f]) => [name, new Set(split(read(`data/${f}.js`) + read(`chapter/${f}.js`)).map(p => p.id).filter(Boolean))]));
+const used = Object.fromEntries([['Chapter 1: The River', 'nile1'], ['Chapter 2: The Two Lands', 'lands2'], ['20 Years on the Nile', 'nile20']].map(([name, f]) => [name, new Set(split(read(`data/${f}.js`) + read(`chapter/${f}.js`)).map(p => p.id).filter(Boolean))]));
 export const HEAD = ['ID (do not change)', 'Name', 'Type', 'How to say it', 'Say-it source', 'What it is, ages 6 and 7', 'What it is, ages 8 to 12', 'Facts behind it', 'Fact sources', 'Checked?', 'Where it comes up', 'Picture', 'Notes from Iz'];
 export const rows = () => Object.entries(WORDS).map(([id, w]) => {
   const src = !w.say ? '' : w.src === 'rule' ? 'Worked out, no dictionary lists it' : SAID[w.src][0], links = [...new Map(w.facts.flatMap(f => FACTS[f].slice(1)).map(s => [s[1], s])).values()];

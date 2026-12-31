@@ -54,6 +54,12 @@ const problems = [];
     };
     const big = () => page.locator('.acts .big:enabled').click();
     const card = id => page.locator(`.acts .card[data-id="${id}"]`).click();
+    /** A Fact Bomb or a Big Picture: checks that it is there, then closes it. */
+    const seen = [], pop = async kind => {
+      await page.locator(`.panel[data-pop=${kind}]`).waitFor(); await look(kind + (seen.filter(k => k === kind).length + 1)); seen.push(kind);
+      if (!(await words()).trim()) bad('a pop-up has no words');
+      await big(); await page.locator('.panel[data-pop]').waitFor({ state: 'detached' });
+    };
     // Taps tiles of one kind until no hut is left to place
     const huts = async kind => {
       await page.locator('.board.picking').waitFor();
@@ -146,7 +152,7 @@ const problems = [];
       }
       await pass(); await look('river');                                                      // 1 the river
       await page.locator('.chip', { hasText: 'Big lake' }).click(); await page.locator('.chip', { hasText: 'Mountains' }).click();
-      await page.locator('.acts .big').waitFor(); await look('flood'); await big(); await big(); await answer();
+      await page.locator('.acts .big').waitFor(); await look('flood'); await big(); await big(); await answer(); await pop('bomb');
       await pass(); await page.waitForFunction(() => document.querySelector('.sheet')?.style.width); await look('settle');                                                     // 2 settle
       for (const name of ['Open desert', 'Badari', 'Merimde', 'Faiyum lake', t.site]) {        // every town is one tap away from the last
         if (name === 'Open desert' && !t.desertFirst) continue;
@@ -159,7 +165,7 @@ const problems = [];
       }
       await page.locator('.shut').click(); if (await page.locator('.panel').isVisible() || await page.locator('.chip[aria-pressed="true"]').count()) bad('the card did not close');
       await page.locator('.chip', { hasText: t.site }).click(); await big();
-      await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await dragHuts(); await big();   // 3 build
+      await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await dragHuts(); await big(); await pop('bomb');   // 3 build
       await pass(); await page.waitForTimeout(1300); await look('scientist');
       if (!await page.locator('.lab .whole').isVisible() || !await page.locator('.sage.scientist').count()) bad('the scientist does not pop up for the soil test');
       await big(); await look('soil'); await card(t.wrong ? 'sand' : 'mud');                 // 4 soil
@@ -167,15 +173,16 @@ const problems = [];
       if (await page.locator('.acts .card').count()) await card(0);
       for (const c of await page.locator('.cell').all()) await c.click();
       await big(); await look('grown'); await big(); await big(); await look('try-at-home'); await big(); await look('soil-question'); await answer();
+      if (!await page.locator('.sage.scientist').count()) bad('the scientist does not tell the How it works Fact Bomb'); await pop('bomb');
       if (await page.locator('.sage.scientist').count()) bad('the Sage does not come back after the soil test');
 
       for (let y = 1; y <= 3; y++) {                                                           // 5 the three years
         if (y === 3) {
-          await pass(); await big(); await look('idea');
+          await pass(); await pop('big'); await big(); await look('idea');
           for (const _ of t.levels) await card(t.idea);
           if (t.idea === 'ditch') { await look('ditch'); await big(); }
           if (t.idea === 'move') { await huts('high'); await look('move'); await big(); }
-          await page.locator('.land').waitFor(); await big();
+          await page.locator('.land').waitFor(); await big(); await pop('bomb');
           if (t.idea === 'move') await page.waitForTimeout(60);
         }
         await pass(); await page.locator('.land').waitFor(); await look('map' + y); await big();
@@ -200,13 +207,13 @@ const problems = [];
         }
         if (y === 2) await answer();
         if (y === 3) {                                                                          // the harvest song
-          await pass(); await big(); await page.locator('.song').waitFor();
+          await pass(); await pop('big'); await big(); await page.locator('.song').waitFor();
           const note = (r, b) => page.locator('.beats').nth(r).locator('.note').nth(b);
           for (const [r, b] of [[0, 0], [2, 3], [3, 1], [3, 5]]) await note(r, b).click();
           if (await page.locator('.note[aria-pressed=true]').count() !== 6) bad('the song has the wrong notes');
           await page.locator('.song .listen').click(); await page.locator('.note.now').first().waitFor(); await look('song');
           await page.locator('.song .listen').click(); if (await page.locator('.note.now').count()) bad('the song did not stop');
-          await big(); await big(); await look('party'); await big(); await answer();
+          await big(); await big(); await look('party'); await big(); await answer(); await pop('bomb');
         }
         if (y === 1) {                                                                          // leave, come back, reload
           const step = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games']))[0].step);
@@ -216,6 +223,7 @@ const problems = [];
           await page.locator('#home').click(); await page.locator('.who').waitFor();
           for (const b of await page.locator('[data-player]').all()) await b.click();
           await page.locator('[data-page=nile1]').getByText('Keep playing').click();
+          await pop('big');
           for (const _ of t.levels) {                                                            // everyone paints a pot
             await pass(); await page.locator('.crowd [data-item=potter]').waitFor(); await look('pot'); await card('jar'); await look('bake'); await card('black'); await big();
             const box = await page.locator('.canvas').boundingBox(), at = (x, y) => [box.x + box.width * x, box.y + box.height * y];
@@ -252,15 +260,18 @@ const problems = [];
         else for (const x of await page.locator('textarea').all()) await x.fill('We tested <b>this</b> & it worked.');
         await look('journal'); await big();
       }
+      if (seen.join() !== 'bomb,bomb,bomb,big,big,bomb,big,bomb') bad('the pop-ups came in the wrong order: ' + seen);
       await page.locator('.crowd').waitFor(); await look('end'); if (!/What if/.test(await words())) bad('no clue for another ending'); await big();
       await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click();
       if (await page.getByText('Keep playing').count()) bad('a finished game was not cleared');
-      await page.getByText('My journal (1 of 8 endings)').click(); await page.locator('.book .page').first().waitFor(); await look('book');
-      if (t.levels[0] > 6 && !(await page.locator('.book .page:not(.endings)').first().innerText()).includes('We tested <b>this</b> & it worked.')) bad('the journal lost what was typed');
-      if (await page.locator('.shelf .got').count() !== 1 || await page.locator('.shelf article').count() !== 8 || await page.locator('.shelf .got').getAttribute('data-ending') !== earned) bad('the journal does not show the ending that was found');
-      if (SHOTS) await page.locator('.endings').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
+      await page.getByText('My journal (1 of 14 endings)').click(); await page.locator('.book .page').first().waitFor(); await look('book');
+      if (t.levels[0] > 6 && !(await page.locator('.book .page:not(.endings):not(.found)').first().innerText()).includes('We tested <b>this</b> & it worked.')) bad('the journal lost what was typed');
+      if (await page.locator('.shelf .got').count() !== 1 || await page.locator('.shelf article').count() !== 14 || await page.locator('.shelf .got').getAttribute('data-ending') !== earned) bad('the journal does not show the ending that was found');
+      if (await page.locator('.found [data-pop]').count() !== 8) bad('the journal did not keep the Fact Bombs and Big Pictures');
+      await page.locator('.found summary').first().click(); await look('collection');
+      if (SHOTS) await page.locator('.endings').first().screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
       if (await page.locator('.book .mypot [data-paint] path').count() !== 3 || await page.locator('.book .mypot .listen').count() !== 1) bad('the journal lost the pot or the song');
-      if (await page.locator('.book .page:not(.endings) b').count()) bad('journal text was treated as HTML');
+      if (await page.locator('.book .page:not(.endings):not(.found) b').count()) bad('journal text was treated as HTML');
       // Play again: the floods are different, and the Sage says so
       await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('[data-page=nile1] .big').click(); await page.locator('.play').waitFor();
       const again = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'])).at(-1));

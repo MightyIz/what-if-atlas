@@ -47,6 +47,11 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |
 | 20 Years on the Nile | A new game mode: 20 years to grow the population, build bakeries, breweries and a pyramid, found towns, and ship food and people up and down the Nile. The first version has three towns, one pyramid, surprise years and new towns to found. Playing together and more pyramids wait until Iz has tried it (2026-12-29) |
+| Fact Bombs | Pops with fun facts, concepts and even complex parts of the history, in every game, chapter 1 included (2026-12-31) |
+| Big Picture | Pops that tell how and why an event or idea fits into modern day, in every game, chapter 1 included (2026-12-31) |
+| Story guidelines | One set of guidelines for creating every What If story and game, not only the Nile: `docs/STORY_GUIDE.md`. Its details are suggestions until Iz approves them (2026-12-31) |
+| The Nile saga | Eight chapters: The River, The Two Lands, The Builders (20 Years on the Nile), The Voyage to Punt, The Great Peace, The Kings from the South, The Queen, and The River Today. The Two Lands came first, and is in the game as v01.0028. See `docs/NILE_STORY.md` (2026-12-31) |
+| Tutorials | Clearer tutorials, starting with 20 Years on the Nile (2026-12-31) |
 | Working rules | The rules in `CLAUDE.md` all apply, including checking every fact and keeping real children's details out (2026-12-27) |
 | Backup | GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas` (2026-12-27) |
 | Code organization | All code is clearly labeled, tagged and organized, so the game can move easily into a code session if it gets too big (2026-12-27) |
@@ -123,6 +128,8 @@ Iz chose chapter 1 of the Nile as the first build (see Decided). Still suggested
 Children try it before chapters 2 and 3 are made.
 
 ### The Nile, in chapters
+
+This was the first idea. Iz replaced it with eight chapters on 2026-12-31 (see Decided). The design for The Two Lands is in `docs/TWO_LANDS.md`. Iz approved it on 2026-12-31.
 
 Each chapter takes about 20 minutes and saves at the end.
 

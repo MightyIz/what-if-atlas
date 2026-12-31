@@ -58,7 +58,7 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
   let busy = false, showBack = false;
   /** Puts Back to the left of the big button, or under the cards. Cards on a map have their own way to close. */
   const addBack = () => {
-    const b = !head.childElementCount && backButton(), main = acts.lastElementChild;
+    const b = !head.querySelector('.shut') && backButton(), main = acts.lastElementChild;
     if (!b) return;
     if (main?.classList.contains('big')) { const row = h('div', { class: 'withback' }, b); main.before(row); row.append(main); } else acts.append(b);
   };
@@ -97,7 +97,7 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
     say(w, face = 'face') {
       if (!alive()) return;
       put(w); look(face); acts.replaceChildren();
-      head.replaceChildren(); panel.hidden = false;
+      head.replaceChildren(); panel.hidden = false; delete panel.dataset.pop;
       panel.scrollTop = 0;
       lookHere();
       readOut(now);
@@ -116,10 +116,20 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
     },
     /** Changes the Sage's words and keeps the buttons that are showing. */
     react(w, face = 'face') { if (alive()) { put(w); look(face); lookHere(); readOut(now); } },
-    acts(...els) { if (alive()) { acts.replaceChildren(...els); if (showBack && els.length) addBack(); } },
+    acts(...els) { els = els.filter(Boolean); if (alive()) { acts.replaceChildren(...els); if (showBack && els.length) addBack(); } },
     /** One big button. Resolves on a tap. */
     next: (label = 'Next') => s.turn(() => new Promise(r => s.acts(h('button', { class: 'big', type: 'button', onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(); } } }, label)))),
     async tell(w, face, label) { s.say(w, face); await s.next(label); },
+    /** A pop-up: a banner and pictures on top, then the words, then one big button. js/core/pops.js uses it for Fact Bombs and Big Pictures.
+     * `kind` is its look in css/style.css, `top` goes above the words, and `aloud` is everything the voice reads. */
+    async pop({ kind, top, words: w, aloud, face = 'face-happy', button }) {
+      s.say(w, face);
+      if (!alive()) return;
+      if (!$('app').classList.contains('full')) show.replaceChildren();          // a map stays behind it. Any other picture makes room
+      panel.dataset.pop = kind; head.replaceChildren(...top); now = aloud; readOut(aloud);
+      await s.next(button);
+      delete panel.dataset.pop; head.replaceChildren();
+    },
     /** Picture cards. options: [{ id, label, note, icon }]. Resolves with the id. */
     pick: (options, { off = [] } = {}) => s.turn(() => new Promise(r => {
       readOut([now, ...options.filter(o => !off.includes(o.id)).map(o => o.label + '.')].join(' '));

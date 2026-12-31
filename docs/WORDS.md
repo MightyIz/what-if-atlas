@@ -11,6 +11,8 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | --- | --- | --- | --- | --- |
 | Khufu | People | KOO-foo | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Khufu) | `pyramid`, `cedar` |
 | pharaoh | People | FAIR-oh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/pharaoh) | `wordbook` |
+| Narmer | People | NAR-mur | **worked out** | `narmer`, `narmername` |
+| messenger | People | MESS-un-jur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/messenger) | `wordbook` |
 | vizier | People | vuh-ZEER | [Merriam-Webster](https://www.merriam-webster.com/dictionary/vizier) | `vizier` |
 | Merer | People | MEH-rer | **worked out** | `merer` |
 | inspector | People | in-SPEK-tur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/inspector) | `wordbook`, `merer` |
@@ -19,11 +21,18 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | scribe | People | SKRYBE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/scribe) | `scribe` |
 | potter | People |  |  | `blacktop` |
 | fisher | People |  |  | `fishing`, `reedboat`, `faiyum` |
+| Cleopatra | People | klee-uh-PAT-ruh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Cleopatra) | `cleotime` |
+| Sahara | Places | suh-HAIR-uh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Sahara) | `saharaword`, `greensahara` |
 | Nile | Places | NYLE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Nile) | `length`, `flow`, `season` |
 | Egypt | Places | EE-jipt | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Egypt) | `kemet`, `king` |
 | Ethiopia | Places | ee-thee-OH-pee-uh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Ethiopia) | `cause` |
 | Lake Victoria | Places | LAYK vik-TOR-ee-uh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/victoria) | `length` |
 | Mediterranean Sea | Places | med-uh-tuh-RAY-nee-un SEE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Mediterranean) | `flow` |
+| Hierakonpolis | Places | hy-ruh-KON-puh-liss | [Wikipedia](https://en.wikipedia.org/wiki/Nekhen) | `hierakonpolis` |
+| Naqada | Places | nuh-KAH-duh | **worked out** | `naqada` |
+| Buto | Places | BYOO-toh | **worked out** | `buto` |
+| Tell el-Farkha | Places | TELL el FAR-kuh | **worked out** | `farkha` |
+| Sinai | Places | SY-ny | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Sinai) | `alphabet` |
 | delta | Places | DEL-tuh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/delta) | `deltaword`, `high` |
 | Merimde | Places | meh-RIM-duh | **worked out** | `merimde` |
 | Faiyum | Places | fy-YOOM | [Wikipedia](https://en.wikipedia.org/wiki/Faiyum) | `faiyum`, `lake` |
@@ -48,6 +57,12 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | lever | Things | LEV-ur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/lever) | `quarry`, `wordbook` |
 | sledge | Things | SLEJ | [Merriam-Webster](https://www.merriam-webster.com/dictionary/sledge) | `dampsand`, `wordbook` |
 | boat | Things |  |  | `sails`, `granite` |
+| ivory | Things | EYE-vuh-ree | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ivory) | `southgoods`, `ivorytags` |
+| ebony | Things | EB-uh-nee | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ebony) | `southgoods`, `wordbook` |
+| incense | Things | IN-senss | [Merriam-Webster](https://www.merriam-webster.com/dictionary/incense) | `southgoods`, `wordbook` |
+| copper | Things |  |  | `northgoods` |
+| palette | Things | PAL-it | [Merriam-Webster](https://www.merriam-webster.com/dictionary/palette) | `turtle`, `narmerpalette` |
+| two crowns | Things |  |  | `crowns` |
 | cedar | Things | SEE-dur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/cedar) | `cedar`, `wordbook` |
 | papyrus | Things | puh-PY-russ | [Merriam-Webster](https://www.merriam-webster.com/dictionary/papyrus) | `papyrus` |
 | bakery | Things | BAY-kuh-ree | [Merriam-Webster](https://www.merriam-webster.com/dictionary/bakery) | `bread` |
@@ -71,12 +86,16 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | ibis | Things | EYE-biss | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ibis) | `ibis` |
 | donkey | Things |  |  | `donkey` |
 | cat | Things |  |  | `cat` |
+| mammoth | Things | MAM-uth | [Merriam-Webster](https://www.merriam-webster.com/dictionary/mammoth) | `mammoth` |
+| nilometer | Things | ny-LOM-uh-tur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/nilometer) | `nilometer` |
 | cattle | Things |  |  | `cattle`, `feast` |
 | Akhet | Words to know | AH-ket | **worked out** | `seasons` |
 | Peret | Words to know | PEH-ret | **worked out** | `seasons` |
 | Shemu | Words to know | SHEH-moo | **worked out** | `seasons` |
 | Kemet | Words to know | KEH-met | **worked out** | `kemet` |
 | Deshret | Words to know | DESH-ret | **worked out** | `kemet` |
+| hieroglyph | Words to know | HY-ruh-glif | [Merriam-Webster](https://www.merriam-webster.com/dictionary/hieroglyph) | `narmername`, `wordbook` |
+| fiber | Words to know | FY-bur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/fiber) | `fibers`, `wordbook` |
 | ancient | Words to know | AYN-shunt | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ancient) | `wordbook` |
 | silt | Words to know | SILT | [Merriam-Webster](https://www.merriam-webster.com/dictionary/silt) | `soil`, `wordbook` |
 | surplus | Words to know | SUR-pluss | [Merriam-Webster](https://www.merriam-webster.com/dictionary/surplus) | `surplus`, `wordbook` |
