@@ -62,7 +62,7 @@ main { flex: 1; width: 100%; }
 .keeper .person { overflow: visible; }
 
 /* ---- 5 PLAYERS ---- */
-.leaf { max-width: 780px; margin: 0 auto; padding: 20px 16px 36px; background: var(--page); min-height: 100%; }
+.leaf { max-width: 780px; margin: 0 auto; padding: 20px 16px 36px; background: var(--page); min-height: auto; }
 .people, .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
 .people button, .faces button { border: var(--line); border-radius: var(--round); background: #cdebf7; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; min-height: 104px; overflow: hidden; }
 .people .person { height: 96px; }
@@ -440,7 +440,7 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .finale h1 { margin: 2px 0 10px; }
 .finale .ending { margin: 0 auto 10px; max-width: min(100%, 48vh); }
 .finale .new { display: inline-block; margin-bottom: 6px; padding: 3px 16px; border: var(--line); border-radius: 99px; background: var(--wheat); color: var(--ink); font-size: 20px; }
-.book .endings { white-space: normal; }
+.book .endings, .book .found { white-space: normal; }
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
 .shelf h3 { margin: 6px 0 2px; font-size: 17px; line-height: 1.2; color: var(--ink); }
 .shelf p { margin: 0; font-size: 15px; line-height: 1.35; }
@@ -527,3 +527,63 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .postcard { position: absolute; left: 10px; bottom: 14px; padding: 4px; border: var(--line); border-radius: var(--round); background: #c9ecfa; box-shadow: 0 4px 0 #0003; animation: pop .45s both; }
 .postcard .icon { display: block; width: auto; height: clamp(76px, 14dvh, 190px); max-width: 44vw; }
 @media (min-width: 960px) and (orientation: landscape) { .postcard .icon { height: min(30dvh, 260px); } }
+
+/* ---- 16 THE GOAL AND THE FINISH BUTTON in 20 Years on the Nile ---- */
+.goal { position: absolute; top: calc(100% + 6px); left: 0; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 2px 12px 2px 6px; border: 3px solid var(--ink); border-radius: 14px; background: var(--wheat); color: var(--ink); text-align: left; pointer-events: auto; }
+.goal[hidden] { display: none; }
+.goal .icon { width: 30px; height: 30px; }
+.goal small, .goal b { display: block; line-height: 1.1; }
+.goal small { font-size: 12px; font-weight: 700; }
+.goal b { font-size: 14.5px; }
+.finish small { display: block; font-size: 14px; font-weight: 700; line-height: 1.15; }
+.years .finish { padding-block: 4px; line-height: 1.05; }
+.goals li { padding: 5px 4px; }
+.goals .next { background: #ffe9a8; border-radius: 10px; }
+.goals .got span { opacity: .65; }
+.goals b { font-size: 17px; }
+.look { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-bottom: 8px; }
+.look .icon { width: 30px; height: 30px; }
+
+/* ---- 17 FACT BOMBS AND BIG PICTURES (js/core/pops.js) ---- */
+.panel[data-pop] { border-width: 5px; }
+.panel[data-pop] .head { display: block; margin: 0 0 8px; }
+.panel[data-pop] .head + .talk .hear { position: static; }
+.banner { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.banner .icon { flex: none; width: 48px; height: 48px; margin: -6px 0; }
+.banner h2 { margin: 0; padding: 0; font-size: 25px; }
+.banner small { margin-left: auto; padding: 3px 12px; border: 3px solid var(--ink); border-radius: 30px; background: var(--page); font-weight: 800; white-space: nowrap; }
+.panel[data-pop=bomb] { background: #ffd9a0; }
+.panel[data-pop=big] { background: #dff1f7; }
+.boom { display: flex; align-items: flex-end; justify-content: center; gap: 22px; height: clamp(84px, 17dvh, 170px); padding: 10px; border: var(--line); border-radius: 18px; background: repeating-conic-gradient(from 0deg at 50% 60%, #ffc93c 0 12deg, #ffe08a 12deg 24deg); overflow: hidden; }
+.boom .icon { width: auto; height: 100%; max-width: 46%; }
+.panel[data-pop=bomb] .banner .icon { animation: burst .7s both; }
+.boom .icon { animation: burst .6s .12s both; }
+.boom .icon + .icon { animation-delay: .28s; }
+@keyframes burst { 0% { transform: scale(0) rotate(-25deg); } 60% { transform: scale(1.25) rotate(8deg); } 100% { transform: none; } }
+.thennow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.thennow section { padding: 8px; border: 3px solid var(--ink); border-radius: 14px; background: #fff3d0; }
+.thennow section + section { background: #fff; }
+.thennow .icon { display: block; width: auto; height: clamp(44px, 9dvh, 92px); max-width: 100%; margin: 0 auto 4px; }
+.thennow p, .why { margin: 0; font-size: 16px; line-height: 1.25; }
+.thennow p > b:first-child, .why > b:first-child { display: block; font: 800 17px/1.2 Grandstander, sans-serif; }
+.why { margin-top: 8px; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; }
+.why > b:first-child { display: inline; }
+.play:not(.full) .panel[data-pop] { flex: 1; display: flex; flex-direction: column; justify-content: center; border: 0; padding-top: 18px; }
+.play:not(.full):has(.panel[data-pop]) .show { display: none; }
+.play:not(.full) .panel[data-pop] > * { width: 100%; max-width: 620px; margin-inline: auto; }
+.found details { border-bottom: 2px solid #e6d9b2; }
+.found summary { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; cursor: pointer; }
+.found summary .icon { width: 34px; height: 34px; }
+@media (max-height: 700px) and (max-width: 599px) { .banner { margin-bottom: 4px; } .banner h2 { font-size: 22px; } .banner .icon { width: 40px; height: 40px; } .thennow { gap: 6px; } .thennow section { padding: 5px 7px; } .thennow p, .why { font-size: 15px; line-height: 1.2; } .why { margin-top: 6px; padding: 4px 8px; } }
+
+/* ---- 18 THE PYRAMID AT ITS REAL SIZE (js/art/pyramid.js) ---- */
+.bigpyramid { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; background: var(--page); }
+.bigpyramid canvas { flex: 1; min-height: 0; width: 100%; display: block; touch-action: none; }
+.under { flex: none; width: 100%; max-width: 760px; margin: 0 auto; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+.said { display: flex; gap: 8px; align-items: flex-start; min-height: 84px; }
+.stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+.stops button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 62px; padding: 4px; border: var(--line); border-radius: 14px; background: #fff; font-weight: 800; font-size: 15px; line-height: 1.1; }
+.stops button[aria-pressed=true] { background: var(--wheat); }
+.stops .icon { width: 32px; height: 32px; }
+@media (max-width: 599px) { .goal { gap: 3px; padding: 1px 8px 1px 3px; } .goal .icon { width: 24px; height: 24px; } .goal b { font-size: 13px; } .goal small { font-size: 11px; } .finish small { font-size: 13px; } }
+@media (min-width: 960px) and (orientation: landscape) { .play:not(.full) .panel[data-pop] { max-width: none; border: 0; } .panel[data-pop] .talk { align-items: center; } }

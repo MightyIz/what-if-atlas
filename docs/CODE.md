@@ -17,6 +17,8 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-WORDS` | `js/core/words.js` | Tappable words, how to say them, and the encyclopedia |
 | `CORE-DATES` | `js/core/dates.js` | Finds the dates in the game's text and draws the timeline that a tap opens |
 | `CORE-FLIPCARDS` | `js/core/flipcards.js` | The cards that flip from Your Egypt to Real Egypt, with the links to sources |
+| `CORE-POPS` | `js/core/pops.js` | Shows Fact Bombs and Big Pictures, and their pages in the journal |
+| `DATA-POPS` | `js/data/pops.js` | The words of every Fact Bomb and Big Picture, at four levels |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `NOTES` | `js/notes/notes.js` | Iz's pencil: project notes that go straight to Claude. A separate piece that imports nothing from the game |
 | `NOTES-STYLE` | `js/notes/notes.css` | How the pencil and its box look |
@@ -38,6 +40,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CHAPTER-NILE20` | `js/chapter/nile20.js` | 20 Years on the Nile: the order of play and its cards |
 | `RULES-NILE20` | `js/chapter/rules20.js` | 20 Years on the Nile: every number, the endings, and the Sage's tips |
 | `DATA-NILE20` | `js/data/nile20.js` | 20 Years on the Nile: all the words, at four levels |
+| `ART-PYRAMID` | `js/art/pyramid.js` | 20 Years on the Nile: the pyramid at its real size, drawn in meters, with zoom |
 | `ART-NILE20` | `js/art/nile20.js` | 20 Years on the Nile: the map with towns, boats and the pyramid |
 | `DATA-FACTS` | `js/data/facts.js` | Checked facts and their sources |
 | `DATA-DATES` | `js/data/dates.js` | What BCE and CE mean, and the landmarks on the timeline |
@@ -80,6 +83,8 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
 - **Change the practice year:** `LEARN` (one step at a time) and `HOWTO` (the ? card) in `js/data/nile20.js`. The steps run in `plan` in `js/chapter/nile20.js`.
+- **Add a Fact Bomb or a Big Picture:** the rules for writing them are in `docs/STORY_GUIDE.md`. Put the fact and its source in `js/data/facts.js` and the words in `js/data/pops.js`. In chapter 1, call `bomb(s, id)` or `bigPicture(s, id)` in `js/chapter/nile1.js`. In 20 Years on the Nile, add a line to `POPS` in `js/chapter/nile20.js` that says when it fits.
+- **Change the goals or lessons in 20 Years on the Nile:** `GOALS` and `LESSONS` in `js/data/nile20.js`. `goals` in `js/chapter/rules20.js` counts them.
 - **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, mark its steps with `teaches` so that arts, science, history and geography are all there, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
 
 ## The Back button

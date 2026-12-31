@@ -37,7 +37,11 @@ export const WORDS = {
     what: { 6: 'Someone who makes pots out of clay.', 8: 'Someone who makes pots out of clay. The first potters in Egypt shaped them by hand.' } },
   fisher: { part: 'people', word: 'fisher', forms: ['fisher', 'fishers'], plain: true, art: ['fisher'], facts: ['fishing', 'reedboat', 'faiyum'],
     what: { 6: 'Someone who catches fish. This one stands on a boat made of reeds!', 8: 'Someone who catches fish. Egypt’s first boats were bundles of papyrus stalks tied together. A carving from the age of the pyramids shows men pulling in a big net full of fish.' } },
+  cleopatra: { part: 'people', word: 'Cleopatra', say: 'klee-uh-PAT-ruh', src: 'mw', facts: ['cleotime'],
+    what: { 6: 'A queen of Egypt. She lived long, long after the pyramids were built.', 8: 'A famous queen of Egypt, from 51 to 30 BCE. She lived about 2,500 years after the Great Pyramid was built.' } },
   // --- Places ---
+  sahara: { part: 'places', word: 'Sahara', say: 'suh-HAIR-uh', src: 'mw', art: ['sand'], facts: ['saharaword', 'greensahara'],
+    what: { 6: 'A giant desert in Africa. Long ago it was green!', 8: 'A giant desert across the north of Africa. Thousands of years ago it was green, with lakes, giraffes and elephants.' } },
   nile: { part: 'places', word: 'Nile', say: 'NYLE', src: 'mw', art: ['water'], facts: ['length', 'flow', 'season'],
     what: { 6: 'A very, very long river in Africa. It runs through Egypt to the sea.', 8: 'A river in Africa, more than 6,800 kilometers long. It flows north to the Mediterranean Sea, and every summer it used to flood Egypt.' } },
   egypt: { part: 'places', word: 'Egypt', forms: ['Egypt', ['Egyptian', 'ih-JIP-shun'], ['Egyptians', 'ih-JIP-shunz']], say: 'EE-jipt', src: 'mw', art: ['pyramid_stage_5'], facts: ['kemet', 'king'],
@@ -143,6 +147,10 @@ export const WORDS = {
     what: { 6: 'A strong animal that carries heavy things for people.', 8: 'A strong animal that carries loads. Donkeys buried near an early king, about 5,000 years ago, have marks on their bones from carrying heavy things.' } },
   cat: { part: 'things', word: 'cat', forms: ['cat', 'cats'], plain: true, art: ['cat'], facts: ['cat'],
     what: { 6: 'A furry hunter. People in Egypt had cats long, long ago!', 8: 'Six cats were buried together in Egypt about 6,000 years ago, and people may have been looking after them.' } },
+  mammoth: { part: 'things', word: 'mammoth', forms: ['mammoth', ['mammoths', 'MAM-uths']], say: 'MAM-uth', src: 'mw', art: ['mammoth'], facts: ['mammoth'],
+    what: { 6: 'A big, hairy animal like an elephant. There are none left.', 8: 'A hairy relative of the elephant, with long curved tusks. The last ones died about 4,000 years ago.' } },
+  nilometer: { part: 'things', word: 'nilometer', forms: ['nilometer', ['nilometers', 'ny-LOM-uh-turz']], say: 'ny-LOM-uh-tur', src: 'mw', facts: ['nilometer'],
+    what: { 6: 'A giant ruler for the Nile. It showed how high the water was.', 8: 'A stone well or wall with marks that showed how high the Nile had risen. It helped to predict the harvest, and to set taxes.' } },
   cattle: { part: 'things', word: 'cattle', forms: ['cattle'], plain: true, art: ['cow_and_calf'], facts: ['cattle', 'feast'],
     what: { 6: 'Cows, bulls and their babies. The baby is called a calf.', 8: 'Cows, bulls and calves. Early kings traveled around Egypt for a “cattle count”, to see what people owned and collect taxes.' } },
   // --- Words to know: first the Egyptian ones ---

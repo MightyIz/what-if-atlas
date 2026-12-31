@@ -64,6 +64,24 @@ export const grain = g => ids(g).reduce((n, id) => n + g.towns[id].grain, 0);
 /** The most stones that can be laid before the granite for the king's room arrives. */
 export const roof = g => g.towns.memphis.granite >= RULES.granite ? g.need : Math.floor(g.need / 2);
 export const done = g => g.blocks >= g.need;
+/** Loads of granite cut so far, in Memphis or still at the quarry. */
+export const graniteCut = g => g.towns.memphis.granite + g.towns.elephantine.granite;
+/** The pyramid is getting close to the halfway stop, and nobody has enough granite yet. */
+export const graniteSoon = g => g.blocks >= g.need * .28 && g.towns.memphis.granite < RULES.granite;
+
+/** The goals, in the order the Sage gives them: [name, how far, out of]. The first one not reached is the one on the map. */
+export const goals = g => [
+  ['builders', g.blocks ? 4 : Math.min(4, fedBuilders(g)), 4],
+  ['ship', Math.min(1, g.sum.shipped), 1],
+  ['granite', Math.min(RULES.granite, g.towns.memphis.granite), RULES.granite],
+  ['town', Math.min(1, ids(g).length - 3), 1],
+  ['half', Math.min(Math.floor(g.need / 2), g.blocks), Math.floor(g.need / 2)],
+  ['finish', g.blocks, g.need],
+];
+/** What will happen if the year ends now. Only looks: nothing in the game changes. */
+export const forecast = g => endYear(structuredClone(g));
+/** Stones needed in each year that is left, to finish in time. */
+export const pace = g => g.year > RULES.years ? 0 : Math.ceil((g.need - g.blocks) / (RULES.years + 1 - g.year));
 
 // --- The year ----------------------------------------------------------------------------------------
 export function harvest(id, t, flood) {
@@ -145,14 +163,18 @@ export function advice(g) {
   const poor = ids(g).filter(id => short(g.towns[id])).sort((a, b) => short(g.towns[b]) - short(g.towns[a]))[0];
   if (poor && boat) { const from = ids(g).filter(id => id !== poor && spare(g, id) >= 2).sort((a, b) => spare(g, b) - spare(g, a))[0]; if (from) return { tip: 'feed', id: from, to: poor, what: 'grain' }; }
   if (poor === 'memphis' && m.workers > 0 && farmers(m) < RULES.cityFields && g.year < 20) return { tip: 'fewer', id: 'memphis' };
+  const el = g.towns.elephantine, stone = graniteCut(g), ready = boat && m.granite < RULES.granite && el.granite >= Math.min(2, RULES.granite - m.granite);
+  if (graniteSoon(g)) {                                        // without granite the pyramid stops halfway, so now it comes first
+    if (stone < RULES.granite && !el.workers && el.people > 3) return { tip: 'cutters', id: 'elephantine' };
+    if (ready) return { tip: 'granite', id: 'elephantine', to: 'memphis', what: 'granite' };
+  }
   const room = Math.min(m.bakery, m.brewery) * RULES.feeds, extra = spare(g, 'memphis');
   if (extra >= RULES.cost.bakery + (m.bakery ? 2 : 0) && m.bakery < RULES.limit.bakery && m.bakery <= m.brewery && m.people - 3 > room) return { tip: 'bakery', id: 'memphis' };
   if (extra >= RULES.cost.brewery && m.brewery < m.bakery) return { tip: 'brewery', id: 'memphis' };
   if (m.workers < room && farmers(m) > 3 && extra >= 2) return { tip: 'builders', id: 'memphis' };
-  const el = g.towns.elephantine, stone = m.granite + el.granite;
   if (g.year >= 3 && stone < RULES.granite && !el.workers && el.people > 3) return { tip: 'cutters', id: 'elephantine' };
   if (stone >= RULES.granite && el.workers) return { tip: 'nocutters', id: 'elephantine' };
-  if (boat && m.granite < RULES.granite && el.granite >= Math.min(2, RULES.granite - m.granite)) return { tip: 'granite', id: 'elephantine', to: 'memphis', what: 'granite' };
+  if (ready) return { tip: 'granite', id: 'elephantine', to: 'memphis', what: 'granite' };
   const site = NEW_SITES.find(id => !g.towns[id]), from = others.find(id => g.towns[id].people >= 6 && canFound(g, id) && spare(g, id) >= 3);
   if (boat && site && from && g.year >= 4 && g.year < 14 && ids(g).length < 3 + g.year / 3) return { tip: 'found', id: from, to: site };
   if (boat && rich && m.grain < keepsOf(m) - 3) return { tip: 'grain', id: rich, to: 'memphis', what: 'grain' };

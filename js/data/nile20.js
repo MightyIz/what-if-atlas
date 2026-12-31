@@ -13,13 +13,14 @@ export const INTRO = [
   { 6: 'You have 20 years. Grow food. Bake bread. Send boats. Build the pyramid!',
     8: 'You have 20 years. Grow food, bake bread, brew beer, send boats up and down the Nile, and build. An old story says the real one took 20 years too!',
     10: 'You have 20 years. The Greek writer Herodotus was told that the real pyramid took 20 years. Every builder needs bread and beer, and every builder is one person who is not growing food.',
-    12: 'You have 20 years, the time Herodotus was told the real one took. Builders eat but do not farm, so balance is everything. I will not give you tips, so watch your numbers.' },
+    12: 'You have 20 years, the time Herodotus was told the real one took. Builders eat but do not farm, so balance is everything. I will explain each new thing once. After that there are no tips, so watch your numbers.' },
 ];
 // --- Learning to play: a practice year, one thing at a time. `do` is what the player has to do next -------------------
 export const LEARN = {
   ask: { 6: 'Do you want to practice first? I will show you how to play!', 8: 'Would you like a quick practice year first? I will show you what to do, one step at a time.' },
   again: { 6: 'Tap Memphis again!', 8: 'Tap Memphis again to carry on.' },
   steps: [
+    { do: 'next', say: { 6: 'Here is the goal: finish the pyramid in 20 years, and keep everyone fed!', 8: 'Here is your goal: finish the pyramid in 20 years, and keep everyone fed. Let’s see how one year works.' } },
     { do: 'next', say: { 6: 'This is your Egypt! Next to each town you see its people and its grain. Everyone eats 1 grain a year.', 8: 'This is your Egypt. Next to each town you see how many people live there, and how much grain they have. Everyone eats 1 grain a year.' } },
     { do: 'tap', say: { 6: 'We need builders for the pyramid. Tap Memphis!', 8: 'The pyramid needs builders, and they live in Memphis. Tap Memphis!' } },
     { do: 'bakery', town: true, say: { 6: 'Builders need bread. Tap Bakery!', 8: 'Builders need bread first. Tap Bakery to build one. It costs 4 grain.' } },
@@ -41,6 +42,7 @@ export const HOWTO = {
     ['builder', { 6: 'Tap + to get more builders.', 8: 'Tap + to turn farmers into builders, and − to turn them back.' }],
     ['boat', { 6: 'Drag from town to town to send a boat.', 8: 'Drag from one town to another to send grain, people or granite.' }],
     ['granite', { 6: 'Get 6 pink stones from Elephantine.', 8: 'The top half needs 6 loads of granite. Pick stonecutters in Elephantine, then ship it to Memphis.' }],
+    ['target', { 6: 'Tap Goal to see what to do next.', 8: 'Tap Goal on the map to see what to do next.' }],
     ['stone', { 6: 'Then finish the year!', 8: 'Finish the year, and your builders add stones.' }],
   ],
 };
@@ -65,6 +67,9 @@ export const TIPS = {
   feed: { 6: '{b} is hungry! Drag a boat from {a} to {b}.', 8: '{b} does not have enough grain! Touch {a}, drag to {b}, then let go.' },
   fewer: { 6: 'Memphis needs more farmers. Tap Memphis.', 8: 'Memphis is short of food. Tap it, and turn some builders back into farmers.' },
   bakery: { 6: 'Builders need bread. Tap Memphis and build a bakery!', 8: 'Builders need bread. Tap Memphis and build a bakery. One feeds 4 builders.' },
+  /** After the first one of each. */
+  bakery2: { 6: 'More builders need more bread. Tap Memphis and build another bakery!', 8: 'More builders need more bread. Tap Memphis and build another bakery.' },
+  brewery2: { 6: 'Now more beer! Tap Memphis and build another brewery!', 8: 'Every bakery needs a brewery to match. Tap Memphis and build another one.' },
   brewery: { 6: 'Builders drink beer. Tap Memphis and build a brewery!', 8: 'Builders were paid in bread and beer. Tap Memphis and build a brewery. One serves 4 builders.' },
   builders: { 6: 'You can feed more builders. Tap Memphis and add some!', 8: 'You have bread and beer to spare. Tap Memphis and turn some farmers into builders.' },
   cutters: { 6: 'The pyramid needs pink stone. Tap Elephantine and pick stonecutters.', 8: 'The king’s room needs 6 loads of granite. Tap Elephantine and choose stonecutters.' },
@@ -77,6 +82,40 @@ export const TIPS = {
   boat: { 6: 'More boats would help! Tap {a} and build one.', 8: 'There is more grain than your boats can carry. Tap {a} and build a boat.' },
   canal: { 6: 'Dry years are hard. Tap {a} and dig a canal!', 8: 'Another low flood will come one day. Tap {a} and dig a canal.' },
   done: { 6: 'Good job! Now finish the year.', 8: 'Everything is running well. Finish the year when you are ready.' },
+};
+/** The first time something new matters, the Sage says why before he says how. At level 12 this is the only help. {a} and {b} are town names. */
+export const LESSONS = {
+  bakery: { 6: 'Builders do not farm, so they need bread. Tap Memphis and build a bakery!', 8: 'Builders do not farm, so somebody must feed them. Tap Memphis and build a bakery.', 12: 'Builders eat but do not farm. A bakery and a brewery in Memphis feed 4 of them.' },
+  cutters: { 6: 'New! Without pink stone, the top cannot be built. Tap Elephantine and pick stonecutters.', 8: 'New: granite! Without 6 loads, the pyramid stops halfway. Tap Elephantine and pick stonecutters.', 12: 'New: without 6 loads of granite, the pyramid stops halfway. Each stonecutter in Elephantine cuts 1 a year.' },
+  granite: { 6: 'The pink stone is ready! Drag a boat from Elephantine to Memphis.', 8: 'The granite is cut! Drag a boat from Elephantine to Memphis. One boat holds 2 loads.', 12: 'Granite is ready in Elephantine. A boat holds 2 loads, so Memphis needs 3 trips.' },
+  found: { 6: 'New! More towns grow more food. Drag a boat from {a} to {b}!', 8: 'New: start a town! More farmers grow more grain. Drag a boat from {a} to {b}.', 12: 'New: you can start towns at the empty circles. Each takes a boat, 2 people and 4 grain.' },
+  store: { 6: 'New! Too much grain goes bad. Tap {a} and build a store room.', 8: 'New: a town keeps only 15 grain, and the rest spoils. Tap {a} and build a store room.', 12: 'New: a town keeps only 15 grain from year to year. With a store room it keeps 45.' },
+  boat: { 6: 'New! Each boat sails once a year. Tap {a} and build one more.', 8: 'New: each boat makes only one trip a year. Tap {a} and build another boat.', 12: 'Each boat makes one trip a year. Another boat costs 6 grain.' },
+  canal: { 6: 'New! A canal brings water in dry years. Tap {a} and dig one.', 8: 'New: with a canal, a low flood hurts less. Tap {a} and dig one.', 12: 'New: with a canal, every farmer brings in 1 extra grain in a low flood.' },
+  people: { 6: 'New! {a} is full. Drag a boat to Memphis and send people to build!', 8: 'New: {a} has more people than fields. Drag a boat to Memphis, and send some to build.', 12: 'New: a town has fields for only 8 farmers. Extra people can build in Memphis.' },
+};
+/** The goals on the map: [picture, a few words for the map, the whole goal]. js/chapter/rules20.js counts them. */
+export const GOALS = {
+  builders: ['builder', 'Builders', { 6: 'Get 4 builders, with bread and beer', 8: 'Get 4 builders to work, with bread and beer' }],
+  ship: ['boat', 'Send a boat', 'Send a boat to another town'],
+  granite: ['granite', 'Granite', { 6: 'Bring 6 pink stones to Memphis', 8: 'Bring 6 loads of granite to Memphis' }],
+  town: ['plus', 'Start a town', 'Start a new town'],
+  half: ['stone', 'Reach halfway', 'Build half of the pyramid'],
+  finish: ['pyramid', 'Finish it', 'Finish the pyramid'],
+};
+export const GOALS_SAY = { 6: 'These are your goals. Finish the pyramid before the 20 years are over!', 8: 'Here is your plan. Reach these goals, and the pyramid will be finished in time.' };
+/** The report at the end of the year. {n} is a number. */
+export const GRANITE_SOON = { 6: 'Good work! But look out: soon you need 6 pink stones from Elephantine, or the builders must stop.', 8: 'Good work! But look out: at halfway the builders need 6 loads of granite in Memphis. Get it from Elephantine soon.', 12: 'The pyramid stops at halfway unless 6 loads of granite have reached Memphis.' };
+
+/** The big pyramid screen. {me} children, {high} meters, {done} percent, {real} blocks. */
+export const SIZE = {
+  title: 'The pyramid, at its real size',
+  block: { 6: 'This is you, next to one real block. It is taller than you!', 8: 'This is you, beside a block from the bottom layer. It is about 1.5 meters high! Higher up, the blocks get smaller.', 10: 'This is you, beside a block from the bottom layer, about 1.5 meters high. Layers near the top are only a little over half a meter. 1 stone in your game stands for about {real} real blocks!' },
+  crew: { 6: 'Heave! Teams pulled the blocks on wooden sleds.', 8: 'Teams pulled the blocks on sleds, with no iron tools. They probably used ramps, but nobody knows for sure what the ramps looked like.', 10: 'Teams pulled the blocks on sleds. They had no iron and no pulleys. They probably used ramps, but experts still argue about the shape.' },
+  whole: { 6: 'Can you still find yourself? Look for the arrow! {me} of you could stand on top of each other to reach the top.', 8: 'Can you still find yourself? The finished pyramid is 147 meters high. It would take {me} of you, standing on top of each other, to reach the top!', 10: 'The finished pyramid is 147 meters high, and each side is 230 meters long. It would take {me} of you, standing on top of each other, to reach the top.' },
+  so: { none: 'No stones yet. The dotted line shows how big it will be.', some: { 6: 'You have built {done}%.', 8: 'You have built {done}%, and it is {high} meters high.', 10: 'You have built {done}%, and it is {high} meters high.' },
+    ramp: { 6: '', 10: ' The shape of the ramp is a guess.' }, first: 'You have laid the first stones!', all: 'It is finished: 147 meters high!' },
+  stops: [['block', 'One block', 'stone'], ['crew', 'The builders', 'builder'], ['whole', 'All of it', 'pyramid']],
 };
 export const PLAN12 = 'Plan your year. Tap a town or the pyramid, or drag a boat from one town to another.';
 export const HUNGRY = { 6: 'Wait! Some people have no food: {towns}. Send grain first?', 8: 'Wait! There is not enough grain in {towns}. Families will leave. You could send grain, or turn builders into farmers.', 12: 'There is not enough grain in {towns}. Finish the year anyway?' };

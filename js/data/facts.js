@@ -1,6 +1,6 @@
 /* The What If Atlas: every checked fact in the game, with where it was checked.
  * TAG: DATA-FACTS
- * Rule: no fact goes in the game without an entry here. Checked 2026-12-27 for v01.0001, and 2026-12-29 for "20 Years on the Nile".
+ * Rule: no fact goes in the game without an entry here. The date each group was checked is beside it.
  * After changing this file, run `node tools/make_docs.mjs` to refresh docs/FACTS.md. */
 const S = {
   natgeo: ['National Geographic: Why ancient Egyptians needed the flooding of the Nile', 'https://www.nationalgeographic.com/history/article/nile-flooding-ancient-egypt'],
@@ -67,6 +67,25 @@ const S = {
   wheCount: ['World History Encyclopedia: Ancient Egyptian taxes and the cattle count', 'https://www.worldhistory.org/article/1012/ancient-egyptian-taxes--the-cattle-count/'],
   penn: ['Penn Museum: The life of scribes', 'https://www.penn.museum/sites/expedition/the-life-of-scribes/'],
   metFish: ['The Met: Relief fragment showing a fishing scene', 'https://www.metmuseum.org/art/collection/search/548547'],
+  // For the Fact Bombs, the Big Pictures and the pyramid at its real size, checked 2026-12-31
+  smartG: ['Smarthistory: The Great Pyramid', 'https://smarthistory.org/?p=1080'],
+  harvard: ['Harvard Magazine: Who built the pyramids?', 'https://www.harvardmagazine.com/2003/07/who-built-the-pyramids-html?page=all'],
+  pastRed: ['The Past: Records of the pyramid builders', 'https://the-past.com/world-archaeology/112/feature/records-of-the-pyramid-builders-discovering-eye-witness-accounts-of-a-legendary-construction-project/'],
+  ngMam: ['National Geographic: the last woolly mammoths', 'https://www.nationalgeographic.com/science/article/woolly-mammoth-last-extinction-genetics'],
+  skyMam: ['EarthSky: Last woolly mammoths died on a remote island', 'https://earthsky.org/earth/last-wooly-mammoths-died-on-remote-island/'],
+  atlasCleo: ['WorldAtlas: Cleopatra, the moon landing and the pyramids', 'https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html'],
+  mwCleo: ['Merriam-Webster: Cleopatra', 'https://www.merriam-webster.com/dictionary/Cleopatra'],
+  mwMam: ['Merriam-Webster: mammoth', 'https://www.merriam-webster.com/dictionary/mammoth'],
+  mwSahara: ['Merriam-Webster: Sahara', 'https://www.merriam-webster.com/dictionary/Sahara'],
+  smithS: ['Smithsonian magazine: The Sahara has not always been a desert', 'https://www.smithsonianmag.com/science-nature/sahara-desert-hasnt-always-been-dry-desolate-landscape-some-scientists-see-signs-greening-again-180988098/'],
+  ngNilo: ['National Geographic: Nilometer discovered in Egypt', 'https://www.nationalgeographic.com/history/article/160517-nilometer-discovered-ancient-egypt-nile-river-archaeology'],
+  floodStudy: ['Study of flood risk in 188 countries, 2022 (PMC9240081)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9240081'],
+  cropTrust: ['Crop Trust: Svalbard Global Seed Vault', 'https://www.croptrust.org/work/svalbard-global-seed-vault'],
+  encDam: ['Encyclopedia.com: Aswan High Dam', 'https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/aswan-high-dam'],
+  pennDam: ['Penn State: The Nile River and Aswan Dam', 'https://courses.ems.psu.edu/earth111/book/export/html/887'],
+  unCity: ['United Nations: World Urbanization Prospects 2025', 'https://news.un.org/en/story/2025/11/1166395'],
+  unctad: ['UN Trade and Development: Review of Maritime Transport 2025', 'https://unctad.org/news/stormy-seas-global-shipping-unctad-warns-uncertainty-volatility-and-rising-costs'],
+  nasaISS: ['NASA: Space station facts and figures', 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/'],
   bce: ['timeanddate.com: What do CE and BCE mean?', 'https://www.timeanddate.com/calendar/ce-bce-what-do-they-mean.html'],
   zero: ['Wikipedia: Year zero', 'https://en.wikipedia.org/wiki/Year_zero'],
   mw: ['Merriam-Webster dictionary', 'https://www.merriam-webster.com/'],
@@ -148,5 +167,24 @@ export const FACTS = {
   bce: ['BCE means Before the Common Era and CE means Common Era. They are the same years as BC and AD. There is no year 0: the year before 1 CE is 1 BCE.', S.bce, S.zero],
   wordbook: ['The meanings of everyday words in the encyclopedia, such as granite, limestone, lever and surplus, were checked in a dictionary.', S.mw],
   oldwords: ['The Egyptians did not write down their vowels, so experts today add an “e” or an “a” to be able to say their words. Nobody knows exactly how the words sounded.', S.friesian],
+  // For the Fact Bombs, the Big Pictures and the pyramid at its real size, checked 2026-12-31. Facts about today give the year
+  walk: ['Worked out: 6,800 kilometers at 25 kilometers a day is 272 days, or about nine months.', S.natgeoedu],
+  greensahara: ['The Sahara was green from about 11,000 to 5,500 years ago, with lakes and with lions, giraffes and elephants. Around 6,000 years ago the summer rains began to fail, and the big animals died out or moved south. Rock pictures there show animals that are long gone.', S.smithS],
+  nilometer: ['Nilometers, such as a stone well with a staircase, measured the height of the flood. Officials used the mark to predict the harvest and to set taxes. Fewer than two dozen are known.', S.ngNilo],
+  pyrsize: ['Each side of the Great Pyramid is about 230 meters long. Its lowest layer of blocks is the tallest, at about 1.5 meters. Layers near the top are only a little over half a meter.', S.wikiG, S.smartG],
+  pace: ['To finish the Great Pyramid in 27 years, builders would have had to lay about 250 blocks a day. At ten hours a day, that is one about every two and a half minutes.', S.wikiG],
+  gangs: ['Work gangs had names, such as “Friends of Khufu”. The names were found painted in the hidden spaces above the king’s room.', S.harvard, S.nova],
+  geometry: ['Worked out: the part of a pyramid still to build is a smaller pyramid of the same shape. When half of the volume is laid, that small pyramid is 79% of the full height, so only about 21% of the height has been built.', S.wikiG],
+  ramps: ['Builders most likely used ramps, but experts do not agree on their shape. Little of them is left.', S.wikiPyr, S.wikiG],
+  papyri: ['The papers found in 2013 at the Red Sea, with the diary of Merer, are the earliest papyrus documents ever found. They date from the reign of Khufu.', S.pastRed, S.merer],
+  mammoth: ['The last woolly mammoths lived on Wrangel Island, in the Arctic Ocean, until about 4,000 years ago. They were relatives of elephants, with thick hair and long curved tusks.', S.ngMam, S.skyMam, S.mwMam],
+  cleotime: ['Cleopatra was queen of Egypt from 51 to 30 BCE. That is about 2,500 years after the Great Pyramid was built, and about 2,000 years before the first moon landing in 1969.', S.mwCleo, S.atlasCleo],
+  saharaword: ['The Sahara is a vast desert across northern Africa, from the Atlantic coast to the Red Sea.', S.mwSahara],
+  floodhomes: ['A 2022 study found that 1.81 billion people, 23% of the world, live where a very big flood can be expected about once in 100 years.', S.floodStudy],
+  seedvault: ['In 2026 the seed vault on Svalbard, in the far north, held more than 1.4 million seed samples from almost every country. Seeds were first taken out in 2015, to rebuild a seed bank that could no longer be looked after in Syria because of the war.', S.cropTrust],
+  damtoday: ['The Aswan High Dam holds back the river’s silt, so farmers in Egypt use fertilizer instead. It keeps canals full all year, and its turbines make electricity.', S.encDam, S.pennDam],
+  cities: ['In 2025, 45% of the world’s 8.2 billion people lived in cities.', S.unCity],
+  shipping: ['In 2025, more than 80% of the goods traded between countries went by sea.', S.unctad],
+  station: ['Space agencies from 15 countries run the International Space Station. Its parts went up on 42 assembly flights, and a crew of seven lives there.', S.nasaISS],
   newtowns: ['The builders’ town at Giza was built specially by the king. An old record also says that Khufu’s father, Sneferu, set up 35 royal estates in one year, though experts argue about the exact words.', S.lost, S.palermo],
 };

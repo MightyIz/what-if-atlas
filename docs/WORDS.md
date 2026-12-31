@@ -19,6 +19,8 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | scribe | People | SKRYBE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/scribe) | `scribe` |
 | potter | People |  |  | `blacktop` |
 | fisher | People |  |  | `fishing`, `reedboat`, `faiyum` |
+| Cleopatra | People | klee-uh-PAT-ruh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Cleopatra) | `cleotime` |
+| Sahara | Places | suh-HAIR-uh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Sahara) | `saharaword`, `greensahara` |
 | Nile | Places | NYLE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Nile) | `length`, `flow`, `season` |
 | Egypt | Places | EE-jipt | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Egypt) | `kemet`, `king` |
 | Ethiopia | Places | ee-thee-OH-pee-uh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Ethiopia) | `cause` |
@@ -71,6 +73,8 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | ibis | Things | EYE-biss | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ibis) | `ibis` |
 | donkey | Things |  |  | `donkey` |
 | cat | Things |  |  | `cat` |
+| mammoth | Things | MAM-uth | [Merriam-Webster](https://www.merriam-webster.com/dictionary/mammoth) | `mammoth` |
+| nilometer | Things | ny-LOM-uh-tur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/nilometer) | `nilometer` |
 | cattle | Things |  |  | `cattle`, `feast` |
 | Akhet | Words to know | AH-ket | **worked out** | `seasons` |
 | Peret | Words to know | PEH-ret | **worked out** | `seasons` |

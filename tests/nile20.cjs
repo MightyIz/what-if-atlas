@@ -47,6 +47,9 @@ const problems = [];
       for (const n of Object.values(T.PLACE_NOTES)) if (!FACTS[n.fact]) out.push('no fact ' + n.fact);
       for (const n of Object.values(T.EVENTS)) if (!FACTS[n.fact]) out.push('no fact ' + n.fact);
       for (const y in T.QUESTIONS) for (const l of [6, 8, 10, 12]) if (!T.QUESTIONS[y][l]) out.push(`no question for year ${y} at level ${l}`);
+      { const g = R.newState(8); R.riverRises(g); const was = JSON.stringify(g); R.forecast(g); if (JSON.stringify(g) !== was) out.push('looking ahead changed the game'); }
+      for (const [id] of R.goals(R.newState(8))) if (!T.GOALS[id]) out.push('no words for the goal ' + id);
+      for (const k in T.LESSONS) if (!T.TIPS[k]) out.push('a lesson without a tip: ' + k);
       const g = play(8, 6, 0); g.took = g.year - 1; for (const r of compare(g)) for (const f of r.facts) if (!FACTS[f]) out.push('no fact ' + f);
       return [...new Set(out)];
     }));
@@ -87,6 +90,28 @@ const problems = [];
       if (shot) await look(shot);
       await send('touchEnd'); if (await page.locator('.ghost').count()) bad('a boat was left in the air');
     };
+    const kinds = [];
+    /** After the report: the pyramid at its real size, a Fact Bomb or a Big Picture, at most one a year. Resolves with what came. */
+    const extras = async () => {
+      let came = '';
+      for (let i = 0; i < 40; i++) {
+        if (await page.locator('.bigpyramid').count()) {
+          came += 'pyramid '; await look('size-block');
+          for (const id of ['crew', 'whole']) { await page.locator(`[data-stop=${id}]`).click(); if (process.env.MOTION) await page.waitForTimeout(3200); await look('size-' + id); }
+          const v = await page.evaluate(() => { const c = document.querySelector('.bigpyramid canvas'), b = c.getBoundingClientRect(), { view } = document.querySelector('.bigpyramid').view; return { k: view.k, w: b.width, h: b.height, x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
+          if (v.w / v.k < 235 || v.h / v.k < 150 || v.h < 200) bad('the whole pyramid does not fit on its screen');
+          const two = (type, gap) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: gap ? [{ x: v.x - gap, y: v.y, id: 1 }, { x: v.x + gap, y: v.y, id: 2 }] : [] });
+          await two('touchStart', 30); for (const gap of [45, 60, 90]) await two('touchMove', gap); await two('touchEnd');
+          if (!(await page.evaluate(() => document.querySelector('.bigpyramid').view.view.k) > v.k * 2)) bad('two fingers do not zoom in on the pyramid');
+          await page.locator('.bigpyramid .big').click(); return came;
+        }
+        if (await page.locator('.panel[data-pop]').count()) { const k = await page.locator('.panel').getAttribute('data-pop'); kinds.push(k); came += k; await look(k + kinds.length); await big(); return came; }
+        if (await page.locator('.finale, .times').count() || (await game())?.step > y0) return came;
+        await page.waitForTimeout(25);
+      }
+      return came;
+    };
+    let y0 = 0;
     const sailQuestion = async () => {                                            // only the first boat each way asks. Answers wrongly first
       if (!await page.locator('.acts [data-id="up"]').count()) return;
       await look('sail'); const north = /north/.test(await page.locator('.words').textContent());
@@ -96,7 +121,7 @@ const problems = [];
     const learn = async () => {
       const tap = s => page.locator(s).last().click({ force: true }),   // force: the button to tap next never stops moving
          told = async (re, name) => { await page.waitForFunction(r => new RegExp(r).test(document.querySelector('.words').textContent), re); await look('learn-' + name); };
-      await told('Egypt', 'look'); await big(); await told('Tap Memphis', 'tap');
+      await told('goal', 'goal'); await big(); await told('Egypt', 'look'); await big(); await told('Tap Memphis', 'tap');
       await place('abydos'); await place('edfu'); await place('pyramid'); await told('Tap Memphis', 'still');
       await place('memphis'); await told('Tap Bakery', 'bakery'); if (await page.locator('.town button:enabled').count() !== 1) bad('practice: more than one button works');
       await tap('.shut'); await told('Memphis again', 'again'); await place('memphis'); await told('Tap Bakery', 'back');
@@ -131,7 +156,7 @@ const problems = [];
       await look('intro'); await big(); await big(); await look('ask');
       if (t.level % 4 === 2) { await page.locator('[data-id=learn]').click(); await learn(); } else await page.locator('[data-id=skip]').click();
       for (let y = 1; y <= Math.min(20, process.env.YEARS || 20); y++) {
-        await page.locator('.nile20').waitFor(); await page.locator('.acts button').first().waitFor(); if (y < 3) await look('flood'); 
+        await page.locator('.nile20').waitFor(); await page.locator('.acts button').first().waitFor(); if (y < 3) await look('flood');
         if ((await game()).year !== y) bad(`expected year ${y}`);
         for (let i = 0; i < 9 && !await page.locator('.acts .big', { hasText: 'Finish year' }).count(); i++) {      // the harvest, then maybe a surprise
           if (await page.locator('.acts .card').count()) { await look('surprise'); await page.locator('.acts .card:enabled').first().click(); } else await big();
@@ -144,6 +169,7 @@ const problems = [];
         }
         if (y === 1) {                                                               // cards swap and close, and Undo takes a choice back
           await place('pyramid'); await look('pyramid'); await page.locator('.shut').click(); await ready();
+          await page.locator('.goal').click(); await look('goals'); if (await page.locator('.goals li').count() !== 6) bad('the goals are missing'); await page.locator('.shut').click(); await ready();
           await place('edfu'); await look('site'); await page.locator('.shut').click(); await ready();
           const was = JSON.stringify((await game()).towns); await place('memphis'); await page.locator('[data-make=store]').click(); await page.locator('.town .big').click(); await ready();
           await page.locator('.undo').click(); if (JSON.stringify((await game()).towns) !== was) bad('Undo did not work');
@@ -152,15 +178,19 @@ const problems = [];
         for (let i = 0; i < (t.lazy ? 1 : 7); i++) { const a = await advise(); if (a.tip === 'done') break; await act(a); }
         await big(); await page.waitForTimeout(20);
         if (await page.locator('[data-id="anyway"]').count()) { await look('hungry'); await page.locator('[data-id="anyway"]').click(); }
-        await page.locator('.sums').waitFor(); if (y < 3 || y % 6 === 0) await look('report' + y);
+        await page.locator('.sums .icon').first().waitFor(); y0 = (await game()).step; if (y < 3 || y % 6 === 0) await look('report' + y);
         await big();
         const g = await game();
-        if (g.blocks >= g.need) break;
-        if ([5, 10, 15].includes(y)) { await page.locator('.acts .card').first().waitFor(); await look('question'); await page.locator('.acts [data-id="0"]').click(); await big(); }
+        if ([5, 10, 15].includes(y) && g.blocks < g.need) { await page.locator('.acts .card').first().waitFor(); await look('question'); await page.locator('.acts [data-id="0"]').click(); await big(); }
+        const came = await extras();
+        if (y === 1 && t.level < 12 && !/pyramid/.test(came)) bad('the pyramid screen did not open after the first stones');
+        if (g.blocks >= g.need) { if (!/pyramid/.test(came)) bad('the pyramid screen did not open at the end'); break; }
       }
       if (!process.env.YEARS) {
         await page.locator('.finale').waitFor(); const g = await game(); await look('ending'); console.log(`  level ${t.level}: ${g.ending}, ${g.blocks} of ${g.need} stones in ${g.took} years`);
-        await big(); await page.locator('.times').waitFor(); await look('times'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `n20-${t.level}-times.png`) });
+        await big(); await page.locator('.panel[data-pop=big]').waitFor(); await look('big-last'); await big();
+        if (kinds.length < 3 || !kinds.includes('big') || kinds[0] !== 'bomb') bad('too few pop-ups, or in the wrong order: ' + kinds);
+        await page.locator('.times').waitFor(); await look('times'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `n20-${t.level}-times.png`) });
         for (const f of await page.locator('.side.mine .flip').all()) await f.click(); await page.locator('.side.real .kin').last().waitFor(); await look('real');
         await big(); await page.locator('.acts .card').first().click();
         await page.locator('.page').waitFor();
@@ -168,7 +198,7 @@ const problems = [];
         await look('journal'); await big(); await page.locator('.crowd').waitFor(); await big(); await page.locator('.who').waitFor();
         if (await game()) bad('a finished game was not cleared');
         await page.locator('[data-player]').click(); await page.getByText('My journal').click(); await look('book');
-        if (!/Ending: /.test(await page.locator('.book .page:not(.endings)').first().innerText())) bad('the journal page is missing');
+        if (!/Ending: /.test(await page.locator('.book .page:not(.endings):not(.found)').first().innerText())) bad('the journal page is missing');
       }
       console.log(`✓ level ${t.level}`);
     } catch (e) {
