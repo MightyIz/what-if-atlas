@@ -3,6 +3,10 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0031 (2026-12-31)
+
+- Five ending pictures in The Two Lands are redrawn to fit ancient Egypt: The Two Kings, The City in the Middle, The Land of Letters, The Quiet, Angry River, and Good Neighbors.
+
 ## v01.0030 (2026-12-31)
 
 - The new studio art is in The Two Lands. King Narmer is here, in his white crown and in his red crown, and so are the leaders of the southern and northern towns and the soldiers.

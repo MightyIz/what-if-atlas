@@ -3,6 +3,9 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0031", "date": "2026-12-31", "notes": [
+    "Five ending pictures in The Two Lands are redrawn to fit ancient Egypt: The Two Kings, The City in the Middle, The Land of Letters, The Quiet, Angry River, and Good Neighbors.",
+  ] },
   { "v": "v01.0030", "date": "2026-12-31", "notes": [
     "The new studio art is in The Two Lands. King Narmer is here, in his white crown and in his red crown, and so are the leaders of the southern and northern towns and the soldiers.",
     "The town leaders cheer when they like your gift, and frown when a promise is broken or soldiers come.",

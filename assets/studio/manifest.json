@@ -2473,7 +2473,7 @@
    "name": "Ending, Good Neighbors",
    "key": "ending_good_neighbors",
    "kind": "item",
-   "about": "Two little towns on a floating island wave hello across a blue river as a boat full of baskets crosses between them.",
+   "about": "Two little mud-brick towns of ancient Egypt on a floating island wave hello across a blue river as a boat full of baskets crosses between them.",
    "folder": "item/ending_good_neighbors",
    "frameSize": 400,
    "anchor": {
@@ -2557,7 +2557,7 @@
    "name": "Ending, The City in the Middle",
    "key": "ending_the_city_in_the_middle",
    "kind": "item",
-   "about": "A tiny floating island with a bright white mud-brick city in the middle of a river, with boats arriving from both sides.",
+   "about": "A tiny floating island in a river with a small ancient Egyptian mud-brick city behind a smooth white wall, palm trees, and boats arriving from both sides.",
    "folder": "item/ending_the_city_in_the_middle",
    "frameSize": 400,
    "anchor": {
@@ -2566,9 +2566,9 @@
    },
    "still": {
     "x": 8,
-    "y": 54,
+    "y": 86,
     "w": 266,
-    "h": 252
+    "h": 220
    },
    "cell": {
     "x": 59,
@@ -2599,7 +2599,7 @@
    "name": "Ending, The Land of Letters",
    "key": "ending_the_land_of_letters",
    "kind": "item",
-   "about": "A cheerful messenger on a reed boat piled with papyrus rolls floats by a tiny island bank where two villagers wave more rolls.",
+   "about": "In ancient Egypt, a cheerful messenger in linen on a reed boat piled with papyrus rolls floats by a tiny island bank where two barefoot villagers wave more rolls.",
    "folder": "item/ending_the_land_of_letters",
    "frameSize": 400,
    "anchor": {
@@ -2641,7 +2641,7 @@
    "name": "Ending, The Quiet, Angry River",
    "key": "ending_the_quiet_angry_river",
    "kind": "item",
-   "about": "A small floating island with a shut mud-brick town, a sad guard outside, and a gray cloud over a still river.",
+   "about": "A small floating island with a shut mud-brick Egyptian town, a sad spear guard outside, and a gray cloud over a still river.",
    "folder": "item/ending_the_quiet_angry_river",
    "frameSize": 400,
    "anchor": {
@@ -2683,7 +2683,7 @@
    "name": "Ending, The Two Kings",
    "key": "ending_the_two_kings",
    "kind": "item",
-   "about": "Two kings, one in a white crown and one in a red crown, sit on matching wooden thrones on a little floating island, sharing a loaf of bread.",
+   "about": "Two Egyptian kings, one in Narmer's tall white crown and one in his red crown, sit on low wooden thrones on a little floating island, sharing a loaf of bread.",
    "folder": "item/ending_the_two_kings",
    "frameSize": 400,
    "anchor": {
@@ -2692,9 +2692,9 @@
    },
    "still": {
     "x": 10,
-    "y": 65,
+    "y": 22,
     "w": 270,
-    "h": 239
+    "h": 282
    },
    "cell": {
     "x": 55,
