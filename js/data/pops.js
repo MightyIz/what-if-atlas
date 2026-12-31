@@ -73,6 +73,33 @@ export const BOMBS = {
   tallest: { game: 'nile20', kind: 'wow', title: 'The champion', art: ['pyramid', 'star'], facts: ['pyramid'], say: {
     6: 'For more than 3,700 years, nobody in the world built anything taller!',
     8: 'The Great Pyramid was the tallest thing people had ever built, and it held that record for more than 3,700 years!' } },
+
+  // --- Chapter 2: The Two Lands ---
+  tags: { game: 'lands2', kind: 'wow', title: 'Tiny first words', art: ['ivory', 'tag'], facts: ['ivorytags'], say: {
+    6: 'The oldest writing in Egypt is on tiny tags, about as old as our story!',
+    8: 'The oldest Egyptian writing we know was on little ivory tags in a tomb. They are more than 5,000 years old!',
+    10: 'The oldest Egyptian writing we know was found in a tomb at Abydos, on little ivory tags. They are more than 5,000 years old, even older than King Narmer!',
+    12: 'The oldest Egyptian writing we know was found in 1988 in a tomb at Abydos. It is on little ivory tags, from about 3320 to 3150 BCE. So the first writing we have is not a story or a poem. It is labels!' } },
+  strips: { game: 'lands2', kind: 'how', title: 'Paper from a plant', art: ['papyrus', 'crossed'], facts: ['layers', 'fibers'], say: {
+    6: 'Papyrus is a plant! Thin strips, crossed and pressed, made a sheet.',
+    8: 'A sheet of papyrus is two layers of plant strips. One goes up and down, and the other goes side to side.',
+    10: 'A sheet of papyrus is two layers of plant strips, one up and down, and one side to side. They were pressed together wet. Most experts think that no glue was needed!' } },
+  turtles: { game: 'lands2', kind: 'wow', title: 'Turtle makeup', art: ['palette', 'ochre'], facts: ['turtle'], say: {
+    6: 'Egyptians mixed eye paint on flat stones. Many looked like turtles!',
+    8: 'Egyptians ground up eye paint on flat stones called palettes. Many of them were shaped like turtles from the Nile!' } },
+  catfish: { game: 'lands2', kind: 'wow', title: 'King Catfish', art: ['fish', 'chisel'], facts: ['narmername'], say: {
+    6: 'The king wrote his name with a catfish!',
+    8: 'The first picture in King Narmer’s name is a catfish. Some experts think his name means something like “raging catfish”!',
+    10: 'Narmer’s name starts with a catfish. Experts cannot agree on what it means, but some of them read it as “fierce catfish” or “raging catfish”.' } },
+  twocrowns: { game: 'lands2', kind: 'how', title: 'A crown inside a crown', art: ['whitecrown', 'redcrown', 'crowns'], facts: ['crowns'], say: {
+    6: 'White crown for the south. Red crown for the north. One king, two crowns!',
+    8: 'The south had a white crown, and the north had a red one. Narmer is the first king shown wearing each of them.',
+    10: 'The south had a tall white crown, and the north had a red one. On his palette, Narmer wears the white crown on one side and the red one on the other. A picture can say “I rule both” without one word.' } },
+  howjoined: { game: 'lands2', kind: 'dig', title: 'Did Narmer fight?', art: ['palette', 'question'], facts: ['unite', 'narmerpalette'], say: {
+    6: 'Sometimes kings used soldiers, and people got hurt. Nobody knows how much.',
+    8: 'Did Narmer win Egypt by fighting? His palette shows a battle, but experts still argue. Egypt may have joined up slowly, over many years.',
+    10: 'Did Narmer win Egypt by fighting? His palette shows him with beaten enemies. But some experts think Egypt joined up slowly, through trade. No clear proof of one big war has been found.',
+    12: 'Did Narmer win Egypt by fighting? His palette shows him about to strike an enemy. But who paid for that palette? Diggers have found no clear proof of a conquest, and many experts now see a slow change that began in the south. Others still describe raids and war. It is an open question.' } },
 };
 
 /** art: [the picture for Then, the picture for Now]. link: led = it led to today, still = it still happens, like = it is alike. */
@@ -108,4 +135,16 @@ export const BIG = {
     now: { 6: 'Fifteen countries share one space station!', 8: 'Fifteen countries share a space station. It went up in pieces, on 42 flights, and people live in it.' },
     why: { 6: 'Teams can do giant things.', 8: 'This is a lot like your pyramid. Giant jobs need a plan, many helpers, and food for all of them.', 12: 'This is a lot like your pyramid. Giant jobs need a plan, many helpers, and food for all of them. One big difference: the builders of the pyramid had to come, and astronauts choose to.' },
     you: { 6: 'What would you build with 100 friends?', 8: 'What would you build, if thousands of people would help you?' } },
+
+  // --- Chapter 2: The Two Lands ---
+  letters: { game: 'lands2', title: 'Our letters', art: ['ox', 'lettera'], facts: ['alphabet'],
+    then: { 6: 'You wrote your name with pictures.', 8: 'You wrote your name with pictures.', 10: 'You wrote your name with pictures that stand for something.' },
+    now: { 6: 'We use letters. The letter A was once an ox’s head!', 8: 'You write it with letters. The letter A began as a drawing of an ox’s head!' },
+    why: { 6: 'People used pictures for sounds. That idea grew into our letters.', 8: 'About 4,000 years ago, people at a mine in Sinai used pictures for sounds. That idea spread until it reached us.', 10: 'About 4,000 years ago, people at a mine in Sinai saw Egyptian signs, and used pictures to stand for sounds. A few signs were enough to write anything. That idea spread from people to people until it reached us.' },
+    you: { 6: 'What picture would you draw for the first sound in your name?', 8: 'What picture would you choose for the first sound in your name?' } },
+  flags: { game: 'lands2', title: 'Two into one', art: ['crowns', 'flag'], facts: ['crowns', 'unionflag'],
+    then: { 6: 'Two crowns for two lands.', 8: 'Two lands, two crowns, and one king who wore them both.' },
+    now: { 6: 'The flag of the United Kingdom is three crosses in one!', 8: 'The flag of the United Kingdom is three crosses put together, for England, Scotland and Ireland.' },
+    why: { 6: 'This is alike. A sign can show that everyone belongs.', 8: 'This is a lot like the two crowns. A shared sign shows that everyone is still in it.', 10: 'This is a lot like the two crowns. When people join up, they often want a sign that shows everyone is still in it. But people may not all agree on what it should show.' },
+    you: { 6: 'What would you draw on a flag for your family and friends?', 8: 'If your family and a friend’s family made one flag, what would be on it?' } },
 };

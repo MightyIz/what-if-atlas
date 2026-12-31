@@ -7,6 +7,8 @@ import { endingPicture } from './art/endings.js';
 import { potPicture } from './art/potpaint.js';
 import { songButton } from './art/music.js';
 import { ENDINGS } from './data/nile1.js';
+import { ENDINGS as ENDINGS2 } from './data/lands2.js';
+import { landsEnding, palettePicture } from './art/lands2.js';
 import { progress, rich } from './core/words.js';
 import { collection } from './core/pops.js';
 import * as store from './core/store.js';
@@ -18,9 +20,12 @@ const plain = (text, onclick) => h('button', { class: 'plain', type: 'button', o
 /** The pages of the book that can be played, in order. js/main.js starts them. */
 const PAGES = [
   { id: 'nile1', icon: 'hut', name: 'The River', about: 'Chapter 1. Start a village by the Nile.' },
+  { id: 'lands2', icon: 'crowns', name: 'The Two Lands', about: 'Chapter 2. Sail the Nile, and win four towns for the king.' },
   { id: 'nile20', icon: 'pyramid', name: '20 Years on the Nile', about: 'Run Egypt and build the Great Pyramid.', solo: true },
 ];
-const ALL = Object.keys(ENDINGS), found = p => p.endings?.length || 0;
+/** The endings to collect in each chapter. `key` is where a player's found ones are saved. */
+const SHELVES = [{ name: 'The River', all: ENDINGS, key: 'endings', draw: endingPicture }, { name: 'The Two Lands', all: ENDINGS2, key: 'endings2', draw: landsEnding }];
+const found = p => SHELVES.reduce((n, b) => n + (p[b.key]?.length || 0), 0), TOTAL = SHELVES.reduce((n, b) => n + Object.keys(b.all).length, 0);
 
 export function title({ onOpen }) {
   put('title', h('div', { class: 'cover' },
@@ -41,7 +46,7 @@ export function who({ onPlay, onNew, onJournal, onWords }) {
         big(busy ? 'Keep playing' : chosen.length > 1 && !alone ? 'Play together' : 'Play', () => onPlay([...chosen], false, page.id), { disabled: alone }),
         busy && !alone ? plain('Start over', e => { if (e.target.dataset.sure) onPlay([...chosen], true, page.id); else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this game'; } }) : null);
     })),
-      ...(chosen.length === 1 ? [plain('My journal' + (found(store.player(chosen[0])) ? ` (${found(store.player(chosen[0]))} of ${ALL.length} endings)` : ''), () => onJournal(chosen[0])), plain(`My encyclopedia (${progress(chosen[0])} pages)`, () => onWords(chosen[0]))] : []));
+      ...(chosen.length === 1 ? [plain('My journal' + (found(store.player(chosen[0])) ? ` (${found(store.player(chosen[0]))} of ${TOTAL} endings)` : ''), () => onJournal(chosen[0])), plain(`My encyclopedia (${progress(chosen[0])} pages)`, () => onWords(chosen[0]))] : []));
   };
   const grid = h('div', { class: 'people' }, all.map(p => h('button', { type: 'button', 'data-player': p.id, onclick: () => {
     const i = chosen.indexOf(p.id);
@@ -74,17 +79,17 @@ export function newPlayer({ onDone, onBack }) {
     }), plain('Back', onBack)), h('p', { class: 'small' }, 'Names and journals stay on this device.'));
 }
 
-/** Every ending of the chapter: the ones this player has found, and a clue for each of the others. */
-const endings = p => h('section', { class: 'page endings' }, h('h2', {}, 'Endings to find'), h('small', {}, `The Nile: The River. Found: ${found(p)} of ${ALL.length}`),
-  h('div', { class: 'shelf' }, [...ALL].sort((a, b) => !!p.endings?.includes(b) - !!p.endings?.includes(a)).map(id => {
-    const e = ENDINGS[id], got = !!p.endings?.includes(id);
-    return h('article', { 'data-ending': id, class: got ? 'got' : '' }, endingPicture(id, { found: got }), h('h3', {}, got ? e.name : 'Not found yet'), h('p', {}, rich(got ? 'Real Egypt: ' + e.real : e.clue)));
+/** Every ending of one chapter: the ones this player has found, and a clue for each of the others. */
+const endings = (p, { name, all, key, draw }) => h('section', { class: 'page endings' }, h('h2', {}, 'Endings to find'), h('small', {}, `The Nile: ${name}. Found: ${p[key]?.length || 0} of ${Object.keys(all).length}`),
+  h('div', { class: 'shelf' }, Object.keys(all).sort((a, b) => !!p[key]?.includes(b) - !!p[key]?.includes(a)).map(id => {
+    const e = all[id], got = !!p[key]?.includes(id);
+    return h('article', { 'data-ending': id, class: got ? 'got' : '' }, draw(id, { found: got }), h('h3', {}, got ? e.name : 'Not found yet'), h('p', {}, rich(got ? 'Real Egypt: ' + e.real : e.clue)));
   })));
 
 export function journal(id, { onBack }) {
   const p = store.player(id), pages = p.journal || [];
-  put('leaf book', h('h1', {}, `${p.name}’s journal`), endings(p),
-    pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.crew && h('div', { class: 'mypot' }, potPicture({ shape: 'block', marks: e.crew.marks }, { label: 'My crew’s mark' }), h('b', {}, e.crew.name)), (e.pot || e.song) && h('div', { class: 'mypot' }, e.pot && potPicture(e.pot, { label: 'My pot' }), e.song && songButton(e.song)), e.picture && icon(e.picture, e.picture),
+  put('leaf book', h('h1', {}, `${p.name}’s journal`), SHELVES.map(b => endings(p, b)),
+    pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.crew && h('div', { class: 'mypot' }, potPicture({ shape: 'block', marks: e.crew.marks }, { label: 'My crew’s mark' }), h('b', {}, e.crew.name)), e.stone && h('div', { class: 'mypot' }, palettePicture(e.stone, { label: 'My palette' })), (e.pot || e.song) && h('div', { class: 'mypot' }, e.pot && potPicture(e.pot, { label: 'My pot' }), e.song && songButton(e.song)), e.picture && icon(e.picture, e.picture),
       e.word && h('p', {}, `My village was ${e.word}.`), e.changed && h('p', {}, e.changed), e.why && h('p', {}, e.why), e.text && h('p', {}, e.text),
       h('small', {}, e.line || `${ENDINGS[e.ending] ? `Ending: ${ENDINGS[e.ending].name}. ` : ''}We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
     collection(p),

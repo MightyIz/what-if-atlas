@@ -264,12 +264,12 @@ const problems = [];
       await page.locator('.crowd').waitFor(); await look('end'); if (!/What if/.test(await words())) bad('no clue for another ending'); await big();
       await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click();
       if (await page.getByText('Keep playing').count()) bad('a finished game was not cleared');
-      await page.getByText('My journal (1 of 8 endings)').click(); await page.locator('.book .page').first().waitFor(); await look('book');
+      await page.getByText('My journal (1 of 14 endings)').click(); await page.locator('.book .page').first().waitFor(); await look('book');
       if (t.levels[0] > 6 && !(await page.locator('.book .page:not(.endings):not(.found)').first().innerText()).includes('We tested <b>this</b> & it worked.')) bad('the journal lost what was typed');
-      if (await page.locator('.shelf .got').count() !== 1 || await page.locator('.shelf article').count() !== 8 || await page.locator('.shelf .got').getAttribute('data-ending') !== earned) bad('the journal does not show the ending that was found');
+      if (await page.locator('.shelf .got').count() !== 1 || await page.locator('.shelf article').count() !== 14 || await page.locator('.shelf .got').getAttribute('data-ending') !== earned) bad('the journal does not show the ending that was found');
       if (await page.locator('.found [data-pop]').count() !== 8) bad('the journal did not keep the Fact Bombs and Big Pictures');
       await page.locator('.found summary').first().click(); await look('collection');
-      if (SHOTS) await page.locator('.endings').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
+      if (SHOTS) await page.locator('.endings').first().screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
       if (await page.locator('.book .mypot [data-paint] path').count() !== 3 || await page.locator('.book .mypot .listen').count() !== 1) bad('the journal lost the pot or the song');
       if (await page.locator('.book .page:not(.endings):not(.found) b').count()) bad('journal text was treated as HTML');
       // Play again: the floods are different, and the Sage says so

@@ -2,7 +2,7 @@
  * TAG: STYLE
  * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP, 7B FULL-SCREEN MAP,
  * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 9B THE ARTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE,
- * 13B ENDINGS, 13E THE BOUNCY FINGER, 14 PAGES OF THE BOOK, 15 20 YEARS ON THE NILE */
+ * 13B ENDINGS, 13E THE BOUNCY FINGER, 14 PAGES OF THE BOOK, 15 20 YEARS ON THE NILE, 16 THE TWO LANDS */
 
 /* ---- 1 BASICS ---- */
 :root { color-scheme: light; --ink: #1b1b1b; --river: #17588c; --deep: #0f3f66; --page: #fff8e3; --wheat: #ffc93c; --clay: #d8483e; --leaf: #7cc04b; --line: 4px solid var(--ink); --round: 18px; }
@@ -590,3 +590,66 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .stops .icon { width: 32px; height: 32px; }
 @media (max-width: 599px) { .goal { gap: 3px; padding: 1px 8px 1px 3px; } .goal .icon { width: 24px; height: 24px; } .goal b { font-size: 13px; } .goal small { font-size: 11px; } .finish small { font-size: 13px; } }
 @media (min-width: 960px) and (orientation: landscape) { .play:not(.full) .panel[data-pop] { max-width: none; border: 0; } .panel[data-pop] .talk { align-items: center; } }
+
+/* ---- 16 THE TWO LANDS (js/chapter/lands2.js) ---- */
+.hearts { display: inline-flex; gap: 2px; vertical-align: middle; }
+.hearts .icon { width: 18px; height: 18px; }
+.sheet .chip .hearts { display: flex; justify-content: center; }
+.sheet .chip:has(.hearts) { padding-block: 2px 4px; line-height: 1.1; }
+.sheet .chip.in { background: var(--leaf); }
+.sheet .chip[aria-pressed=true].in { background: var(--wheat); }
+.state { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.state .icon { width: 26px; height: 26px; }
+.goods { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+.goods > b { width: 56px; }
+.goods > span { display: inline-flex; align-items: center; gap: 6px; }
+.goods .icon, .cargo .icon { width: 34px; height: 34px; }
+.cargo { display: flex; align-items: center; gap: 10px; margin: 0; }
+.crownstand .icon { width: min(30vw, 190px); height: min(30vw, 190px); }
+.homes { height: min(24vh, 200px) !important; margin-top: -10px; }
+.packing { display: grid; gap: 10px; max-width: 760px; }
+.wishes { list-style: none; margin: 0; padding: 4px 12px; background: var(--page); border: var(--line); border-radius: var(--round); }
+.wishes li { display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 2px solid #e6d9b2; }
+.wishes li:last-child { border: 0; }
+.wishes li > b { flex: 1; line-height: 1.1; }
+.wishes li.in > b::after { content: ' ✓'; color: #2c7a1c; }
+.want { display: flex; align-items: center; justify-content: flex-end; gap: 5px; min-width: 128px; }
+.want small { margin-right: auto; }
+.want .icon { width: 30px; height: 30px; }
+.owed { border-radius: 9px; background: var(--wheat); box-shadow: 0 0 0 2px var(--clay); }
+.hold { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; }
+.ship { width: 110px; height: 96px; flex: none; }
+.slots { display: flex; gap: 8px; }
+.slot { width: 64px; height: 64px; padding: 6px; display: grid; place-items: center; border: 3px dashed #9a8a5c; border-radius: 14px; background: #f1e6c4; }
+button.slot { border: 3px solid var(--ink); background: #fff; }
+.shut-slot { border-style: solid; border-color: var(--ink); background: #d9cfae; }
+.shelf-goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 7px; margin-bottom: 12px; }
+.shelf-goods button { display: grid; justify-items: center; gap: 1px; min-height: 84px; padding: 5px 3px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; line-height: 1.15; }
+.shelf-goods button:disabled { opacity: .45; }
+.shelf-goods .wanted { background: #ffe9ec; }
+.shelf-goods .icon { width: 38px; height: 38px; }
+.shelf-goods b { font-size: 14px; }
+.shelf-goods small { font-size: 13px; }
+.shelf-goods ~ .withback, .shelf-goods ~ .big { position: sticky; bottom: 0; z-index: 1; }
+.shelf-goods ~ .withback { padding: 6px 0 8px; background: var(--page); }
+.town-view .when { display: flex; align-items: center; gap: 8px; right: auto; left: 14px; }
+.town-view .when .icon { width: 24px; height: 24px; }
+.gossip { display: flex; justify-content: center; align-items: flex-end; gap: 8px; max-width: 760px; min-height: 230px; }
+.gossiper { flex: 1; max-width: 230px; text-align: center; }
+.gossiper .person { height: min(24dvh, 210px); }
+.king { display: grid !important; place-items: end center; }
+.king .icon { width: 70%; height: 70%; }
+.sandy { background: #efc57a; isolation: isolate; }
+.gossiper p { margin: 0; padding: 8px 6px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.25; }
+.gossiper b { display: block; }
+.tug { display: block; width: 100%; max-height: 34dvh; overflow: visible; }
+.tug .whole, .strip { transform-box: fill-box; transform-origin: center; }
+.strip { transition: transform .4s ease-out; }
+.pulls { display: grid; gap: 7px; padding: 4px 6px 2px; }
+.pull { min-height: 48px; padding: 4px; border: 3px solid var(--ink); border-radius: 14px; background: var(--wheat); font-weight: 700; line-height: 1.15; }
+.pull:disabled { background: #e6dcc0; color: #6b6456; }
+.paints.many { flex-wrap: wrap; max-width: 420px; margin-inline: auto; }
+.sign { display: block; width: min(86%, 380px); margin: 0 auto; }
+.signname { min-height: 1.4em; margin: 8px 0 0; color: #fff; text-align: center; font: 800 28px/1.3 Grandstander, sans-serif; }
+.cut * { fill: none; stroke: #26322f; stroke-width: 4; }
+@media (max-height: 700px) { .ship { height: 64px; width: 74px; } .slot { width: 54px; height: 54px; } .wishes li { min-height: 34px; } .shelf-goods button { min-height: 72px; } .shelf-goods .icon { width: 30px; height: 30px; } }
