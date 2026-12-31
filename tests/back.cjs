@@ -61,7 +61,7 @@ const RUNS = [
     };
     const lesson = async () => {
       const tap = q => page.locator(q).last().click({ force: true }), told = r => page.waitForFunction(r => new RegExp(r).test(document.querySelector('.words').textContent), r), at = async id => { const b = await page.locator(`[data-place="${id}"] rect`).first().boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
-      await big(); await told('Tap Memphis'); await page.locator('[data-place=memphis] rect').first().click(); await told('Tap Bakery'); await tap('[data-make=bakery]'); await told('Tap Brewery'); await tap('[data-make=brewery]'); await told('4 builders');
+      await told('goal'); await big(); await told('Egypt'); await big(); await told('Tap Memphis'); await page.locator('[data-place=memphis] rect').first().click(); await told('Tap Bakery'); await tap('[data-make=bakery]'); await told('Tap Brewery'); await tap('[data-make=brewery]'); await told('4 builders');
       for (let i = 0; i < 4; i++) await page.locator('.step').nth(1).click({ force: true });
       await told('Tap Done'); await tap('.town .big'); await told('Abydos');
       const cdp = await ctx.newCDPSession(page), p = await at('abydos'), q = await at('memphis'), send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{ x, y }] : [] });

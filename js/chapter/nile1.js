@@ -18,6 +18,7 @@ import * as T from '../data/nile1.js';
 import { potPicture, paintPot } from '../art/potpaint.js';
 import { newSong, songBoard, songButton, stopSong } from '../art/music.js';
 import { endingPicture } from '../art/endings.js';
+import { bigPicture, bomb } from '../core/pops.js';
 import { endingOf, pickFloods } from './endings.js';
 
 export const RULES = {
@@ -91,6 +92,7 @@ async function river(s) {
   await s.next();
   await s.tell(T.RIVER.after, 'face-talk');
   await s.ask(T.QUESTIONS.river);
+  await bomb(s, 'longwalk');
 }
 
 // --- 2. WHERE TO SETTLE --------------------------------------------------------------------
@@ -172,6 +174,7 @@ async function home(s) {
   openMap(s, map);
   await placeHuts(s, map, g.families, { words: T.PLACE.start, done: 'This is our village' });
   g.homeFirst = [...new Set(homes(g))];
+  await bomb(s, 'greensahara');
 }
 
 // --- 4. THE FLOOD SOIL EXPERIMENT ----------------------------------------------------------------
@@ -212,6 +215,7 @@ async function soil(s) {
   s.show(lab('think'));
   await s.ask(T.QUESTIONS.soil);
   s.host();
+  await bomb(s, 'mountainmud');
 }
 
 /** The food basket. Nobody can finish while a family is hungry and there is still food. */
@@ -376,6 +380,7 @@ const year = n => async s => {
 // --- THE ARTS: every player makes a pot, and one player makes the song for the harvest party --------------------
 async function clay(s) {
   const g = s.g, turn = g.turn, pots = {};
+  await bigPicture(s, 'riverhomes');
   for (const [i, id] of g.players.entries()) {
     g.turn = i;                                                // everyone gets a go. The turns carry on from before afterward
     await s.pass(s.p, T.JOBS.pot);
@@ -409,6 +414,7 @@ async function clay(s) {
 
 async function party(s) {
   const crowd = () => h('div', { class: 'crowd' }, picture('farmer_woman', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('farmer_man', 'cheer', 'person'));
+  await bigPicture(s, 'dam');
   s.show(crowd());
   await s.tell(T.SONG.intro, 'face-happy', 'Make a song');
   s.say(T.SONG.make, 'face-talk');
@@ -421,11 +427,13 @@ async function party(s) {
   await s.tell(T.SONG.done, 'face-happy');
   await s.tell(T.SONG.real, 'face-talk');
   await s.ask(T.QUESTIONS.song);
+  await bomb(s, 'hippoclap');
 }
 
 // --- THE BIG IDEA: one change to history, by vote in a group ---------------------------------------------
 async function idea(s) {
   const g = giveTiles(s.g), v = valley({ lake: g.site === 'faiyum' }), map = board(g.site, s.p.who), all = g.players.map(player);
+  await bigPicture(s, 'seedvault');
   v.homes(homes(g));
   s.show(h('div', { class: 'scene' }, v.el, stats(g)));
   await s.tell(T.IDEA.intro, 'face-talk', all.length > 1 ? 'Let’s vote' : 'See the ideas');
@@ -459,6 +467,7 @@ async function idea(s) {
   openMap(s, map);
   if (win === 'move') await placeHuts(s, map, low, { words: T.PLACE.move, where: 'high', done: 'We have moved' });
   await s.tell({ 6: 'You did it! You changed history!', 8: `Your village ${options.find(o => o.id === win).did}. You just changed history!` }, 'face-happy');
+  await bomb(s, 'nilometer');
 }
 
 // --- THE ENDING: what the village became. It goes in every player's journal -----------------------------------

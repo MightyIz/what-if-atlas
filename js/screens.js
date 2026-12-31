@@ -8,6 +8,7 @@ import { potPicture } from './art/potpaint.js';
 import { songButton } from './art/music.js';
 import { ENDINGS } from './data/nile1.js';
 import { progress, rich } from './core/words.js';
+import { collection } from './core/pops.js';
 import * as store from './core/store.js';
 
 const put = (cls, ...els) => { $('app').className = cls; $('app').replaceChildren(...els.flat().filter(Boolean)); scrollTo(0, 0); };
@@ -86,6 +87,7 @@ export function journal(id, { onBack }) {
     pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), (e.pot || e.song) && h('div', { class: 'mypot' }, e.pot && potPicture(e.pot, { label: 'My pot' }), e.song && songButton(e.song)), e.picture && icon(e.picture, e.picture),
       e.word && h('p', {}, `My village was ${e.word}.`), e.changed && h('p', {}, e.changed), e.why && h('p', {}, e.why), e.text && h('p', {}, e.text),
       h('small', {}, e.line || `${ENDINGS[e.ending] ? `Ending: ${ENDINGS[e.ending].name}. ` : ''}We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
+    collection(p),
     h('div', { class: 'go' }, big('Back', onBack), plain('Remove this player', e => {
       if (e.target.dataset.sure) { store.removePlayer(id); onBack(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase this player and journal'; }
     })));

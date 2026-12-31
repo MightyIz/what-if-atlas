@@ -3,6 +3,18 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0027", "date": "2026-12-31", "notes": [
+    "20 Years on the Nile has a pyramid screen. It shows the pyramid at its real size: stand beside one block, zoom out to the builders, then to the whole pyramid. Pinch and drag to look around.",
+    "The pyramid screen opens after the first stones, at halfway and at the end. You can also open it from the pyramid on the map, or from the report each year.",
+    "The map in 20 Years on the Nile always shows your next goal. Tap it to see all six.",
+    "Each new thing, such as granite, boats or store rooms, gets a short lesson the first time it matters. Level 12 gets these too.",
+    "The Finish button says how many stones you will add and whether everyone will eat, before you tap it.",
+    "The Sage warns you to get granite before the pyramid stops halfway. The yearly report shows how many stones a year you need to finish.",
+    "Fact Bombs! Surprising facts burst in while you play, 14 in all: some are fun, some tell how things work, and some dig deeper.",
+    "The Big Picture shows how something long ago fits into the world today. There are 6, and each ends with a question about your own life.",
+    "Both games have Fact Bombs and Big Pictures, and the journal keeps every one you find.",
+    "The encyclopedia has 4 new pages: Cleopatra, Sahara, mammoth and nilometer.",
+  ] },
   { "v": "v01.0026", "date": "2026-12-31", "notes": [
     "Two endings in chapter 1 have redrawn pictures. The farmer in Village of Green Fields now has a white linen kilt and a wooden hoe, and the families in Big River Town wear plain linen, with no hats.",
   ] },
