@@ -53,7 +53,7 @@ function whereNow() {
   const facts = {
     Screen: g ? PAGES[was.page].name : app.classList.contains('title') ? 'Title' : clean(text('h1')) || 'Opening',
     Box: box, Step: g && [text('.when'), `step ${g.step + 1} of ${PAGES[was.page].STEPS.length}`].filter(Boolean).join(', '),
-    Version: VERSION, Card: g && clean(text('.panel .head h2')), 'The Sage says': g && clean(text('.words')), 'Buttons showing': g && clean([...app.querySelectorAll('.acts button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/\s+/g, ' ')).join(' | ')),
+    Version: VERSION, Card: g && clean(text('.panel .head h2')), [document.querySelector('.sage.scientist') ? 'The scientist says' : 'The Sage says']: g && clean(text('.words')), 'Buttons showing': g && clean([...app.querySelectorAll('.acts button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/\s+/g, ' ')).join(' | ')),
     Level: g && String(store.player(g.players[g.turn % g.players.length])?.level), Players: g && String(g.players.length), 'Window size': `${innerWidth} by ${innerHeight}`,
   };
   return Object.fromEntries(Object.entries(facts).filter(([, v]) => v));

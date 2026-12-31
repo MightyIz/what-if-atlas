@@ -3,6 +3,13 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0023 (2026-12-31)
+
+- A scientist pops up for the science parts, with a box of science tools. The art is new, from Iz's cartoon studio.
+- In chapter 1, the scientist runs the soil test: the guess, the watering, what happened and why, the project to try at home, and the question at the end.
+- In 20 Years on the Nile, the scientist comes to Memphis for the damp sand test.
+- The scientist talks from the round spot by the words, on a gold background. The Sage comes back when the science part is over.
+
 ## v01.0022 (2026-12-30)
 
 - Your Egypt is now a list of cards, one for each topic, in both games. Tap a card and it flips over to Real Egypt, with a picture of an Egyptian family.

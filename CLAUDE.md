@@ -37,7 +37,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - The side view of the river rising and falling fills the screen above the Sage, and the water has a long way to move. (2026-12-30)
 - Dates can be tapped, and open a timeline that shows how many years ago something happened. The game writes BCE, not BC. Text that goes through `rich()` gets this by itself. (2026-12-30)
 - Your Egypt is a list of cards, one for each topic. Flipping a card shows Real Egypt with a picture of an Egyptian family. The players' own characters stand at the top. Keep the links to sources. (2026-12-30)
-- A scientist character pops up for the science parts, once Iz's studio art arrives. (2026-12-30)
+- A scientist character pops up for the science parts, in place of the Sage: `s.host('scientist')` and `lab()`. (2026-12-30)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 
 ## Working on the code

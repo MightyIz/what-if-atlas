@@ -78,6 +78,12 @@ export const PLACE = {
 
 // --- 4. THE FLOOD SOIL EXPERIMENT -------------------------------------------------------
 export const SOIL = {
+  /** The scientist pops up. */
+  meet: {
+    6: 'Hi! I’m a scientist. I love to ask questions and test them. Let’s test some soil!',
+    8: 'Hello! I’m a scientist. When I wonder about something, I test it. Today I wonder which soil grows the best wheat. Will you help me?',
+    10: 'Hello! I’m a scientist. I don’t just guess, I test. Which soil grows the best wheat? Help me run an experiment.',
+  },
   intro: {
     6: 'Let’s be scientists! I have two pots. One has desert sand. One has mud from the flood. Which one will grow the best wheat? Take a guess!',
     8: 'Before you plant, let’s test the soil. One pot has desert sand and one has flood mud. Which will grow the best wheat? A scientist’s guess is called a prediction.',

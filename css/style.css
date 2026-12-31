@@ -97,6 +97,7 @@ main { flex: 1; width: 100%; }
 /* He flashes gold and blinks each time he starts to talk. With less motion asked for, the gold ring shows without moving */
 .sage.talking { box-shadow: 0 0 0 5px var(--wheat); animation: look-here .6s ease-in-out 8; }
 @keyframes look-here { 0%, 100% { box-shadow: 0 0 0 0 var(--wheat); } 45% { box-shadow: 0 0 0 9px var(--wheat); background: #fff3b0; transform: scale(1.09); } }
+.sage.scientist { background: #ffe08a; }
 .sage.talking [data-part=blink] { animation: blink .6s step-end 8; }
 .sage [data-part=blink] { display: inline !important; opacity: 0; }
 @keyframes blink { 25% { opacity: 1; } 60% { opacity: 0; } }
@@ -249,6 +250,11 @@ main { flex: 1; width: 100%; }
 .pot { display: block; width: 100%; max-height: 42dvh; }
 .pour, .drip { animation: fall .45s linear infinite; }
 @keyframes fall { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
+
+/* The scientist and the science kit (lab in js/art/people.js) */
+.lab { display: flex; align-items: flex-end; justify-content: center; gap: 4px; max-width: 620px; }
+.lab .whole { height: min(46dvh, 460px); width: auto; flex: 0 1 auto; min-width: 0; }
+.lab .kit { height: min(21dvh, 210px); width: auto; flex: 0 1 auto; min-width: 0; margin-bottom: 1dvh; }
 
 /* ---- 10 TIMELINES ---- */
 .show:has(.times), .show:has(.page) { align-items: flex-start; }

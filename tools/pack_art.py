@@ -17,7 +17,7 @@ from PIL import Image
 
 src, out = Path(sys.argv[1]), Path(__file__).resolve().parent.parent / 'assets' / 'studio'
 SKIP, PAD = {'build', 'hit', 'destroyed'}, 3
-SIZES = [('pyramid_', 400), ('nile_town_', 256), ('nile_boat_', 320), ('bakery', 256), ('brewery', 256), ('granite_quarry', 256), ('grain_basket', 160), ('bread', 160), ('beer_jar', 160), ('granite_block', 160), ('limestone_block', 160)]
+SIZES = [('pyramid_', 400), ('nile_town_', 256), ('nile_boat_', 320), ('bakery', 256), ('brewery', 256), ('granite_quarry', 256), ('grain_basket', 160), ('science_kit', 256), ('bread', 160), ('beer_jar', 160), ('granite_block', 160), ('limestone_block', 160)]
 def size_of(g):
     return next((s for k, s in SIZES if g['key'].startswith(k)), 320 if g['kind'] == 'character' else g['frameSize'])
 manifest = json.loads((src / 'manifest.json').read_text())
@@ -32,7 +32,7 @@ for g in manifest['graphics']:
         if a['key'] in SKIP: continue
         boxes = [atlas[f"{a['key']}_{i}"]['frame'] for i in range(a['frames'])]
         rows.append([sheet.crop((b['x'], b['y'], b['x'] + F, b['y'] + F)).resize((size, size), Image.LANCZOS) if size != F else sheet.crop((b['x'], b['y'], b['x'] + F, b['y'] + F)) for b in boxes])
-    edges = [f.getbbox() for r in rows for f in r]
+    edges = [b for r in rows for f in r if (b := f.getbbox())]          # the scientist's pop starts from an empty picture
     still = rows[0][0].getbbox()
     x0, y0 = (max(0, min(e[i] for e in edges) - PAD) for i in (0, 1))
     x1, y1 = (min(size, max(e[i] for e in edges) + PAD) for i in (2, 3))
