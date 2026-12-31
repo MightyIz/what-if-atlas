@@ -605,7 +605,6 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .goods > span { display: inline-flex; align-items: center; gap: 6px; }
 .goods .icon, .cargo .icon { width: 34px; height: 34px; }
 .cargo { display: flex; align-items: center; gap: 10px; margin: 0; }
-.crownstand .icon { width: min(30vw, 190px); height: min(30vw, 190px); }
 .homes { height: min(24vh, 200px) !important; margin-top: -10px; }
 .packing { display: grid; gap: 10px; max-width: 760px; }
 .wishes { list-style: none; margin: 0; padding: 4px 12px; background: var(--page); border: var(--line); border-radius: var(--round); }
@@ -637,8 +636,6 @@ button.slot { border: 3px solid var(--ink); background: #fff; }
 .gossip { display: flex; justify-content: center; align-items: flex-end; gap: 8px; max-width: 760px; min-height: 230px; }
 .gossiper { flex: 1; max-width: 230px; text-align: center; }
 .gossiper .person { height: min(24dvh, 210px); }
-.king { display: grid !important; place-items: end center; }
-.king .icon { width: 70%; height: 70%; }
 .sandy { background: #efc57a; isolation: isolate; }
 .gossiper p { margin: 0; padding: 8px 6px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.25; }
 .gossiper b { display: block; }

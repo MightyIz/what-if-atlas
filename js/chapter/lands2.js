@@ -6,7 +6,7 @@
 import { h } from '../core/dom.js';
 import { icon } from '../art/icons.js';
 import { lab, person } from '../art/people.js';
-import { isStudio, picture } from '../art/studio.js';
+import { picture } from '../art/studio.js';
 import { potPicture } from '../art/potpaint.js';
 import { carve, landsEnding, hold, mood, nameSign, palettePicture, pic, riverMap, sheet, townView, wishes } from '../art/lands2.js';
 import { flipCards } from '../core/flipcards.js';
@@ -33,7 +33,7 @@ async function hook(s) {
   const all = s.g.players.map(player), pot = all.map(pots).find(Boolean);
   s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, ['nile_family_1', 'nile_family_4'].map(k => picture(k, 'happy', 'person'))), picture('nile_town_large', null, 'person homes')));
   await s.tell(T.HOOK[0], 'face-talk');
-  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, all.map(p => person(p.who, { face: 'face-happy', label: p.name })), h('div', { class: 'crownstand' }, icon('whitecrown', 'The king’s white crown'))), h('h1', {}, 'The Two Lands')));
+  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, all.map(p => person(p.who, { face: 'face-happy', label: p.name })), picture('king_narmer_white_crown', 'point', 'person tallhat')), h('h1', {}, 'The Two Lands')));
   await s.tell(T.HOOK[1], 'face-happy', pot ? 'Next' : 'Let’s go!');
   if (!pot) return;
   s.show(h('div', { class: 'potter' }, potPicture(pot, { name: 'canvas', label: 'Your pot' })));
@@ -152,7 +152,7 @@ async function mixup(s) {
   s.show(row);
   await s.tell(T.MIXUP.intro, 'face-talk', 'Listen');
   for (const [i, [who, name, words]] of T.MIXUP.chain.entries()) {
-    row.append(h('div', { class: 'gossiper' }, isStudio(who) ? picture(who, null, 'person') : h('div', { class: 'person king' }, icon(who)), h('p', {}, h('b', {}, name), `“${words}”`)));
+    row.append(h('div', { class: 'gossiper' }, picture(who, null, 'person'), h('p', {}, h('b', {}, name), `“${words}”`)));
     s.say(`${name} says: “${words}”`, i ? 'face-surprised' : 'face-talk');
     await s.next(i < 2 ? 'Pass it on' : 'Oh no!');
   }
@@ -194,6 +194,7 @@ async function papyrus(s) {
   await s.tell(P.why, 'face-talk');
   s.show(lab('cheer'));
   await s.tell(P.home, 'face-happy');
+  s.show(picture('papyrus_sheet', 'unroll', 'person', false, true));
   await s.tell(P.write, 'face-happy');
   s.g.letters = true; s.host();
 }

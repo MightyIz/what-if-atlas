@@ -3,6 +3,13 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0030 (2026-12-31)
+
+- The new studio art is in The Two Lands. King Narmer is here, in his white crown and in his red crown, and so are the leaders of the southern and northern towns and the soldiers.
+- The town leaders cheer when they like your gift, and frown when a promise is broken or soldiers come.
+- Ivory, ebony, incense, wine, oil, copper, cedar, palettes, papyrus and the two crowns have new pictures, on the boat, on the map cards, in the pops and in the encyclopedia.
+- Each of the six endings of The Two Lands has its own island picture to collect.
+
 ## v01.0029 (2026-12-31)
 
 - 20 Years on the Nile has an arts part. After year 1 you name your pyramid crew and paint its mark on a stone block, with a brush or with shapes such as a star, a sun, a boat and a bird.

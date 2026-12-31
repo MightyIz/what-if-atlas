@@ -77,7 +77,7 @@ export const DID = {
 /** A spoken message that changes on the way. It is made up for the game. */
 export const MIXUP = {
   intro: { 6: 'The king sends you a message. A runner tells a farmer. The farmer tells a fisher. The fisher tells you!', 8: 'The king has a message for you. He tells a runner, who tells a farmer, who tells a fisher, who tells you. Tap to hear what each one says.' },
-  chain: [['whitecrown', 'The king', 'Bring me ten good boats!'], ['farmer_man', 'The farmer', 'Bring me ten wood coats!'], ['fisher', 'The fisher', 'Sing to me, hen and goats!']],
+  chain: [['king_narmer_white_crown', 'The king', 'Bring me ten good boats!'], ['farmer_man', 'The farmer', 'Bring me ten wood coats!'], ['fisher', 'The fisher', 'Sing to me, hen and goats!']],
   after: { 6: 'Uh-oh! The king wanted ten good boats. He got hens and goats!', 8: 'Oh no! The king wanted ten good boats, and now there are goats singing in his garden. There must be a better way to send a message.' },
 };
 

@@ -89,7 +89,7 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
 - **Change the practice year:** `LEARN` (one step at a time) and `HOWTO` (the ? card) in `js/data/nile20.js`. The steps run in `plan` in `js/chapter/nile20.js`.
-- **Bring in the studio art for The Two Lands:** pack it as in “Art from the studio”, then name each graphic in `STUDIO`, `LEADERS` and `SCENES` in `js/art/lands2.js`. Until then, the simple pictures in `js/art/icons.js` stand in.
+- **Change a picture in The Two Lands:** `FROM_STUDIO` in `js/art/icons.js` says which studio graphic a short name such as `wine` or `crowns` shows, everywhere in the game. The boats are in `STUDIO`, the endings in `SCENES` and the leaders in `townView`, all in `js/art/lands2.js`.
 - **Endings of chapter 2** are saved in a player's `endings2`, and chapter 1's in `endings`. Both shelves are listed in `SHELVES` in `js/screens.js`.
 - **Add a Fact Bomb or a Big Picture:** the rules for writing them are in `docs/STORY_GUIDE.md`. Put the fact and its source in `js/data/facts.js` and the words in `js/data/pops.js`. In chapter 1, call `bomb(s, id)` or `bigPicture(s, id)` in `js/chapter/nile1.js`. In 20 Years on the Nile, add a line to `POPS` in `js/chapter/nile20.js` that says when it fits.
 - **Change the goals or lessons in 20 Years on the Nile:** `GOALS` and `LESSONS` in `js/data/nile20.js`. `goals` in `js/chapter/rules20.js` counts them.

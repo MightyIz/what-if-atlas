@@ -1222,6 +1222,96 @@
    ]
   },
   {
+   "name": "King Narmer, red crown",
+   "key": "king_narmer_red_crown",
+   "kind": "character",
+   "about": "King Narmer in the tall red crown of the north, with a thin curl, a short beard, a white kilt and a bull's tail on his belt, walking barefoot to the right.",
+   "folder": "character/king_narmer_red_crown",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 10,
+    "w": 93,
+    "h": 242
+   },
+   "cell": {
+    "x": 113,
+    "y": 41,
+    "w": 102,
+    "h": 255
+   },
+   "sheet": {
+    "w": 816,
+    "h": 255
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "King Narmer, white crown",
+   "key": "king_narmer_white_crown",
+   "kind": "character",
+   "about": "King Narmer in his tall white bowling-pin crown, short white kilt and wide belt with a bull's tail, standing calm and barefoot.",
+   "folder": "character/king_narmer_white_crown",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 15,
+    "y": 20,
+    "w": 92,
+    "h": 243
+   },
+   "cell": {
+    "x": 101,
+    "y": 30,
+    "w": 168,
+    "h": 267
+   },
+   "sheet": {
+    "w": 2688,
+    "h": 1068
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "point",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "key": "cheer",
+     "frames": 16,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "key": "think",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Nile family 1",
    "key": "nile_family_1",
    "kind": "character",
@@ -1546,6 +1636,54 @@
    ]
   },
   {
+   "name": "Northern town leader",
+   "key": "northern_town_leader",
+   "kind": "character",
+   "about": "A round, friendly northern town leader with brown skin and a short dark beard, wearing a white kilt, a green sash and blue beads, standing barefoot and facing right.",
+   "folder": "character/northern_town_leader",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 9,
+    "y": 21,
+    "w": 87,
+    "h": 234
+   },
+   "cell": {
+    "x": 108,
+    "y": 38,
+    "w": 99,
+    "h": 261
+   },
+   "sheet": {
+    "w": 1188,
+    "h": 783
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "frown",
+     "frames": 10,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Pharaoh Khufu",
    "key": "pharaoh_khufu",
    "kind": "character",
@@ -1834,6 +1972,90 @@
    ]
   },
   {
+   "name": "Soldier",
+   "key": "soldier",
+   "kind": "character",
+   "about": "A serious young barefoot guard in a white kilt who stands watch with a tall cowhide shield and an upright wooden spear.",
+   "folder": "character/soldier",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 3,
+    "w": 128,
+    "h": 240
+   },
+   "cell": {
+    "x": 106,
+    "y": 51,
+    "w": 135,
+    "h": 246
+   },
+   "sheet": {
+    "w": 1080,
+    "h": 246
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Southern town leader",
+   "key": "southern_town_leader",
+   "kind": "character",
+   "about": "A tall, proud older woman with brown skin and short gray hair, in a cream linen dress, holding a wooden walking staff.",
+   "folder": "character/southern_town_leader",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 13,
+    "y": 15,
+    "w": 91,
+    "h": 240
+   },
+   "cell": {
+    "x": 104,
+    "y": 38,
+    "w": 124,
+    "h": 259
+   },
+   "sheet": {
+    "w": 1488,
+    "h": 777
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "frown",
+     "frames": 10,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "key": "cheer",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Stone haulers",
    "key": "stone_haulers",
    "kind": "character",
@@ -2117,6 +2339,384 @@
      "key": "bounce",
      "frames": 14,
      "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Cedar wood",
+   "key": "cedar_wood",
+   "kind": "item",
+   "about": "Three thick reddish-brown cedar logs stacked in a pile, with ringed cut ends and tied with a rope bow.",
+   "folder": "item/cedar_wood",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 7,
+    "y": 25,
+    "w": 98,
+    "h": 90
+   },
+   "cell": {
+    "x": 23,
+    "y": 32,
+    "w": 113,
+    "h": 118
+   },
+   "sheet": {
+    "w": 1582,
+    "h": 236
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Copper",
+   "key": "copper",
+   "kind": "item",
+   "about": "A small pile of shiny copper lumps with a simple copper axe head resting on top.",
+   "folder": "item/copper",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 8,
+    "y": 38,
+    "w": 81,
+    "h": 68
+   },
+   "cell": {
+    "x": 32,
+    "y": 42,
+    "w": 96,
+    "h": 109
+   },
+   "sheet": {
+    "w": 1344,
+    "h": 218
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ebony",
+   "key": "ebony",
+   "kind": "item",
+   "about": "A small stack of three nearly black ebony logs tied with two golden rope bands and a knot on top.",
+   "folder": "item/ebony",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 9,
+    "y": 26,
+    "w": 98,
+    "h": 85
+   },
+   "cell": {
+    "x": 22,
+    "y": 37,
+    "w": 116,
+    "h": 114
+   },
+   "sheet": {
+    "w": 1624,
+    "h": 228
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending, Good Neighbors",
+   "key": "ending_good_neighbors",
+   "kind": "item",
+   "about": "Two little towns on a floating island wave hello across a blue river as a boat full of baskets crosses between them.",
+   "folder": "item/ending_good_neighbors",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 67,
+    "w": 280,
+    "h": 192
+   },
+   "cell": {
+    "x": 57,
+    "y": 106,
+    "w": 286,
+    "h": 262
+   },
+   "sheet": {
+    "w": 4576,
+    "h": 524
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 16,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending, One Egypt",
+   "key": "ending_one_egypt",
+   "kind": "item",
+   "about": "A floating island where four pairs of townspeople hold hands in a ring around a king in the tall white crown, with a blue river curling across the island and spilling off the edge.",
+   "folder": "item/ending_one_egypt",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 15,
+    "y": 47,
+    "w": 273,
+    "h": 275
+   },
+   "cell": {
+    "x": 50,
+    "y": 44,
+    "w": 300,
+    "h": 325
+   },
+   "sheet": {
+    "w": 3600,
+    "h": 650
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending, The City in the Middle",
+   "key": "ending_the_city_in_the_middle",
+   "kind": "item",
+   "about": "A tiny floating island with a bright white mud-brick city in the middle of a river, with boats arriving from both sides.",
+   "folder": "item/ending_the_city_in_the_middle",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 8,
+    "y": 54,
+    "w": 266,
+    "h": 252
+   },
+   "cell": {
+    "x": 59,
+    "y": 60,
+    "w": 279,
+    "h": 309
+   },
+   "sheet": {
+    "w": 3348,
+    "h": 618
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending, The Land of Letters",
+   "key": "ending_the_land_of_letters",
+   "kind": "item",
+   "about": "A cheerful messenger on a reed boat piled with papyrus rolls floats by a tiny island bank where two villagers wave more rolls.",
+   "folder": "item/ending_the_land_of_letters",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 23,
+    "y": 89,
+    "w": 269,
+    "h": 214
+   },
+   "cell": {
+    "x": 41,
+    "y": 60,
+    "w": 309,
+    "h": 306
+   },
+   "sheet": {
+    "w": 3708,
+    "h": 612
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending, The Quiet, Angry River",
+   "key": "ending_the_quiet_angry_river",
+   "kind": "item",
+   "about": "A small floating island with a shut mud-brick town, a sad guard outside, and a gray cloud over a still river.",
+   "folder": "item/ending_the_quiet_angry_river",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 13,
+    "w": 266,
+    "h": 292
+   },
+   "cell": {
+    "x": 64,
+    "y": 61,
+    "w": 272,
+    "h": 308
+   },
+   "sheet": {
+    "w": 4352,
+    "h": 616
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Ending, The Two Kings",
+   "key": "ending_the_two_kings",
+   "kind": "item",
+   "about": "Two kings, one in a white crown and one in a red crown, sit on matching wooden thrones on a little floating island, sharing a loaf of bread.",
+   "folder": "item/ending_the_two_kings",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 10,
+    "y": 65,
+    "w": 270,
+    "h": 239
+   },
+   "cell": {
+    "x": 55,
+    "y": 60,
+    "w": 290,
+    "h": 307
+   },
+   "sheet": {
+    "w": 4640,
+    "h": 614
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 16,
+     "fps": 12,
      "loop": true
     }
    ]
@@ -2584,6 +3184,90 @@
    ]
   },
   {
+   "name": "Incense",
+   "key": "incense",
+   "kind": "item",
+   "about": "A small terracotta clay bowl heaped with golden-brown resin lumps, sending up one pale curl of incense smoke.",
+   "folder": "item/incense",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 7,
+    "y": 31,
+    "w": 70,
+    "h": 116
+   },
+   "cell": {
+    "x": 38,
+    "y": 0,
+    "w": 84,
+    "h": 150
+   },
+   "sheet": {
+    "w": 1176,
+    "h": 300
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ivory",
+   "key": "ivory",
+   "kind": "item",
+   "about": "Two smooth, creamy ivory tusks lying crossed in an X, with a little twinkle.",
+   "folder": "item/ivory",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 8,
+    "y": 27,
+    "w": 82,
+    "h": 109
+   },
+   "cell": {
+    "x": 31,
+    "y": 10,
+    "w": 97,
+    "h": 140
+   },
+   "sheet": {
+    "w": 1358,
+    "h": 280
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 14,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Limestone block",
    "key": "limestone_block",
    "kind": "item",
@@ -2626,6 +3310,90 @@
    ]
   },
   {
+   "name": "Oil jar",
+   "key": "oil_jar",
+   "kind": "item",
+   "about": "A short, wide clay oil jar with a looped handle, a pinched spout and a shiny golden drip running from its lip.",
+   "folder": "item/oil_jar",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 6,
+    "y": 22,
+    "w": 81,
+    "h": 89
+   },
+   "cell": {
+    "x": 35,
+    "y": 36,
+    "w": 92,
+    "h": 114
+   },
+   "sheet": {
+    "w": 1104,
+    "h": 228
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Papyrus sheet",
+   "key": "papyrus_sheet",
+   "kind": "item",
+   "about": "A blank pale tan papyrus sheet with crisscrossed plant strips, held between two wooden rolls.",
+   "folder": "item/papyrus_sheet",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 6,
+    "w": 122,
+    "h": 193
+   },
+   "cell": {
+    "x": 64,
+    "y": 36,
+    "w": 128,
+    "h": 211
+   },
+   "sheet": {
+    "w": 1792,
+    "h": 422
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "unroll",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
    "name": "Science kit",
    "key": "science_kit",
    "kind": "item",
@@ -2664,6 +3432,48 @@
      "frames": 12,
      "fps": 12,
      "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Stone palette",
+   "key": "stone_palette",
+   "kind": "item",
+   "about": "A flat, dark gray-green shield-shaped stone palette with a blank front and a small round hollow in the middle.",
+   "folder": "item/stone_palette",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 31,
+    "y": 21,
+    "w": 117,
+    "h": 189
+   },
+   "cell": {
+    "x": 40,
+    "y": 24,
+    "w": 178,
+    "h": 213
+   },
+   "sheet": {
+    "w": 2848,
+    "h": 426
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "shine",
+     "frames": 16,
+     "fps": 14,
+     "loop": false
     }
    ]
   },
@@ -2794,6 +3604,48 @@
    ]
   },
   {
+   "name": "The two crowns",
+   "key": "the_two_crowns",
+   "kind": "item",
+   "about": "A tall white crown and a red crown with a springy curl, sitting side by side on a low wooden stand.",
+   "folder": "item/the_two_crowns",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 15,
+    "w": 132,
+    "h": 177
+   },
+   "cell": {
+    "x": 59,
+    "y": 42,
+    "w": 141,
+    "h": 195
+   },
+   "sheet": {
+    "w": 1974,
+    "h": 390
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "shine",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
    "name": "Two paper cups test",
    "key": "two_paper_cups_test",
    "kind": "item",
@@ -2873,6 +3725,48 @@
      "key": "bounce",
      "frames": 14,
      "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Wine jar",
+   "key": "wine_jar",
+   "kind": "item",
+   "about": "A tall, narrow clay wine jar with a round bottom, a mud stopper and a rope net, with a small bunch of purple grapes beside it.",
+   "folder": "item/wine_jar",
+   "frameSize": 160,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 4,
+    "y": 18,
+    "w": 68,
+    "h": 121
+   },
+   "cell": {
+    "x": 46,
+    "y": 8,
+    "w": 76,
+    "h": 142
+   },
+   "sheet": {
+    "w": 912,
+    "h": 284
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 12,
+     "fps": 12,
      "loop": true
     }
    ]
