@@ -3,6 +3,10 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0026 (2026-12-31)
+
+- Two endings in chapter 1 have redrawn pictures. The farmer in Village of Green Fields now has a white linen kilt and a wooden hoe, and the families in Big River Town wear plain linen, with no hats.
+
 ## v01.0025 (2026-12-31)
 
 - New art from Iz's cartoon studio! Each of the 8 endings in chapter 1 has its own picture, on its own little island, to collect in the journal.
