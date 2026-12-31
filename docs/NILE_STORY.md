@@ -2,7 +2,7 @@
 
 A plan for every Nile chapter in The What If Atlas. Written 2026-12-31 for Iz.
 
-**What is settled:** Iz chose the eight chapters, and The Two Lands to come next, on 2026-12-31. Chapter 1 and 20 Years on the Nile are in the game. **The details inside each new chapter are suggestions** until Iz says yes to its design. How to make each chapter is in the Story Guide.
+**What is settled:** Iz chose the eight chapters, and The Two Lands to come next, on 2026-12-31. Chapters 1 and 2 and 20 Years on the Nile are in the game. **The details inside each new chapter are suggestions** until Iz says yes to its design. How to make each chapter is in the Story Guide.
 
 ## The story in one minute
 
@@ -13,7 +13,7 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 | # | Chapter | When | You are | What you mostly do | State |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The River | about 5000 BCE | A village leader | Settle and farm | In the game |
-| 2 | The Two Lands | about 3100 BCE | A helper to King Narmer | Win towns over | Next. The design is ready for Iz |
+| 2 | The Two Lands | about 3100 BCE | A helper to King Narmer | Win towns over | In the game (v01.0028) |
 | 3 | The Builders | about 2600 BCE | Khufu's vizier | Run a whole country | In the game, as 20 Years on the Nile |
 | 4 | The Voyage to Punt | about 1470 BCE | Hatshepsut's captain | Explore and trade | Planned |
 | 5 | The Great Peace | about 1259 BCE | A messenger between two kings | Bargain for peace | Planned |
@@ -51,7 +51,7 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 ## Chapter 2: The Two Lands
 <!-- art: assets/studio/character/scribe/scribe.png -->
 
-**Next to be built.** The full design is in The Two Lands. About 3100 BCE, from Hierakonpolis in the south to the delta in the north.
+**In the game.** The full design is in The Two Lands. About 3100 BCE, from Hierakonpolis in the south to the delta in the north.
 
 - **Big question:** How do many towns become one country?
 - **The story:** The villages have grown into towns, and the towns into two lands. King Narmer of the south wants one Egypt. You carry his messages down the river.

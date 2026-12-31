@@ -1,6 +1,6 @@
 # The Two Lands: chapter 2 design
 
-The design for the second Nile chapter, following the Story Guide. Written 2026-12-31. Iz chose this chapter to come next on 2026-12-31. **The design itself waits for Iz to say yes.** Nothing is built yet.
+The design for the second Nile chapter, following the Story Guide. Written 2026-12-31. Iz chose this chapter to come next on 2026-12-31. **Iz approved the design on 2026-12-31**, and it is in the game as v01.0028. Changes made while building: with a city in the middle, each trade wins one extra heart, because the city was too weak without it. When two kings share the crown, you can ask in only one way at each stop.
 
 ## On one page
 
@@ -130,7 +130,7 @@ Narmer, Hierakonpolis, Naqada, Buto, Tell el-Farkha, hieroglyph, palette, ivory,
 
 **We already have:** the Nile families, village child, scribe, boat captain, farmers, potter, fisher, animals, boats, towns, bread, grain and the store room.
 
-**New, about 21 drawings:** King Narmer in each crown, a northern and a southern town leader, a soldier, ivory, ebony, incense, wine, oil, copper, cedar wood, a papyrus sheet, the two crowns, the palette, and the six endings. The list to paste into the studio comes after Iz says yes.
+**New, about 21 drawings:** King Narmer in each crown, a northern and a southern town leader, a soldier, ivory, ebony, incense, wine, oil, copper, cedar wood, a papyrus sheet, the two crowns, the palette, and the six endings. Until they arrive, the game uses simple stand-ins from `js/art/icons.js`.
 
 ## Checked, and still to check
 
@@ -145,8 +145,8 @@ Narmer, Hierakonpolis, Naqada, Buto, Tell el-Farkha, hieroglyph, palette, ivory,
 - The alphabet: [Smithsonian](https://www.smithsonianmag.com/history/inventing-alphabet-180976520/), [Penn Museum](https://www.penn.museum/sites/expedition/the-alphabet/)
 - The Union Flag: [The Royal Family](https://royal.uk/union-jack)
 
-**Still to check before it is built**
+**Checked while building**
 
-- That crossing the layers makes papyrus stronger. The sources say how the layers go, but not that this is the reason.
-- The oldest papyrus roll found is from about 2900 BCE, a little after Narmer, and it is blank. The game must say that papyrus this early is a good guess.
-- How to say each name.
+- Crossing the layers: the Brooklyn Museum says the fibers give the sheet its strength, but no source says that strength is why Egyptians crossed them. The game says it is only what our test shows.
+- The oldest papyrus roll found is from about 2900 BCE, a little after Narmer, and it is blank. The game says that papyrus this early is a good guess.
+- How to say each name. No dictionary lists Narmer, Naqada, Buto or Tell el-Farkha, so those are worked out and marked that way in `docs/WORDS.md`.

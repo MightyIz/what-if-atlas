@@ -50,7 +50,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Fact Bombs | Pops with fun facts, concepts and even complex parts of the history, in every game, chapter 1 included (2026-12-31) |
 | Big Picture | Pops that tell how and why an event or idea fits into modern day, in every game, chapter 1 included (2026-12-31) |
 | Story guidelines | One set of guidelines for creating every What If story and game, not only the Nile: `docs/STORY_GUIDE.md`. Its details are suggestions until Iz approves them (2026-12-31) |
-| The Nile saga | Eight chapters: The River, The Two Lands, The Builders (20 Years on the Nile), The Voyage to Punt, The Great Peace, The Kings from the South, The Queen, and The River Today. The Two Lands comes next. See `docs/NILE_STORY.md` (2026-12-31) |
+| The Nile saga | Eight chapters: The River, The Two Lands, The Builders (20 Years on the Nile), The Voyage to Punt, The Great Peace, The Kings from the South, The Queen, and The River Today. The Two Lands came first, and is in the game as v01.0028. See `docs/NILE_STORY.md` (2026-12-31) |
 | Tutorials | Clearer tutorials, starting with 20 Years on the Nile (2026-12-31) |
 | Working rules | The rules in `CLAUDE.md` all apply, including checking every fact and keeping real children's details out (2026-12-27) |
 | Backup | GitHub is the main copy, and the repository is also backed up to Google Drive in `_____AI/The What If Atlas` (2026-12-27) |
@@ -129,7 +129,7 @@ Children try it before chapters 2 and 3 are made.
 
 ### The Nile, in chapters
 
-This was the first idea. Iz replaced it with eight chapters on 2026-12-31 (see Decided). The design for The Two Lands is in `docs/TWO_LANDS.md`, and waits for Iz.
+This was the first idea. Iz replaced it with eight chapters on 2026-12-31 (see Decided). The design for The Two Lands is in `docs/TWO_LANDS.md`. Iz approved it on 2026-12-31.
 
 Each chapter takes about 20 minutes and saves at the end.
 

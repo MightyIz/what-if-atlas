@@ -17,16 +17,16 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   }
   if (forVoice('King Khufu') !== 'King Koofoo') problems.push('the reading voice does not get help with Khufu');
   // Names that need no help, or (Lehner) have no source for how they are said
-  const EASY = 'Undo Play Red Blue White Great Sea Pyramid Year Years King Greek English Real Mark Lehner Big River Town Village Fields Friends Hungry Land Many Hilltop Storehouse Green Desert Edge Hill Little Stone Goal Almost Hard Won What If Atlas That Came Back Towns Bakery Brewery Done Finish Sage Wise Old I BC BCE The'.split(' ');
+  const EASY = 'Undo Play Red Blue White Great Sea Pyramid Year Years King Greek English Real Mark Lehner Big River Town Village Fields Friends Hungry Land Many Hilltop Storehouse Green Desert Edge Hill Little Stone Goal Almost Hard Won What If Atlas That Came Back Towns Bakery Brewery Done Finish Sage Wise Old Two Kings City Middle Letters Quiet Angry Neighbors Lands Catfish United Kingdom England Scotland Ireland I BC BCE The'.split(' ');
   const strings = []; const walk = x => { if (typeof x === 'string') strings.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
-  walk({ ...await import('../js/data/nile1.js') }); walk({ ...await import('../js/data/nile20.js') });
+  walk({ ...await import('../js/data/nile1.js') }); walk({ ...await import('../js/data/nile20.js') }); walk({ ...await import('../js/data/lands2.js') });
   const { BOMBS, BIG, KINDS } = await import('../js/data/pops.js'), { forLevel } = { forLevel: (w, l) => w[[12, 10, 8, 6].find(a => a <= l && w[a] !== undefined)] }, count = t => t.split(/\s+/).length;
   walk({ ...BOMBS, ...BIG });
   // Fact Bombs and Big Pictures: short enough for each age, with a source, and all three kinds in both games
   for (const [id, b] of Object.entries({ ...BOMBS, ...BIG })) for (const f of b.facts) if (!FACTS[f]) problems.push(`${id}: no fact ${f}`);
   for (const [id, b] of Object.entries(BOMBS)) for (const [l, most] of [[6, 15], [8, 30], [10, 45], [12, 60]]) if (count(forLevel(b.say, l)) > most) problems.push(`Fact Bomb ${id} is too long at level ${l}`);
   for (const [id, b] of Object.entries(BIG)) for (const [l, most] of [[6, 30], [8, 50], [10, 70], [12, 90]]) if (['then', 'now', 'why'].reduce((n, k) => n + count(forLevel(b[k], l)), 0) > most) problems.push(`Big Picture ${id} is too long at level ${l}`);
-  for (const game of ['nile1', 'nile20']) for (const k in KINDS) if (!Object.values(BOMBS).some(b => b.game === game && b.kind === k)) problems.push(`${game} has no Fact Bomb of the kind ${k}`);
+  for (const game of ['nile1', 'lands2', 'nile20']) for (const k in KINDS) if (!Object.values(BOMBS).some(b => b.game === game && b.kind === k)) problems.push(`${game} has no Fact Bomb of the kind ${k}`);
   for (const t of strings) for (const p of split(t)) if (!p.id) for (const m of p.text.matchAll(/(?<=[a-z,] )[A-Z][a-z]+/g)) if (!EASY.includes(m[0])) problems.push(`the name ${m[0]} has no page: ${t.slice(0, 70)}`);
 
   // Dates: found where they should be, and counted right (there is no year 0)

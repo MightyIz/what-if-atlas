@@ -37,6 +37,10 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `RULES-ENDINGS` | `js/chapter/endings.js` | The surprise floods, and which ending a village earns |
 | `DATA-NILE1` | `js/data/nile1.js` | All of chapter 1's words, at four levels |
 | `DATA-LAND` | `js/data/land.js` | The tiles of each village's land, and which flood reaches them |
+| `CHAPTER-LANDS2` | `js/chapter/lands2.js` | Chapter 2, The Two Lands: the order of play |
+| `RULES-LANDS2` | `js/chapter/rules2.js` | Chapter 2: every number, the towns, the promises and the endings |
+| `DATA-LANDS2` | `js/data/lands2.js` | Chapter 2: all the words, at four levels |
+| `ART-LANDS2` | `js/art/lands2.js` | Chapter 2: the river map, the towns, the papyrus test, the name sign, the palette and the endings |
 | `CHAPTER-NILE20` | `js/chapter/nile20.js` | 20 Years on the Nile: the order of play and its cards |
 | `RULES-NILE20` | `js/chapter/rules20.js` | 20 Years on the Nile: every number, the endings, and the Sage's tips |
 | `DATA-NILE20` | `js/data/nile20.js` | 20 Years on the Nile: all the words, at four levels |
@@ -56,6 +60,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
 | `TESTS-BACK` | `tests/back.cjs` | Goes back and forth after every step of both games |
 | `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
+| `TESTS-LANDS2` | `tests/lands2.cjs` | Plays The Two Lands and checks its rules |
 | `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
 
 `assets/art/sage.svg` is the Wise Old Sage from Civ Iz, copied from Iz's cartoon studio.
@@ -84,6 +89,8 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
 - **Change the practice year:** `LEARN` (one step at a time) and `HOWTO` (the ? card) in `js/data/nile20.js`. The steps run in `plan` in `js/chapter/nile20.js`.
+- **Bring in the studio art for The Two Lands:** pack it as in “Art from the studio”, then name each graphic in `STUDIO`, `LEADERS` and `SCENES` in `js/art/lands2.js`. Until then, the simple pictures in `js/art/icons.js` stand in.
+- **Endings of chapter 2** are saved in a player's `endings2`, and chapter 1's in `endings`. Both shelves are listed in `SHELVES` in `js/screens.js`.
 - **Add a Fact Bomb or a Big Picture:** the rules for writing them are in `docs/STORY_GUIDE.md`. Put the fact and its source in `js/data/facts.js` and the words in `js/data/pops.js`. In chapter 1, call `bomb(s, id)` or `bigPicture(s, id)` in `js/chapter/nile1.js`. In 20 Years on the Nile, add a line to `POPS` in `js/chapter/nile20.js` that says when it fits.
 - **Change the goals or lessons in 20 Years on the Nile:** `GOALS` and `LESSONS` in `js/data/nile20.js`. `goals` in `js/chapter/rules20.js` counts them.
 - **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, mark its steps with `teaches` so that arts, science, history and geography are all there, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.

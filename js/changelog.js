@@ -3,6 +3,14 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0028", "date": "2026-12-31", "notes": [
+    "Chapter 2 is here: The Two Lands! You are King Narmer's messenger. Sail the Nile and win over four real towns, from Hierakonpolis in the south to Buto near the sea.",
+    "Load the boat with ivory, wine, copper and more. The south has what the north wants, and the north has what the south wants. In each town you can trade, share a feast, make a promise or send in soldiers, but every choice has a cost.",
+    "The king's spoken message gets very mixed up, so the scientist tests two sheets of papyrus with you. Then you can write.",
+    "Each player makes a name sign from two pictures, as King Narmer did, and carves it on a stone palette for the journal.",
+    "There are three big what ifs, six endings to collect, six Fact Bombs and two Big Pictures. What each town has and wants changes from game to game, and so can the flood.",
+    "One player or a group can play. The encyclopedia has 15 new pages. Some pictures are simple ones for now, until the studio has drawn the new art.",
+  ] },
   { "v": "v01.0027", "date": "2026-12-31", "notes": [
     "20 Years on the Nile has a pyramid screen. It shows the pyramid at its real size: stand beside one block, zoom out to the builders, then to the whole pyramid. Pinch and drag to look around.",
     "The pyramid screen opens after the first stones, at halfway and at the end. You can also open it from the pyramid on the map, or from the report each year.",
