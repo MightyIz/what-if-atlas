@@ -20,6 +20,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-POPS` | `js/core/pops.js` | Shows Fact Bombs and Big Pictures, and their pages in the journal |
 | `DATA-POPS` | `js/data/pops.js` | The words of every Fact Bomb and Big Picture, at four levels |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
+| `LOAD` | `js/core/load.js` | Gets files on a weak signal. Hides a picture that fails, and tries again |
 | `NOTES` | `js/notes/notes.js` | Iz's pencil: project notes that go straight to Claude. A separate piece that imports nothing from the game |
 | `NOTES-STYLE` | `js/notes/notes.css` | How the pencil and its box look |
 | `ART-LOAD` | `js/art/people.js` | Loads the Sage and the players, changes their faces, and places families and farmers |
@@ -56,6 +57,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
 | `WORDS-SHEET` | `tools/words_sheet.mjs` | Fills or compares the encyclopedia's Google Sheet |
 | `PLAN-FILES` | `tools/plan_files.cjs` | Turns the Nile plan, the Two Lands design and the Story Guide (`docs/`) into .txt and .pdf files for Iz |
+| `TESTS-LOAD` | `tests/load.cjs` | Plays the start of the game on a bad connection |
 | `TESTS-YEAR` | `tests/year.cjs` | Checks the year at the top of a map, for the other tests |
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |

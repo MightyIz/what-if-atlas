@@ -3,6 +3,7 @@
  * assets/studio/manifest.json lists them: name, animations, and the point that stands on the ground.
  * To bring in new or changed art, see "Art from the studio" in docs/CODE.md. */
 import { svg, calm } from '../core/dom.js';
+import { get, loadPictures } from '../core/load.js';
 import { pageOf } from '../data/words.js';
 
 const art = {}, sheets = {};
@@ -11,8 +12,9 @@ const tag = key => pageOf(key) && `data-item="${pageOf(key)}"`;
 const src = g => `assets/studio/${g.folder}/${g.key}.png`;
 
 export async function loadStudio() {
-  const { graphics } = await (await fetch('assets/studio/manifest.json')).json();
-  for (const g of graphics) { art[g.key] = g; (sheets[g.key] = new Image()).src = src(g); }            // starts loading, so nothing pops in late
+  const { graphics } = await get('assets/studio/manifest.json');
+  for (const g of graphics) art[g.key] = g;
+  loadPictures(graphics.map(src), (img, i) => { sheets[graphics[i].key] = img; });                    // starts loading, so nothing pops in late
 }
 
 /** The sheet, moved along one frame at a time by the `frames` rule in css/style.css. `anim` null keeps it still. */
@@ -37,7 +39,7 @@ export function picture(key, anim = null, name = 'icon', tight = false, once = f
 /** Draws one frame on a canvas, standing with its foot at x, y. `time` in milliseconds picks the frame. */
 export function frame(ctx, key, anim, x, y, size, time = 0) {
   const g = art[key], img = sheets[key], k = size / g.frameSize, { cell, anchor } = g, row = Math.max(0, g.animations.findIndex(a => a.key === anim)), a = g.animations[row];
-  if (!img.complete || !img.naturalWidth) return;
+  if (!img) return;                                                                                        // not loaded yet
   ctx.drawImage(img, Math.floor(time / 1000 * a.fps) % a.frames * cell.w, row * cell.h, cell.w, cell.h, x + (cell.x - anchor.x * g.frameSize) * k, y + (cell.y - anchor.y * g.frameSize) * k, cell.w * k, cell.h * k);
 }
 

@@ -3,6 +3,11 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0033", "date": "2026-12-31", "notes": [
+    "No more blurry blue box. When the signal was weak and a drawing did not load, an iPhone showed its small “missing picture” sign in its place, stretched and jumping around.",
+    "A drawing that does not load is now hidden, and the game keeps trying until it arrives. This works for every drawing, map and character.",
+    "The game asks for its drawings a few at a time, which is easier on a weak signal.",
+  ] },
   { "v": "v01.0032", "date": "2026-12-31", "notes": [
     "The year is at the top of every map, in all three games: about 5000 BCE in The River, about 3150 BCE in The Two Lands and about 2600 BCE in 20 Years on the Nile.",
     "Tap the year to open the timeline that shows how many years ago that was.",

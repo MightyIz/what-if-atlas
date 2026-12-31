@@ -3,6 +3,12 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0033 (2026-12-31)
+
+- No more blurry blue box. When the signal was weak and a drawing did not load, an iPhone showed its small “missing picture” sign in its place, stretched and jumping around.
+- A drawing that does not load is now hidden, and the game keeps trying until it arrives. This works for every drawing, map and character.
+- The game asks for its drawings a few at a time, which is easier on a weak signal.
+
 ## v01.0032 (2026-12-31)
 
 - The year is at the top of every map, in all three games: about 5000 BCE in The River, about 3150 BCE in The Two Lands and about 2600 BCE in 20 Years on the Nile.
