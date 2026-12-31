@@ -2,7 +2,7 @@
 
 A plan for every Nile chapter in The What If Atlas. Written 2026-12-31 for Iz.
 
-**What is settled:** chapter 1 and 20 Years on the Nile, which are both in the game. **Everything else here is a suggestion** until Iz says yes. How to make each chapter is in the Story Guide.
+**What is settled:** Iz chose the eight chapters, and The Two Lands to come next, on 2026-12-31. Chapter 1 and 20 Years on the Nile are in the game. **The details inside each new chapter are suggestions** until Iz says yes to its design. How to make each chapter is in the Story Guide.
 
 ## The story in one minute
 
@@ -13,13 +13,13 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 | # | Chapter | When | You are | What you mostly do | State |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The River | about 5000 BCE | A village leader | Settle and farm | In the game |
-| 2 | The Two Lands | about 3100 BCE | A helper to King Narmer | Win towns over | New idea |
+| 2 | The Two Lands | about 3100 BCE | A helper to King Narmer | Win towns over | Next. The design is ready for Iz |
 | 3 | The Builders | about 2600 BCE | Khufu's vizier | Run a whole country | In the game, as 20 Years on the Nile |
-| 4 | The Voyage to Punt | about 1470 BCE | Hatshepsut's captain | Explore and trade | New idea |
-| 5 | The Great Peace | about 1259 BCE | A messenger between two kings | Bargain for peace | New idea |
-| 6 | The Kings from the South | about 690 to 664 BCE | Taharqa's adviser | Rebuild and defend | New idea |
+| 4 | The Voyage to Punt | about 1470 BCE | Hatshepsut's captain | Explore and trade | Planned |
+| 5 | The Great Peace | about 1259 BCE | A messenger between two kings | Bargain for peace | Planned |
+| 6 | The Kings from the South | about 690 to 664 BCE | Taharqa's adviser | Rebuild and defend | Planned |
 | 7 | The Queen | 51 to 30 BCE | Cleopatra | Choose allies, feed a city | In the first plan |
-| 8 | The River Today | 1960 to now | The river planner | Share the water | New idea |
+| 8 | The River Today | 1960 to now | The river planner | Share the water | Planned |
 
 ### Why these eight
 
@@ -51,13 +51,13 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 ## Chapter 2: The Two Lands
 <!-- art: assets/studio/character/scribe/scribe.png -->
 
-**New idea.** About 3100 BCE, from Hierakonpolis in the south to the delta in the north.
+**Next to be built.** The full design is in The Two Lands. About 3100 BCE, from Hierakonpolis in the south to the delta in the north.
 
 - **Big question:** How do many towns become one country?
 - **The story:** The villages have grown into towns, and the towns into two lands. King Narmer of the south wants one Egypt. You carry his messages down the river.
 - **You play:** visit towns on the river map. Win each one with trade, a promise, a shared feast or soldiers. Force is quick, but those towns may not stay loyal.
 - **What if:** What if the two lands had joined as equals? What if nobody could write?
-- **Experiment:** why are the strips in papyrus laid crossways? Pull a sheet each way and see. **At home:** weave paper strips and test them.
+- **Experiment:** why are the strips in papyrus laid crossways? Pull a sheet each way and see. **At home:** tear a newspaper both ways.
 - **Arts:** design your own name sign and carve a palette that tells your story in pictures.
 - **Fact Bombs**
   - *Wow:* The oldest Egyptian writing found so far is on little ivory tags from a tomb, from about 3320 to 3150 BCE.
@@ -81,7 +81,7 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 ## Chapter 4: The Voyage to Punt
 <!-- art: assets/studio/vehicle/nile_boat_sail_up/nile_boat_sail_up.png -->
 
-**New idea.** About 1470 BCE, from Thebes across the desert and down the Red Sea.
+**Planned.** About 1470 BCE, from Thebes across the desert and down the Red Sea.
 
 - **Big question:** How do you trade with people you have never met?
 - **The story:** Hatshepsut is a woman ruling as king. She sends five ships to Punt, a land so far away that some call it a legend. You are the captain.
@@ -100,7 +100,7 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 ## Chapter 5: The Great Peace
 <!-- art: assets/studio/item/ending_friends_of_the_river/ending_friends_of_the_river.png -->
 
-**New idea.** From the battle of Kadesh in about 1274 BCE to the treaty in about 1259 BCE.
+**Planned.** From the battle of Kadesh in about 1274 BCE to the treaty in about 1259 BCE.
 
 - **Big question:** How do enemies stop fighting?
 - **The story:** Ramesses II of Egypt and the Hittite king have fought a battle that nobody really won. Fifteen years later, both have reasons to want peace. You carry the words between them.
@@ -119,7 +119,7 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 ## Chapter 6: The Kings from the South
 <!-- art: assets/studio/building/granite_quarry/granite_quarry.png -->
 
-**New idea.** About 690 to 664 BCE, when Taharqa ruled, from Napata in today's Sudan to Memphis.
+**Planned.** About 690 to 664 BCE, when Taharqa ruled, from Napata in today's Sudan to Memphis.
 
 - **Big question:** What makes someone a true king of Egypt?
 - **The story:** Kings from Kush, up the river in the south, now rule Egypt too. Taharqa rules one of the longest kingdoms the Nile has seen. You help him look after both ends of it.
@@ -157,7 +157,7 @@ The big question for the whole saga is: **who does a river belong to?** Chapter 
 ## Chapter 8: The River Today
 <!-- art: assets/studio/item/surprise_dry_year/surprise_dry_year.png -->
 
-**New idea.** From 1960 to now, from Ethiopia to the sea.
+**Planned.** From 1960 to now, from Ethiopia to the sea.
 
 - **Big question:** Who does a river belong to?
 - **The story:** You plan for the whole river. A dam can bring light and steady water. It can also drown homes and temples, and stop the mud.
@@ -187,7 +187,7 @@ The book shows the chapters in time order. They don't have to be built in that o
 | 5 | The Great Peace | The first game won by talking |
 | 6 | The Kings from the South | The game that rounds out the river's story |
 
-**A shorter saga of five** would be The River, The Builders, The Voyage to Punt, The Queen and The River Today. After step 3 the story already has a beginning, a middle and an end, so it is a good place to stop for a while and make another page, such as Montgomery.
+After step 3 the story already has a beginning, a middle and an end, so it is a good place to stop for a while and make another page, such as Montgomery.
 
 ### For each new chapter
 
@@ -195,12 +195,6 @@ The book shows the chapters in time order. They don't have to be built in that o
 2. Iz says yes to the design and gets the art list for the studio.
 3. Build it, then test it on a phone and an iPad.
 4. Children play it, and we fix what confused them.
-
-## Questions for Iz
-
-1. Eight chapters, or the shorter five?
-2. Which one is next? Claude recommends The Two Lands.
-3. Is it all right to call 20 Years on the Nile chapter 3?
 
 ## Where the facts came from
 

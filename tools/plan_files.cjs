@@ -1,12 +1,12 @@
 /* The What If Atlas: turns the plan and the Story Guide into .txt and .pdf files for Iz.
  * TAG: PLAN-FILES
  * Run: node tools/plan_files.cjs OUT_FOLDER
- * Reads docs/NILE_STORY.md and docs/STORY_GUIDE.md. Handles only the Markdown those two use.
+ * Reads the pages in FILES. Handles only the Markdown those pages use.
  * `<!-- art: PATH -->` under a heading puts that studio picture's still frame beside it in the PDF. */
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), OUT = path.resolve(process.argv[2] || '.');
-const FILES = [['docs/NILE_STORY.md', 'nile-story-plan'], ['docs/STORY_GUIDE.md', 'what-if-story-guide']];
+const FILES = [['docs/NILE_STORY.md', 'nile-story-plan'], ['docs/TWO_LANDS.md', 'the-two-lands-design'], ['docs/STORY_GUIDE.md', 'what-if-story-guide']];
 const WIDTH = 88;
 
 const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());

@@ -39,6 +39,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Your Egypt is a list of cards, one for each topic. Flipping a card shows Real Egypt with a picture of an Egyptian family. The players' own characters stand at the top. Keep the links to sources. (2026-12-30)
 - Every chapter includes arts, science, history and geography. Mark each step with `teaches`, and `npm test` checks that no subject is missing. (2026-12-31)
 - Every game has Fact Bombs (fun facts, concepts, complex history) and Big Picture pops (how and why it fits into modern day). (2026-12-31)
+- The Nile has eight chapters, listed in `docs/NILE_STORY.md`, and The Two Lands comes next. 20 Years on the Nile is The Builders. (2026-12-31)
 - Follow `docs/STORY_GUIDE.md` for every What If story and game, not only the Nile. Iz asked for the guidelines; parts not marked **Iz** are still suggestions. (2026-12-31)
 - A scientist character pops up for the science parts, in place of the Sage: `s.host('scientist')` and `lab()`. (2026-12-30)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
@@ -47,5 +48,5 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 
 - Start with `docs/CODE.md`. Every file has a `TAG:` at the top, and that page lists them all.
 - For each change Iz can see, add an entry at the top of `js/changelog.js`, run `npm run docs`, then `npm test`.
-- The plan for the Nile chapters is `docs/NILE_STORY.md`. After changing it or the Story Guide, run `node tools/plan_files.cjs OUT_FOLDER` and give Iz the new .txt and .pdf files.
+- The plan for the Nile chapters is `docs/NILE_STORY.md`. The next one is designed in `docs/TWO_LANDS.md`. After changing any of these or the Story Guide, run `node tools/plan_files.cjs OUT_FOLDER` and give Iz the new .txt and .pdf files.
 - New facts go in `js/data/facts.js` with a source before they go in the game.
