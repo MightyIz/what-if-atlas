@@ -130,7 +130,7 @@ Narmer, Hierakonpolis, Naqada, Buto, Tell el-Farkha, hieroglyph, palette, ivory,
 
 **We already have:** the Nile families, village child, scribe, boat captain, farmers, potter, fisher, animals, boats, towns, bread, grain and the store room.
 
-**New, about 21 drawings:** King Narmer in each crown, a northern and a southern town leader, a soldier, ivory, ebony, incense, wine, oil, copper, cedar wood, a papyrus sheet, the two crowns, the palette, and the six endings. Until they arrive, the game uses simple stand-ins from `js/art/icons.js`.
+**New, 21 drawings, in the game since v01.0030:** King Narmer in each crown, a northern and a southern town leader, a soldier, ivory, ebony, incense, wine, oil, copper, cedar wood, a papyrus sheet, the two crowns, the palette, and the six endings.
 
 ## Checked, and still to check
 

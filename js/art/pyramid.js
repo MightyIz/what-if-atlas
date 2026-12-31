@@ -10,6 +10,7 @@ import { rich } from '../core/words.js';
 import { hush, isReading, speak } from '../core/voice.js';
 import { icon } from './icons.js';
 import { person } from './people.js';
+import { potPicture } from './potpaint.js';
 import { frame, picture } from './studio.js';
 
 export const HIGH = 147, WIDE = 230, KID = 1.3;                 // meters. KID is how tall the player is drawn
@@ -24,13 +25,15 @@ const chance = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.545
 /** Each stop: the middle of the view, and how many meters fit across and up. */
 const STOPS = { block: { x: -21, y: 1.35, w: 4.6, t: 4 }, crew: { x: -15, y: 4.5, w: 17, t: 13 }, whole: { x: 0, y: 62, w: 262, t: 190 } };
 
-/** `share` is how much of the pyramid is built, from 0 to 1. `who` is the player's character. */
-function scene(share, who, onMove) {
+/** `share` is how much of the pyramid is built, from 0 to 1. `who` is the player's character, and `crew` has the marks on their block. */
+function scene(share, who, crew, onMove) {
   const el = h('canvas', { role: 'img', 'aria-label': 'The pyramid, with you standing in front of it' }), ctx = el.getContext('2d');
   const top = LAYERS.filter(([y, t]) => y + t <= highAt(share) + .01 || share >= 1), built = share <= 0 ? 0 : Math.max(LAYERS[0][1], top.length ? top.at(-1)[0] + top.at(-1)[1] : 0), rows = LAYERS.filter(([y]) => y < built - .01), white = share >= 1;
-  let W = 0, H = 0, view = null, job = 0, name = 'block', kid = null;
-  const me = person(who, { face: 'face-happy' }); me.setAttribute('width', 480); me.setAttribute('height', 680);
-  const img = new Image(); img.onload = () => { kid = img; draw(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(me));
+  let W = 0, H = 0, view = null, job = 0, name = 'block', kid = null, rock = null;
+  /** Turns an SVG picture into one that a canvas can draw. */
+  const load = (pic, w, h, then) => { pic.setAttribute('width', w); pic.setAttribute('height', h); const img = new Image(); img.onload = () => { then(img); draw(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(pic)); };
+  load(person(who, { face: 'face-happy' }), 480, 680, i => { kid = i; });
+  if (crew) load(potPicture({ shape: 'block', marks: crew.marks }), 900, 558, i => { rock = i; });
   const stop = n => { const s = STOPS[n], k = Math.min(W / s.w, H / s.t); return { x: s.x, y: s.y, k }; };
   const X = x => W / 2 + (x - view.x) * view.k, Y = y => H / 2 - (y - view.y) * view.k;
   const limit = v => { const a = stop('whole').k * .8, b = stop('block').k * 1.8; v.k = Math.max(a, Math.min(b, v.k)); v.x = Math.max(-150, Math.min(150, v.x)); v.y = Math.max(0, Math.min(150, v.y)); return v; };
@@ -73,10 +76,12 @@ function scene(share, who, onMove) {
     if (built) { ctx.beginPath(); ctx.moveTo(X(-half(0)), ground); ctx.lineTo(X(-half(built)), Y(built)); if (built < HIGH) ctx.lineTo(X(half(built)), Y(built)); ctx.lineTo(X(half(0)), ground); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke(); }
     ctx.fillStyle = '#efc57a'; ctx.fillRect(0, ground, W, Math.max(0, H - ground)); ctx.fillStyle = INK; ctx.fillRect(0, ground - 1.5, W, 3);
     // before the first layer, one block waits beside the player
-    if (!built) { const w = 2.3, t = LAYERS[0][1]; ctx.fillStyle = '#eed9a4'; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1, k * .03); ctx.fillRect(X(-21), Y(t), w * k, t * k); ctx.strokeRect(X(-21), Y(t), w * k, t * k); }
+    if (!built && !crew) { const w = 2.3, t = LAYERS[0][1]; ctx.fillStyle = '#eed9a4'; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1, k * .03); ctx.fillRect(X(-21), Y(t), w * k, t * k); ctx.strokeRect(X(-21), Y(t), w * k, t * k); }
     for (const [i, x] of [-13, -6.5, 1].entries()) stand('stone_haulers', white ? 'cheer' : 'pull', x, -.5 - i * .1, 3.5, time + i * 300);
     stand('stonecutter', white ? 'cheer' : 'work', -17.4, -.1, 2.3, time);
     if (built > 2 && !white) for (const x of [-.55, 0, .5]) stand('stone_haulers', 'pull', half(built) * x, built, 3.5, time);
+    // the block with the crew's mark, as high as the lowest layer. In the picture the block is 166 of 186 units high
+    if (rock) { const u = LAYERS[0][1] / 166 * k; ctx.drawImage(rock, X(-21.6), Y(-.1) - 176 * u, 300 * u, 186 * u); }
     // the player, always 1.3 meters tall
     const kh = KID * k, x = X(-22.2), y = Y(-.12);
     if (kid && kh > 5) ctx.drawImage(kid, x - kh * .357, y - kh * 1.01, kh * .714, kh * 1.02);
@@ -86,17 +91,17 @@ function scene(share, who, onMove) {
       tag('You', x, tip - len - 14);
     }
     // a ruler beside whatever is in view: a block up close, and the finished height from far away
-    if (k > 45) ruler(-19.5, 0, LAYERS[0][1], '1.5 meters'); else if (H / k > 150) ruler(WIDE / 2 - 4, 0, HIGH, '147 meters');
+    if (k > 45) ruler(crew ? -18.95 : -19.5, 0, LAYERS[0][1], '1.5 meters', !!crew); else if (H / k > 150) ruler(WIDE / 2 - 4, 0, HIGH, '147 meters');
   }
   function tag(text, x, y) {
     ctx.font = '800 16px Grandstander, Andika, sans-serif'; const w = ctx.measureText(text).width + 16, l = Math.max(4, Math.min(W - w - 4, x - w / 2));
     ctx.beginPath(); ctx.roundRect(l, y - 13, w, 26, 9); ctx.fillStyle = '#fff8e3'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.fill(); ctx.stroke();
     ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, l + w / 2, y + 1);
   }
-  function ruler(x, y0, y1, text) {
+  function ruler(x, y0, y1, text, above) {
     const px = X(x), a = Y(y0), b = Y(y1);
     for (const [w, c] of [[7, '#fff'], [3, INK]]) { ctx.beginPath(); ctx.moveTo(px, a); ctx.lineTo(px, b); for (const y of [a, b]) { ctx.moveTo(px - 8, y); ctx.lineTo(px + 8, y); } ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); }
-    tag(text, px, (a + b) / 2);
+    tag(text, px, above ? b - 24 : (a + b) / 2);
   }
   /** Zooms so that the middle glides the way a camera would: fast when far out, slow when close. */
   function go(n, quick) {
@@ -132,15 +137,16 @@ function scene(share, who, onMove) {
   return { el, go, get view() { return view; } };
 }
 
-/** Opens the screen over the game. `g` gives the stones, and `label` is on the button that closes it. */
-export function showPyramid(s, T, label = 'Back to the map') {
+/** Opens the screen over the game. `label` is on the button that closes it. `back` is the game's Back button, when this
+ * screen is a page of its own. */
+export function showPyramid(s, T, label = 'Back to the map', back = null) {
   return new Promise(done => {
     const g = s.g, share = g.blocks / g.need, high = Math.round(highAt(share)), so = share >= 1 ? T.so.all : high > 2 ? T.so.some : g.blocks ? T.so.first : T.so.none, ramp = share < 1 && high > 2 ? forLevel(T.so.ramp, s.level) : '';
     const fill = w => w.replace('{me}', Math.round(HIGH / KID)).replace('{high}', high).replace('{done}', Math.floor(share * 100)).replace('{real}', (Math.round(REAL / g.need / 100) * 100).toLocaleString('en-US'));
     const words = h('p', { class: 'words', 'aria-live': 'polite' }); let text = '';
     const buttons = T.stops.map(([id, name, art]) => h('button', { type: 'button', 'data-stop': id, onclick: () => view.go(id) }, art === 'pyramid' ? picture('pyramid_stage_5', null, 'icon', true) : icon(art), h('span', {}, name)));
-    const view = scene(share, s.p.who, id => {
-      const next = fill(forLevel(T[id], s.level)) + (id === 'whole' ? ' ' + fill(forLevel(so, s.level)) + ramp : ''); if (next === text) return;
+    const view = scene(share, s.p.who, g.crew, id => {
+      const next = fill(forLevel(T[id], s.level)) + (id === 'whole' ? ' ' + fill(forLevel(so, s.level)) + ramp : id === 'block' && g.crew ? ' ' + forLevel(T.mark, s.level).replace('{crew}', g.crew.name) : ''); if (next === text) return;
       text = next; words.replaceChildren(...rich(text).filter(Boolean));
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stop === id)));
       if (isReading()) speak(text); else hush();
@@ -148,7 +154,7 @@ export function showPyramid(s, T, label = 'Back to the map') {
     const close = () => { hush(); box.remove(); if (s.alive()) done(); };
     const box = h('section', { class: 'bigpyramid', 'aria-label': T.title }, view.el, h('div', { class: 'under' },
       h('div', { class: 'said' }, words, h('button', { class: 'hear', type: 'button', 'aria-label': 'Read this to me', onclick: () => speak(text) }, icon('speaker'))),
-      h('div', { class: 'stops', role: 'group', 'aria-label': 'How close to look' }, buttons), h('button', { class: 'big', type: 'button', onclick: close }, label)));
+      h('div', { class: 'stops', role: 'group', 'aria-label': 'How close to look' }, buttons), h('div', { class: back ? 'withback' : '' }, back, h('button', { class: 'big', type: 'button', onclick: close }, label))));
     document.getElementById('app').append(box);
     box.view = view;                                              // for the tests
   });

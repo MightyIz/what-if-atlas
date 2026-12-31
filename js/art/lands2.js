@@ -1,9 +1,10 @@
 /* The What If Atlas: the pictures of the Nile, chapter 2, The Two Lands.
  * TAG: ART-LANDS2
  * The map with the boat, the boat being loaded, the four towns, the papyrus test, name signs, the palette and the endings.
- * Goods, crowns and endings are drawn in js/art/icons.js until Iz's studio art arrives. Then name each graphic in STUDIO. */
+ * The goods and crowns are studio graphics too: FROM_STUDIO in js/art/icons.js says which. */
 import { h, svg, calm } from '../core/dom.js';
 import { fullMap, nileLine, spot } from './map.js';
+import { islandPicture } from './endings.js';
 import { icon, iconShape } from './icons.js';
 import { isStudio, picture, sprite } from './studio.js';
 import { GOODS, TOWNS } from '../data/lands2.js';
@@ -18,7 +19,7 @@ const small = (name, x, y, size) => `<g transform="translate(${x} ${y}) scale(${
 /** Three hearts, full or empty. */
 export const hearts = n => h('span', { class: 'hearts', role: 'img', 'aria-label': `${n} of ${RULES.hearts} hearts` }, Array.from({ length: RULES.hearts }, (_, i) => icon(i < n ? 'heart' : 'noheart')));
 /** The hearts of a town, or a shield if soldiers hold it. */
-export const mood = t => t.soldiers ? h('span', { class: 'hearts', role: 'img', 'aria-label': 'Held by soldiers' }, icon('soldiers')) : hearts(t.hearts);
+export const mood = t => t.soldiers ? h('span', { class: 'hearts', role: 'img', 'aria-label': 'Held by soldiers' }, icon('shield')) : hearts(t.hearts);
 
 // --- The map of the whole river, with the boat on it --------------------------------------------------------
 export function riverMap(g, { onPick }) {
@@ -68,17 +69,15 @@ export function wishes(g) {
 }
 
 // --- A visit to a town ------------------------------------------------------------------------------------------
-/** People who stand in for the leaders until the studio has drawn them. */
-const LEADERS = { hierakonpolis: 'farmer_woman', naqada: 'potter', buto: 'fisher', farkha: 'farmer_man' };
 export function townView(id, t, { hungry = false, cheer = false } = {}) {
-  const north = TOWNS[id].land === 'The north', sad = t.soldiers || hungry, i = Object.keys(LEADERS).indexOf(id);
+  const north = TOWNS[id].land === 'The north', sad = t.soldiers || hungry, i = Object.keys(TOWNS).indexOf(id);
   const el = svg(`<svg class="valley" viewBox="0 0 800 470" role="img" aria-label="${TOWNS[id].name}${t.soldiers ? ', with its doors shut' : ''}">
     <rect width="800" height="470" fill="${t.soldiers ? '#c3ccd0' : '#a5dcf2'}"/><circle cx="700" cy="70" r="36" fill="#ffd45e" stroke="${INK}" stroke-width="5" opacity="${t.soldiers ? .3 : 1}"/>
     <path d="M0 210Q${north ? '200 190 400 205T800 200' : '120 110 260 180T520 150T800 190'}V470H0Z" fill="${north ? '#7cc04b' : '#e5b469'}" stroke="${INK}" stroke-width="5"/>
     <path d="M-10 300Q200 270 420 290T810 280V480H-10Z" fill="${north ? '#8fd05c' : '#f3cf7f'}" stroke="${INK}" stroke-width="5"/><path d="M-10 400Q200 380 420 396T810 388V480H-10Z" fill="#4fb3d9" stroke="${INK}" stroke-width="5"/>
     ${sprite(`nile_town_${id === 'hierakonpolis' ? 'large' : 'medium'}`, 210, 330, 400)}
-    ${t.soldiers ? small('soldiers', 60, 250, 110) + small('soldiers', 300, 250, 110) : ''}
-    ${t.soldiers ? '' : sprite(LEADERS[id], 440, 372, 250, cheer ? 'cheer' : 'idle')}
+    ${t.soldiers ? sprite('soldier', 110, 378, 250) + sprite('soldier', 320, 378, 250) : ''}
+    ${sprite(north ? 'northern_town_leader' : 'southern_town_leader', 450, 372, 270, sad ? 'frown' : cheer ? 'cheer' : 'idle')}
     ${sprite(`nile_family_${i + 1}`, 590, 378, 210, sad ? 'hungry' : cheer ? 'happy' : 'idle')}
     ${sprite(STUDIO.boat, 700, 462, 230)}</svg>`);
   return h('div', { class: 'scene town-view' }, el, h('div', { class: 'when' }, TOWNS[id].name, mood(t)));
@@ -143,11 +142,6 @@ export function carve(p, { tools, onChange, onFull }) {
 }
 
 // --- The endings -----------------------------------------------------------------------------------------------------------
-/** Stand-in scenes: [town picture, big icon, families, sky]. */
-const SCENES = { one: ['nile_town_large', 'crowns', 3, '#a5dcf2'], crowns: ['nile_town_medium', 'redcrown', 2, '#a5dcf2'], city: ['nile_town_large', 'city2', 3, '#a5dcf2'], letters: ['nile_town_medium', 'papyrus', 2, '#a5dcf2'], angry: ['nile_town_medium', 'soldiers', 1, '#b9c4c9'], friends: ['nile_town_small', 'boat', 2, '#a5dcf2'] };
-export function landsEnding(id, { found = true, moving = false } = {}) {
-  const [town, sign, folk, sky] = SCENES[id], anim = !moving || calm() ? null : id === 'angry' ? 'hungry' : 'happy';
-  const el = svg(`<svg viewBox="0 0 320 200" aria-hidden="true">${found ? `<rect width="320" height="200" fill="${sky}"/>` : ''}<g><ellipse cx="160" cy="166" rx="146" ry="26" fill="#8ac653" stroke="${INK}" stroke-width="4"/>
-    ${sprite(town, 92, 166, 170, null)}${id === 'crowns' ? small('whitecrown', 150, 20, 60) : ''}${small(sign, id === 'crowns' ? 214 : 180, 20, 66)}${Array.from({ length: folk }, (_, i) => sprite(`nile_family_${i + 1}`, 178 + i * 48, 182, 100, anim)).join('')}</g></svg>`);
-  return h('div', { class: 'ending' + (found ? '' : ' hidden-one') }, el, found ? null : h('b', { 'aria-hidden': 'true' }, '?'));
-}
+/** The studio graphic for each ending in js/data/lands2.js. */
+const SCENES = { one: 'ending_one_egypt', crowns: 'ending_the_two_kings', city: 'ending_the_city_in_the_middle', letters: 'ending_the_land_of_letters', angry: 'ending_the_quiet_angry_river', friends: 'ending_good_neighbors' };
+export const landsEnding = (id, options) => islandPicture(SCENES[id], { ...options, sky: id === 'angry' ? '#b9c4c9' : undefined, sun: id !== 'angry' });

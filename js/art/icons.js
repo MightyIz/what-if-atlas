@@ -3,6 +3,7 @@
  * Each is drawn in a 64 by 64 box. Use icon('name'). */
 import { svg } from '../core/dom.js';
 import { pageOf } from '../data/words.js';
+import { picture } from './studio.js';
 const I = '#1b1b1b';
 const p = (d, f = 'none', w = 3.5) => `<path d="${d}" fill="${f}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const stalk = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">` + p('M0 0V-34') + [-1, 1].map(k => [0, 9, 18].map(d => `<ellipse cx="${k * 5}" cy="${-22 - d}" rx="4" ry="6.500" transform="rotate(${k * 24} ${k * 5} ${-22 - d})" fill="#f3bd3c" stroke="${I}" stroke-width="2.500"/>`).join('')).join('') + '</g>';
@@ -64,19 +65,7 @@ const ICONS = {
   // For The Two Lands. These stand in until Iz's studio has drawn them
   heart: p('M32 56Q6 38 8 22Q10 9 21 9Q29 9 32 18Q35 9 43 9Q54 9 56 22Q58 38 32 56Z', '#e0455a'),
   noheart: p('M32 56Q6 38 8 22Q10 9 21 9Q29 9 32 18Q35 9 43 9Q54 9 56 22Q58 38 32 56Z', '#fff'),
-  ivory: p('M10 10Q14 42 56 54Q30 60 14 44Q2 30 10 10Z', '#fff6dc') + p('M18 36Q26 46 38 50', 'none', 2.5),
-  ebony: p('M8 38L42 16Q52 14 56 24L22 48Q10 50 8 38Z', '#3a2b2b') + `<ellipse cx="14" cy="42" rx="7" ry="8" transform="rotate(-30 14 42)" fill="#6b4c44" stroke="${I}" stroke-width="3"/>`,
-  incense: p('M12 38H52Q50 56 32 56Q14 56 12 38Z', '#c4703c') + p('M20 38Q24 28 32 30Q42 28 44 38Z', '#8a5a38') + p('M28 24q-6 -6 0 -11t0 -9M38 24q-6 -6 0 -11t0 -9', 'none', 3),
-  palette: p('M32 6Q52 8 52 32Q52 56 32 58Q12 56 12 32Q12 8 32 6Z', '#6f8580') + `<circle cx="32" cy="38" r="8" fill="#55696a" stroke="${I}" stroke-width="3"/>` + p('M22 20H42M25 27H39', 'none', 3),
-  wine: p('M24 6H40V16Q50 24 46 40Q42 54 34 60H30Q22 54 18 40Q14 24 24 16Z', '#b86a45') + p('M24 12Q12 14 17 24M40 12Q52 14 47 24', 'none', 3.5) + p('M24 32Q32 26 40 32Q40 44 32 44Q24 44 24 32Z', '#7d2a55', 2.5),
-  oil: p('M26 8H38V16Q52 24 52 40Q50 56 32 58Q14 56 12 40Q12 24 26 16Z', '#d9a066') + p('M32 26Q40 36 40 41Q40 48 32 48Q24 48 24 41Q24 36 32 26Z', '#e8c33a', 2.5),
-  copper: p('M14 14Q32 22 50 14Q44 32 52 50Q32 42 12 50Q20 32 14 14Z', '#e08a4c') + p('M26 26H38M26 36H38', 'none', 2.5),
-  cedar: p('M6 26L48 14Q58 14 58 24Q58 32 52 34L12 46Z', '#b5713d') + `<ellipse cx="11" cy="36" rx="7" ry="10" fill="#e6b27c" stroke="${I}" stroke-width="3"/><ellipse cx="11" cy="36" rx="2.500" ry="4" fill="none" stroke="${I}" stroke-width="2"/>`,
-  soldiers: p('M50 6V60', 'none', 4.5) + p('M50 2L57 16H43Z', '#e08a4c') + p('M8 20Q24 6 38 20V54Q24 60 8 54Z', '#fff6dc') + p('M14 26Q20 22 22 30Q18 34 14 32ZM28 40Q34 36 34 44Q30 48 26 46Z', '#8a5a38', 2),
-  whitecrown: p('M14 54Q12 30 24 20Q26 6 34 6Q42 8 40 20Q52 32 50 54Q32 60 14 54Z', '#fffdf5'),
-  redcrown: p('M10 54L14 30H40L46 6H54L52 54Q32 60 10 54Z', '#d8483e') + p('M40 30Q26 26 28 16Q32 10 36 16', 'none', 3),
-  crowns: p('M18 44Q18 24 26 16Q28 4 34 4Q40 6 38 16Q46 24 46 44Z', '#fffdf5') + p('M10 58L13 36H40L46 14H54L52 58Q32 63 10 58Z', '#d8483e') + p('M38 36Q24 32 26 24', 'none', 3),
-  papyrus: p('M12 10H52V54H12Z', '#ecd9a0') + p('M12 10Q6 14 12 18M52 46Q58 50 52 54', '#d3b874', 3) + p('M20 20H44M20 28H44M20 36H38', 'none', 3),
+  shield: p('M50 6V60', 'none', 4.5) + p('M50 2L57 16H43Z', '#e08a4c') + p('M8 20Q24 6 38 20V54Q24 60 8 54Z', '#fff6dc') + p('M14 26Q20 22 22 30Q18 34 14 32ZM28 40Q34 36 34 44Q30 48 26 46Z', '#8a5a38', 2),
   strips: [10, 20, 30, 40].map(x => p(`M${x + 2} 10H${x + 12}V54H${x + 2}Z`, '#dcc98a', 2.5)).join(''),
   crossed: [10, 20, 30, 40].map(x => p(`M${x + 2} 8H${x + 10}V56H${x + 2}Z`, '#dcc98a', 2.5)).join('') + [12, 28, 44].map(y => p(`M6 ${y}H58V${y + 8}H6Z`, '#c3b06c', 2.5)).join(''),
   chisel: p('M26 6H38V30H26Z', '#c98d45') + p('M27 30H37L35 58L29 54Z', '#e08a4c'),
@@ -90,5 +79,12 @@ const ICONS = {
   speaker: p('M6 24H18L34 10V54L18 40H6Z', '#fff') + p('M42 22Q50 32 42 42M50 14Q64 32 50 50'),
   quiet: p('M6 24H18L34 10V54L18 40H6Z', '#fff') + p('M44 24L58 40M58 24L44 40'),
 };
-export const icon = (name, label = '') => svg(`<svg class="icon" ${pageOf(name) && `data-item="${pageOf(name)}"`} viewBox="0 0 64 64" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ICONS[name]}</svg>`);
+/** Names that the game's words use for a graphic from the studio. icon() draws the studio's picture for them. */
+export const FROM_STUDIO = {
+  ivory: 'ivory', ebony: 'ebony', incense: 'incense', palette: 'stone_palette', wine: 'wine_jar', oil: 'oil_jar', copper: 'copper', cedar: 'cedar_wood', soldiers: 'soldier',
+  whitecrown: 'king_narmer_white_crown', redcrown: 'king_narmer_red_crown', crowns: 'the_two_crowns', papyrus: 'papyrus_sheet',
+};
+const named = (el, label) => { if (label) { el.removeAttribute('aria-hidden'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); } return el; };
+export const icon = (name, label = '') => FROM_STUDIO[name] ? named(picture(FROM_STUDIO[name], null, 'icon', true), label)
+  : svg(`<svg class="icon" ${pageOf(name) && `data-item="${pageOf(name)}"`} viewBox="0 0 64 64" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ICONS[name]}</svg>`);
 export const iconShape = name => ICONS[name];

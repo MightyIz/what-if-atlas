@@ -25,18 +25,18 @@ const RUNS = [
   await Promise.all(RUNS.map(async t => {
     const ctx = await browser.newContext({ viewport: { width: t.size[0], height: t.size[1] }, hasTouch: true, reducedMotion: 'reduce' }), page = await ctx.newPage(), bad = m => problems.push(`${t.name}: ${m}`);
     page.setDefaultTimeout(6000); page.on('pageerror', e => bad('error: ' + e.message));
-    const big = () => page.locator('.acts .big:enabled').last().click(), back = page.locator('.acts .back');
+    const big = () => page.locator('.acts .big:enabled, .bigpyramid .big').last().click(), back = page.locator('.acts .back, .bigpyramid .back');      // the pyramid screen has its own buttons
     /** What the player sees, without the how-to-say notes (shown once) and with a question's answers in a fixed order. */
     const see = () => page.evaluate(() => {
       const text = e => { const c = e.cloneNode(true); c.querySelectorAll('.say, .back').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').replace(/ ([.,:!?])/g, '$1').trim(); };
-      const acts = document.querySelector('.acts');
-      return JSON.stringify([text(document.querySelector('.words')), [...acts.querySelectorAll('button:not(.back)')].map(text).sort(), [...document.querySelectorAll('.show .stats, .show h1, .show .when, .show .cell')].map(text), document.querySelectorAll('.board [data-on] .drop').length]);
+      const over = document.querySelector('.bigpyramid'), acts = over || document.querySelector('.acts');
+      return JSON.stringify([text((over || document).querySelector('.words')), [...acts.querySelectorAll('button:not(.back)')].map(text).sort(), [...document.querySelectorAll('.show .stats, .show h1, .show .when, .show .cell')].map(text), document.querySelectorAll('.board [data-on] .drop').length]);
     });
     /** Waits until the page has something to tap and has stopped changing. */
     const still = async () => {
       let was = '';
       for (let i = 0; i < 80; i++) {
-        const now = await page.evaluate(() => document.querySelector('.who, .crowd, .page') ? 'over' : document.querySelector('.acts button:enabled, .cell:enabled, .chip:enabled') ? document.querySelector('.panel').textContent + document.querySelectorAll('.show *').length : '');
+        const now = await page.evaluate(() => document.querySelector('.who, .crowd, .page') ? 'over' : document.querySelector('.acts button:enabled, .bigpyramid .big, .cell:enabled, .chip:enabled') ? document.querySelector('.panel').textContent + document.querySelectorAll('.show *, .bigpyramid *').length : '');
         if (now && now === was) return now; was = now; await page.waitForTimeout(45);
       }
       throw Error('the page never settled');

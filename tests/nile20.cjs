@@ -22,7 +22,7 @@ const problems = [];
   {
     const page = await browser.newPage(); await page.goto(base);
     problems.push(...await page.evaluate(async () => {
-      const R = await import('./js/chapter/rules20.js'), T = await import('./js/data/nile20.js'), { FACTS } = await import('./js/data/facts.js'), { compare } = await import('./js/chapter/nile20.js'), out = [];
+      const R = await import('./js/chapter/rules20.js'), T = await import('./js/data/nile20.js'), { FACTS } = await import('./js/data/facts.js'), { compare, STEPS } = await import('./js/chapter/nile20.js'), out = [];
       const play = (level, acts, skip) => {
         const g = R.newState(level);
         while (g.year <= 20 && !R.done(g)) {
@@ -50,7 +50,8 @@ const problems = [];
       { const g = R.newState(8); R.riverRises(g); const was = JSON.stringify(g); R.forecast(g); if (JSON.stringify(g) !== was) out.push('looking ahead changed the game'); }
       for (const [id] of R.goals(R.newState(8))) if (!T.GOALS[id]) out.push('no words for the goal ' + id);
       for (const k in T.LESSONS) if (!T.TIPS[k]) out.push('a lesson without a tip: ' + k);
-      const g = play(8, 6, 0); g.took = g.year - 1; for (const r of compare(g)) for (const f of r.facts) if (!FACTS[f]) out.push('no fact ' + f);
+      const g = play(8, 6, 0); g.took = g.year - 1; g.crew = { name: 'Stars of Khufu', marks: [] }; for (const r of compare(g)) for (const f of r.facts) if (!FACTS[f]) out.push('no fact ' + f);
+      for (const x of ['arts', 'science', 'history', 'geography']) if (!STEPS.some(p => p.teaches?.includes(x))) out.push(`20 Years on the Nile does not teach ${x}`);
       return [...new Set(out)];
     }));
     await page.close();
@@ -182,7 +183,17 @@ const problems = [];
         await big();
         const g = await game();
         if ([5, 10, 15].includes(y) && g.blocks < g.need) { await page.locator('.acts .card').first().waitFor(); await look('question'); await page.locator('.acts [data-id="0"]').click(); await big(); }
+        if (y === 1) {                                                               // the crew picks a name and paints its mark, which then stands beside the player
+          await page.locator('.acts .card').first().waitFor(); y0 = 2; await look('crew-name'); await page.locator('.acts .card').first().click();
+          await page.locator('.working .canvas').waitFor(); await look('crew-blank');
+          await page.locator('[data-tool=star]').click(); const b = await page.locator('.working .canvas').boundingBox(), at = (x, y) => [b.x + b.width * x, b.y + b.height * y]; await page.touchscreen.tap(...at(.3, .5));
+          await page.locator('[data-paint=black]').click(); await page.locator('[data-tool=brush]').click(); await page.mouse.move(...at(.5, .7)); await page.mouse.down(); await page.mouse.move(...at(.65, .3), { steps: 5 }); await page.mouse.move(...at(.8, .7), { steps: 5 }); await page.mouse.up();
+          await look('crew-paint'); await big(); await page.locator('.bigpyramid').waitFor();
+          const c = (await game()).crew; if (c?.name !== 'Stars of Khufu' || c.marks.length !== 2 || c.marks[0].t !== 'star' || c.marks[1].p.length < 8) bad('the crew’s mark was not kept: ' + JSON.stringify(c));
+          if (!/mark/.test(await page.locator('.bigpyramid .words').textContent())) bad('the pyramid screen does not mention the mark');
+        }
         const came = await extras();
+        if (y === 1 && await extras() !== 'bomb') bad('no Fact Bomb after the crew’s mark');
         if (y === 1 && t.level < 12 && !/pyramid/.test(came)) bad('the pyramid screen did not open after the first stones');
         if (g.blocks >= g.need) { if (!/pyramid/.test(came)) bad('the pyramid screen did not open at the end'); break; }
       }
@@ -199,6 +210,7 @@ const problems = [];
         if (await game()) bad('a finished game was not cleared');
         await page.locator('[data-player]').click(); await page.getByText('My journal').click(); await look('book');
         if (!/Ending: /.test(await page.locator('.book .page:not(.endings):not(.found)').first().innerText())) bad('the journal page is missing');
+        if (await page.locator('.book .mypot').count() !== 1) bad('the crew’s mark is not in the journal');
       }
       console.log(`✓ level ${t.level}`);
     } catch (e) {
