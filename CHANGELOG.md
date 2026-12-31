@@ -3,6 +3,50 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0022 (2026-12-30)
+
+- Your Egypt is now a list of cards, one for each topic, in both games. Tap a card and it flips over to Real Egypt, with a picture of an Egyptian family.
+- Tap again to flip it back and compare. The finger points at the next card to flip, and a line at the top counts them.
+- With reading aloud on, each card reads itself when it flips.
+
+## v01.0021 (2026-12-30)
+
+- Your Egypt and Real Egypt are now a page each, in both games. Your own character stands on Your Egypt, with everyone who is playing.
+- The next button opens Real Egypt, where an Egyptian family welcomes you. Back goes to your page again, to compare.
+- The words are bigger, because each story now has the whole width of the screen. The links to sources are still on Real Egypt at levels 10 and 12.
+
+## v01.0020 (2026-12-30)
+
+- Dates can be tapped. A timeline pops up and shows how many years ago it was, next to the first farms, the first king, the Great Pyramid, year 1 and today.
+- The pop-up explains BCE, Before the Common Era, and why its numbers count backward. Older players also see how to work out the years.
+- It counts long lives, too: about 88 people who each live to be 80, one after another, reach back to the first villages.
+- The game now writes BCE instead of BC. They are the same years.
+
+## v01.0019 (2026-12-30)
+
+- The side view of the river rising and falling is much bigger. It fills all the space above the Sage, or beside him on an iPad on its side.
+- The fields step up much higher, so the water has a long way to climb and to go back down.
+- Fixed: since v01.0011, this picture had been squeezed into a thin strip.
+
+## v01.0018 (2026-12-30)
+
+- A bouncy finger points at what to tap. Look for it on Build on the map, Share out the food, the pots in the soil test, and the button that finishes building, planting or sharing.
+- The finger moves on to the next pot after each one is watered. On a button that is not ready yet, it waits until the job is done.
+- Build on the map always stays in sight. On a phone it could slip below the bottom of the screen.
+- The yellow buttons in the 20 Years on the Nile practice year have the finger too.
+
+## v01.0017 (2026-12-30)
+
+- A Back button beside Next, in both games. Tapped ahead by accident? Back returns to the page before, and the choice made there can be changed.
+- Back also works across turns, so an early tap on I'm ready is easy to fix. Huts, fields and town plans are still there when you go back.
+- A question that was missed once does not earn a star after going back.
+- The Sage flashes and blinks for about 5 seconds when he starts to talk, up from 2.
+- Back stops at chapter 1's ending and at the journals, because those are already written down.
+
+## v01.0016 (2026-12-30)
+
+- The Sage flashes gold and blinks each time he starts to talk, so children look at him for the message.
+
 ## v01.0015 (2026-12-30)
 
 - Iz has a pencil on every screen. Tap it to write down a change, tap Send, and the note goes straight to Claude. The game waits, then carries on right where it was.

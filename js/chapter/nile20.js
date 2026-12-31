@@ -8,9 +8,9 @@ import { person } from '../art/people.js';
 import { picture } from '../art/studio.js';
 import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20.js';
 import { player, savePlayer } from '../core/store.js';
-import { hush, speak } from '../core/voice.js';
+import { hush } from '../core/voice.js';
 import { meet, rich } from '../core/words.js';
-import { FACTS } from '../data/facts.js';
+import { flipCards } from '../core/flipcards.js';
 import * as T from '../data/nile20.js';
 import * as R from './rules20.js';
 
@@ -98,9 +98,9 @@ async function year(s) {
         : before < half && g.blocks >= half ? { 6: 'Wow, half of the pyramid is done!', 8: 'The pyramid is half built. You can see it for miles!' }
           : r.stones ? { 6: 'Good work this year!', 8: `Year ${y} is over. The pyramid is growing!` } : { 6: 'The year is over. No new stones yet.', 8: `Year ${y} is over. No stones went up. Builders need bread and beer first.` },
   r.hungry.length ? 'face-sad' : r.wait ? 'face-surprised' : 'face-happy');
-  await new Promise(done => s.acts(h('ul', { class: 'sums' }, row('stone', 'Stones on the pyramid', '+' + r.stones), row('family', 'New people', '+' + grew),
+  await s.turn(() => new Promise(done => s.acts(h('ul', { class: 'sums' }, row('stone', 'Stones on the pyramid', '+' + r.stones), row('family', 'New people', '+' + grew),
     g.towns.elephantine.granite > cut ? row('granite', 'Granite cut', '+' + r.cut) : null, r.spoiled ? row('basket', 'Grain that spoiled. Store rooms help', '−' + r.spoiled) : null),
-  button(R.done(g) || g.year > R.RULES.years ? 'See your story' : `Go to year ${g.year}`, () => { if (s.alive()) { hush(); s.acts(); done(); } })));
+  button(R.done(g) || g.year > R.RULES.years ? 'See your story' : `Go to year ${g.year}`, () => { if (s.alive()) { hush(); s.acts(); done(); } }))));
   if ([5, 10, 15].includes(y) && !R.done(g)) await s.ask(pictured(T.QUESTIONS[y]));
 }
 
@@ -138,15 +138,21 @@ async function surprise(s, { board, paint }, id) {
 async function sand(s) {
   const g = s.g, off = [];
   s.say(T.SAND.say, 'face-talk');
-  for (let got; (got = await s.pick(T.SAND.options, { off })) !== 'damp';) { off.push(got); s.say(T.SAND.no[got], 'face-surprised'); }
-  if (!off.length) g.stars++;
+  for (let got; (got = await s.pick(T.SAND.options, { off })) !== 'damp';) { off.push(got); s.miss('sand'); s.say(T.SAND.no[got], 'face-surprised'); }
+  if (s.fresh('sand')) g.stars++;
   g.damp = true; g.phase = 'plan'; s.save();
   await s.tell(T.SAND.yes, 'face-happy', 'Plan the year');
 }
 
 // --- Planning: tap towns, send boats, then finish the year ---------------------------------------------------------
 /** With `lesson`, it is the practice year: only the lesson's next step works, and the Sage says what it is. */
-function plan(s, { board, paint, help }, on, lesson) {
+async function plan(s, map, on, lesson) {
+  const { why } = await s.turn(before => planning(s, map, on, lesson, before), now => { Object.assign(s.g, JSON.parse(now.g)); map.paint(); }, { own: true });
+  return why;
+}
+/** Resolves with the game as the player left it, and why they stopped. `before` is that same thing, if they came back to change the plan. */
+function planning(s, { board, paint, help }, on, lesson, before) {
+  if (before && !lesson) { Object.assign(s.g, JSON.parse(before.g)); s.save(); paint(); }
   const g = s.g, undo = [], hints = s.level < 12;
   let at = 0, times = 0;
   const now = () => lesson?.[at], may = what => !lesson || now().do === what, mark = what => lesson && now().do === what ? ' point' : '';
@@ -163,14 +169,14 @@ function plan(s, { board, paint, help }, on, lesson) {
         if (now().do === 'grain') at--;                          // the boat's card was closed, so drag again
         const l = now(), tap = l.town || l.do === 'tap';
         s.say(l.town ? T.LEARN.again : l.say, 'face-talk');
-        if (l.do === 'next') { board.open(false); return s.next().then(() => { did('next'); main(); }); }
+        if (l.do === 'next') { board.open(false); const read = s.next(); if (!at) s.addBack(); return read.then(() => { did('next'); main(); }); }
         if (l.do === 'finish') s.acts(button('Finish the year', finish, { class: 'big point' }));
         if (tap) { board.select('memphis'); board.demo('memphis'); } else if (l.from) board.demo(l.from, l.to);
         return;
       }
       const a = R.advice(g), tip = hints ? fill(T.TIPS[a.tip], { a: a.id && nameOf(a.id), b: a.to && nameOf(a.to) }) : T.PLAN12;
       s.say(note || tip, note ? 'face-surprised' : a.tip === 'done' ? 'face-happy' : 'face-talk');
-      s.acts(h('div', { class: 'two' }, undo.length ? h('button', { class: 'undo', type: 'button', onclick: () => { Object.assign(g, JSON.parse(undo.pop())); changed(); main(); } }, 'Undo') : null, button(`Finish year ${g.year}`, finish)));
+      s.acts(h('div', { class: 'two' }, undo.length ? h('button', { class: 'undo', type: 'button', onclick: () => { Object.assign(g, JSON.parse(undo.pop())); changed(); main(); } }, 'Undo') : before ? null : s.back(), button(`Finish year ${g.year}`, finish)));
       if (!note && hints && a.id) board.demo(a.id, a.to);
       board.select(!note && hints && a.id && !a.to ? a.id : null);
     }
@@ -186,7 +192,7 @@ function plan(s, { board, paint, help }, on, lesson) {
       }
       leave();
     }
-    const leave = why => { finished = true; help.hidden = true; board.open(false); s.acts(); done(why); };
+    const leave = why => { finished = true; help.hidden = true; board.open(false); s.acts(); done({ g: JSON.stringify(g), why }); };
     const open = card => { board.stopDemo(); s.card({ face: 'face-happy', onClose: () => main(), ...card }); };
 
     on.help = () => {
@@ -309,9 +315,7 @@ export function compare(g) {
   ];
 }
 async function timelines(s) {
-  s.show(h('div', { class: 'times' }, h('div', { class: 'heads' }, h('h2', {}, 'Your Egypt'), h('h2', {}, 'Real Egypt')), compare(s.g).map(r => h('article', {}, h('h3', {}, pic(r.pic), r.title, h('button', { class: 'hear', type: 'button', 'aria-label': `Read aloud: ${r.title}`, onclick: () => speak(`${r.title}. Your Egypt: ${r.mine} Real Egypt: ${r.real}`) }, icon('speaker'))), h('p', { class: 'mine' }, rich(r.mine)),
-    h('div', { class: 'real' }, h('p', {}, rich(r.real)), s.level >= 10 && h('details', {}, h('summary', {}, 'How do we know?'), r.facts.flatMap(f => FACTS[f].slice(1)).filter((x, i, a) => a.indexOf(x) === i).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, name))))))));
-  await s.tell(T.TIMELINES, 'face-talk', 'I read them');
+  await flipCards(s, compare(s.g), pic, T.TIMELINES);
   s.say(T.WHATIF.ask);
   s.g.whatif = await s.pick(T.WHATIF.options.map(([label, i]) => ({ id: label, label, icon: pic(i) }))); s.save();
 }
@@ -336,4 +340,4 @@ async function end(s) {
   await s.tell(T.END, 'face-happy', 'Close the book');
 }
 
-export const STEPS = [{ run: intro }, ...Array.from({ length: R.RULES.years }, () => ({ run: year })), { run: ending }, { run: timelines }, { run: journal }, { run: end }];
+export const STEPS = [{ run: intro }, ...Array.from({ length: R.RULES.years }, () => ({ run: year })), { run: ending }, { run: timelines }, { run: journal, keep: true }, { run: end, keep: true }];

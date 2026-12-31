@@ -35,6 +35,7 @@ const problems = [];
     page.on('pageerror', e => bad('error: ' + e.message));
     page.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|Failed to load/.test(m.text())) bad('console: ' + m.text()); });
     let n = 0;
+    await page.addInitScript(() => new MutationObserver(all => all.forEach(m => { if (m.target.matches?.('.sage.talking')) window.flashes = (window.flashes || 0) + 1; })).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] }));
     const look = async name => {
       const r = await page.evaluate(() => {
         const small = [...document.querySelectorAll('button:not(.w), a, input, textarea, summary, .hit')].filter(e => e.offsetParent !== null || e.classList.contains('hit')).map(e => [e, e.getBoundingClientRect()])
@@ -211,7 +212,16 @@ const problems = [];
       await page.reload(); await page.locator('.finale').waitFor(); if (await page.locator('.finale h1').textContent() !== name || !await page.locator('.new').count()) bad('the ending changed after a reload');
       await big();
       await pass(); await page.locator('.times').waitFor(); await look('timelines');            // 6 timelines
-      if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-times.png`) });
+      if (await page.locator('.times .folk .person').count() !== t.levels.length) bad('the players are not on Your Egypt');
+      const deck = page.locator('.deck article'), n = await deck.count();
+      for (let i = 0; i < n; i++) {
+        if (await deck.nth(i).locator('.finger').count() !== 1) bad(`the finger does not point at card ${i + 1}`);
+        if (i % 2) await deck.nth(i).locator('.side.mine .flip').click(); else await deck.nth(i).locator('.side.mine').click({ position: { x: 60, y: 14 } });
+        await deck.nth(i).locator('.side.real .kin').waitFor();
+      }
+      if (!/every card/.test(await page.locator('.flips').textContent())) bad('the flipped cards are not counted');
+      await page.waitForTimeout(450); await look('real'); if (SHOTS) await page.locator('.times').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-real.png`) });
+      await deck.first().locator('.side.real .flip').click(); await deck.first().locator('.side.mine').waitFor();
       await big(); await page.locator('.acts .card').first().click(); await big();
       for (const l of t.levels) {                                                                // 7 journal
         await pass(); await page.locator('.page').waitFor();
@@ -231,6 +241,7 @@ const problems = [];
       await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('[data-page=nile1] .big').click(); await page.locator('.play').waitFor();
       const again = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games'])).at(-1));
       if (!again.again || again.floods.join() === (t.floods || firstFloods).join()) bad('the next game brought the same floods');
+      if (!(await page.evaluate(() => window.flashes) > 3)) bad('the Sage does not flash when he starts to talk');
       console.log(`✓ ${t.name} on ${t.screen}`);
     } catch (e) {
       bad('stopped: ' + e.message.split('\n')[0] + ' | words: ' + await words().catch(() => ''));

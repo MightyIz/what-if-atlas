@@ -35,15 +35,15 @@ export const RIVER = {
 export const SITES = {
   merimde: { name: 'Merimde', at: [30.85, 30.317], side: 'left', icon: 'wheat', gift: 'Wide, flat land. A normal flood covers 8 fields, not 6.',
     say: { 6: 'This is the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'This is the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'This is the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches two more fields.' },
-    real: 'People really did farm at Merimde, in about 5000 to 4000 BC. They grew wheat and barley and lived in small round huts.', fact: 'merimde' },
+    real: 'People really did farm at Merimde, in about 5000 to 4000 BCE. They grew wheat and barley and lived in small round huts.', fact: 'merimde' },
   faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], side: 'left', icon: 'fish', gift: 'Fish! Your village gets 2 extra pieces of food each year.',
     say: { 6: 'This is the lake. Splash! It is full of fish to eat.', 8: 'This big lake rises with the Nile. There are plenty of fish, so you would get extra food every year.', 10: 'The Faiyum lake is joined to the Nile and rises with it. Fishing here would give you extra food every year.' },
     real: 'People really did farm by this lake, more than 6,000 years ago. They ate lots of fish, and kept grain in pits lined with basketwork.', fact: 'faiyum' },
   badari: { name: 'Badari', at: [31.415, 26.993], side: 'right', icon: 'water', gift: 'A narrow valley, where the water rises higher. Even a low flood covers 4 fields, not 2.',
     say: { 6: 'This is the long, thin valley. The water climbs high here!', 8: 'The valley is narrow here. The flood has less room to spread out, so the water rises higher.', 10: 'The valley is narrow here. The flood cannot spread far, so it rises higher. That could help you, or hurt you.' },
-    real: 'The first farmers we know of in southern Egypt lived around Badari, in about 4400 to 4000 BC. They lived in small villages of light huts.', fact: 'badari' },
+    real: 'The first farmers we know of in southern Egypt lived around Badari, in about 4400 to 4000 BCE. They lived in small villages of light huts.', fact: 'badari' },
   desert: { name: 'Open desert', at: [28.7, 27.4], side: 'above',
-    say: { 6: 'Oh no, it is so dry here! There is no water to drink. Let’s go back and find the river.', 8: 'There used to be more rain here, but it is fading away. Your wells are drying up. The village must move toward the Nile. Pick again!', 10: 'Long ago this land had more rain. Now the rains are fading, and people are leaving for the Nile. Your village has to do the same. Choose again.', 12: 'From about 5300 BC the rains here faded and people moved toward the Nile. Your village runs out of water and must do the same. Choose again.' }, fact: 'desert' },
+    say: { 6: 'Oh no, it is so dry here! There is no water to drink. Let’s go back and find the river.', 8: 'There used to be more rain here, but it is fading away. Your wells are drying up. The village must move toward the Nile. Pick again!', 10: 'Long ago this land had more rain. Now the rains are fading, and people are leaving for the Nile. Your village has to do the same. Choose again.', 12: 'From about 5300 BCE the rains here faded and people moved toward the Nile. Your village runs out of water and must do the same. Choose again.' }, fact: 'desert' },
 };
 export const SETTLE = {
   6: 'It is about 7,000 years ago. You lead a village. Where will you live? Tap a place!',
@@ -155,11 +155,11 @@ export const IDEA = {
   },
   options: [
     { id: 'ditch', label: 'Dig a ditch', note: 'Lead water to 4 more fields', icon: 'ditch',
-      did: 'dug a ditch to lead river water to more fields', real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BC. Your village did it almost 2,000 years earlier!', fact: 'ditch' },
+      did: 'dug a ditch to lead river water to more fields', real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BCE. Your village did it almost 2,000 years earlier!', fact: 'ditch' },
     { id: 'move', label: 'Move to high ground', note: 'Keep huts and grain above any flood', icon: 'hill',
       did: 'moved every hut to high ground', real: 'Later towns in the delta were built on natural high places. In the flood they looked like islands.', fact: 'high' },
     { id: 'trade', label: 'Share with neighbors', note: 'Give 3 bundles of wheat now. They help you if you go hungry', icon: 'share',
-      did: 'made friends with the next village by sharing food', real: 'Over many years, villages along the Nile grew more connected. In about 3150 BC, Egypt became one country under one king.', fact: 'king' },
+      did: 'made friends with the next village by sharing food', real: 'Over many years, villages along the Nile grew more connected. In about 3150 BCE, Egypt became one country under one king.', fact: 'king' },
   ],
 };
 
@@ -177,10 +177,10 @@ export const ENDINGS = {
     real: 'Farmers by the Faiyum lake kept wheat and barley in pits lined with basketwork.' },
   green: { name: 'Village of Green Fields', clue: 'What if you dig a ditch to bring water to your fields?', fact: 'ditch',
     say: { 6: 'Your ditch brings water to the fields. Everything is green!', 8: 'Your ditch leads river water to your fields. People will copy your clever idea!' },
-    real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BC. Some experts think it shows a ceremony.' },
+    real: 'A famous old picture of a king digging a ditch is from about 3200 to 3000 BCE. Some experts think it shows a ceremony.' },
   friends: { name: 'Friends of the River', clue: 'What if you share food with your neighbors?', fact: 'king',
     say: { 6: 'You shared, and you made friends! Two villages can help each other.', 8: 'You shared your food and made friends with the next village. Now you can help each other in hard years.' },
-    real: 'In about 3150 BC, Egypt became one country under one king.' },
+    real: 'In about 3150 BCE, Egypt became one country under one king.' },
   again: { name: 'The Village That Came Back', clue: 'What if you build by the water, and build again after each flood?', fact: 'badfloods',
     say: { 6: 'Splash! The water took your huts, but you built them again. You never gave up!', 8: 'The flood washed away hut after hut, and you built them all again. Your village never gives up!' },
     real: 'Very high floods could wreck villages.' },
@@ -197,9 +197,9 @@ export const END = {
   more: 'There are more endings to find.', all: 'And you have found every ending. You know this river better than anyone!',
 };
 
-// --- 6. TWO TIMELINES ---------------------------------------------------------------------
+// --- 6. FLIP CARDS: YOUR EGYPT AND REAL EGYPT ---------------------------------------------------------------------
 export const TIMELINES = {
-  intro: { 6: 'Look! This side is your story. That side is what really happened.', 8: 'Here are two timelines: your Egypt, and the real Egypt. What is the same? What is different?', 10: 'Compare your Egypt with the real one. Look for what matched, and what you changed.' },
+  intro: { 6: 'These cards tell your story. Flip each one to see what really happened! Tap a date to see how long ago it was.', 8: 'Each card tells a part of your story. Flip it to see what really happened in Egypt. What is the same, and what is different?', 10: 'Each card shows a part of the Egypt you made. Flip it to compare it with the real one. Look for what matched, and what you changed.' },
   why: { 6: 'Why is your story different?', 8: 'Why did your Egypt turn out differently? Pick the reason you like best. There is no wrong answer.', 10: 'What do you think made the biggest difference in your Egypt? There is no wrong answer.' },
   reasons: [['Where we lived', 'hut'], ['How high the river came', 'water'], ['The food we saved', 'pit'], ['Our big idea', 'star']],
 };
