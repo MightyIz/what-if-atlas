@@ -76,7 +76,7 @@ async function year(s) {
     await s.next(g.events[y] ? 'Next' : 'Plan the year');
   }
   if (g.phase === 'event') {
-    if (g.events[y] === 'sand') await sand(s); else if (g.events[y]) await surprise(s, map, g.events[y]);
+    if (g.events[y] === 'sand') await sand(s, map); else if (g.events[y]) await surprise(s, map, g.events[y]);
     g.phase = 'plan'; s.save(); paint();
   }
   while (await plan(s, map, moves) === 'practice') { await practice(s, 'Back to my game'); map = openMap(s, moves); ({ board, paint } = map); }
@@ -134,14 +134,17 @@ async function surprise(s, { board, paint }, id) {
   await s.tell(e.real, 'face-talk', 'Plan the year');
   board.visit(town);
 }
-/** The damp sand test. It is an experiment, so everyone finds the answer in the end. */
-async function sand(s) {
-  const g = s.g, off = [];
+/** The damp sand test, with the scientist. It is an experiment, so everyone finds the answer in the end. */
+async function sand(s, { board }) {
+  const g = s.g, off = [], guest = (anim, once) => board.visit('memphis', 'scientist_full_body', anim, once);
+  s.host('scientist'); board.select('memphis');
+  setTimeout(() => { if (s.alive() && !g.damp && !off.length) guest('talk'); }, guest('pop', true));
   s.say(T.SAND.say, 'face-talk');
-  for (let got; (got = await s.pick(T.SAND.options, { off })) !== 'damp';) { off.push(got); s.miss('sand'); s.say(T.SAND.no[got], 'face-surprised'); }
+  for (let got; (got = await s.pick(T.SAND.options, { off })) !== 'damp';) { off.push(got); s.miss('sand'); guest('look'); s.say(T.SAND.no[got], 'face-surprised'); }
   if (s.fresh('sand')) g.stars++;
-  g.damp = true; g.phase = 'plan'; s.save();
+  g.damp = true; g.phase = 'plan'; s.save(); guest('cheer');
   await s.tell(T.SAND.yes, 'face-happy', 'Plan the year');
+  s.host(); board.visit('memphis'); board.select(null);
 }
 
 // --- Planning: tap towns, send boats, then finish the year ---------------------------------------------------------

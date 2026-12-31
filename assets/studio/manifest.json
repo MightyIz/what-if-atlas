@@ -1,7 +1,7 @@
 {
  "game": "The What If Atlas",
- "made": "2026-12-29",
- "studio": "1.18.0",
+ "made": "2026-12-31",
+ "studio": "1.19.0",
  "graphics": [
   {
    "name": "Bakery",
@@ -1222,6 +1222,138 @@
    ]
   },
   {
+   "name": "Scientist full body",
+   "key": "scientist_full_body",
+   "kind": "character",
+   "about": "A cheerful, muddy field scientist with big glasses, a curly bun with a pencil, a stuffed lab coat and a magnifying glass on her belt.",
+   "folder": "character/scientist_full_body",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 28,
+    "y": 38,
+    "w": 104,
+    "h": 247
+   },
+   "cell": {
+    "x": 80,
+    "y": 8,
+    "w": 160,
+    "h": 312
+   },
+   "sheet": {
+    "w": 2240,
+    "h": 2184
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "pop",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "key": "talk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "think",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "look",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "surprised",
+     "frames": 12,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "key": "cheer",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Scientist head and shoulders",
+   "key": "scientist_head_and_shoulders",
+   "kind": "character",
+   "about": "A cheerful, curious scientist in round-cornered red glasses, with a curly dark bun and pencil, a muddy cream lab coat and a bright teal shirt, drawn for the round talking portrait.",
+   "folder": "character/scientist_head_and_shoulders",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 5,
+    "y": 11,
+    "w": 164,
+    "h": 249
+   },
+   "cell": {
+    "x": 73,
+    "y": 33,
+    "w": 172,
+    "h": 263
+   },
+   "sheet": {
+    "w": 2064,
+    "h": 1315
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "talk",
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "happy",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "surprised",
+     "frames": 12,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "key": "think",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Stone haulers",
    "key": "stone_haulers",
    "kind": "character",
@@ -1618,6 +1750,48 @@
     {
      "key": "idle",
      "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "bounce",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Science kit",
+   "key": "science_kit",
+   "kind": "item",
+   "about": "An open wooden science kit holding a notebook, a magnifying glass, a measuring cup and a little potted plant.",
+   "folder": "item/science_kit",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 6,
+    "y": 35,
+    "w": 142,
+    "h": 152
+   },
+   "cell": {
+    "x": 51,
+    "y": 48,
+    "w": 154,
+    "h": 190
+   },
+   "sheet": {
+    "w": 1848,
+    "h": 380
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
      "fps": 8,
      "loop": true
     },

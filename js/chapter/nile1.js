@@ -3,7 +3,7 @@
  * Words live in js/data/nile1.js, pictures in js/art/. The numbers that balance the game are in RULES. */
 import { h } from '../core/dom.js';
 import { icon } from '../art/icons.js';
-import { person } from '../art/people.js';
+import { lab, person } from '../art/people.js';
 import { picture } from '../art/studio.js';
 import { fullMap, mapBoard } from '../art/map.js';
 import { valley, FIELDS } from '../art/valley.js';
@@ -169,6 +169,8 @@ async function home(s) {
 
 // --- 4. THE FLOOD SOIL EXPERIMENT ----------------------------------------------------------------
 async function soil(s) {
+  s.host('scientist'); s.show(lab('talk', true));
+  await s.tell(T.SOIL.meet, 'face-talk', 'Let’s test it!');
   const kinds = s.level >= 10 ? ['sand', 'mix', 'mud'] : ['sand', 'mud'], pots = kinds.map(pot);
   const cells = kinds.map((k, i) => h('button', { class: 'cell', type: 'button', disabled: true, 'data-pot': k }, pots[i].el, h('b', {}, SOILS[k].name), h('small', {}, ' ')));
   s.show(h('div', { class: 'pots n' + kinds.length }, cells));
@@ -198,8 +200,11 @@ async function soil(s) {
   await s.wait(700);
   await s.tell(right ? T.SOIL.right : T.SOIL.wrong, 'face-happy');
   await s.tell(T.SOIL.why, 'face-talk');
+  s.show(lab('cheer'));
   await s.tell(T.SOIL.home, 'face-happy');
+  s.show(lab('think'));
   await s.ask(T.QUESTIONS.soil);
+  s.host();
 }
 
 /** The food basket. Nobody can finish while a family is hungry and there is still food. */
