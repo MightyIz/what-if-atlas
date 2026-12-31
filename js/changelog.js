@@ -3,6 +3,9 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0026", "date": "2026-12-31", "notes": [
+    "Two endings in chapter 1 have redrawn pictures. The farmer in Village of Green Fields now has a white linen kilt and a wooden hoe, and the families in Big River Town wear plain linen, with no hats.",
+  ] },
   { "v": "v01.0025", "date": "2026-12-31", "notes": [
     "New art from Iz's cartoon studio! Each of the 8 endings in chapter 1 has its own picture, on its own little island, to collect in the journal.",
     "Animals live on the maps: a crocodile, an ibis, a donkey, and a cow with her calf. Tap one to open its page. A cat guards the store room in 20 Years on the Nile.",

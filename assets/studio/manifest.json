@@ -1,7 +1,7 @@
 {
  "game": "The What If Atlas",
  "made": "2026-12-31",
- "studio": "1.19.0",
+ "studio": "1.19.1",
  "graphics": [
   {
    "name": "Bakery",
@@ -2419,7 +2419,7 @@
    "name": "Ending: Village of Green Fields",
    "key": "ending_village_of_green_fields",
    "kind": "item",
-   "about": "A floating island prize where a smiling farmer with a wooden hoe tends rows of tall green wheat as a bright blue ditch winds through them from the river.",
+   "about": "A floating island prize where a smiling bare-chested farmer in a white linen kilt tends tall green wheat with a wooden hoe as a bright blue ditch winds through from the river.",
    "folder": "item/ending_village_of_green_fields",
    "frameSize": 400,
    "anchor": {
@@ -2428,18 +2428,18 @@
    },
    "still": {
     "x": 4,
-    "y": 104,
+    "y": 114,
     "w": 269,
-    "h": 194
+    "h": 184
    },
    "cell": {
     "x": 60,
     "y": 68,
-    "w": 289,
+    "w": 290,
     "h": 301
    },
    "sheet": {
-    "w": 4046,
+    "w": 4060,
     "h": 602
    },
    "animations": [
@@ -2453,7 +2453,7 @@
      "key": "celebrate",
      "frames": 14,
      "fps": 12,
-     "loop": true
+     "loop": false
     }
    ]
   },
