@@ -6,6 +6,7 @@
  *   no errors, nothing wider than the screen, tap targets of at least 44 by 44, saving and resuming. */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const yearOn = require('./year.cjs');
 const ROOT = path.join(__dirname, '..'), SHOTS = process.argv[2];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const SCREENS = { iphone: [390, 744], small: [375, 667], ipad: [820, 1180], wide: [1180, 820] };
@@ -150,10 +151,10 @@ const problems = [];
         await page.evaluate(f => { const all = JSON.parse(localStorage['whatif.games']); Object.values(all)[0].floods = f; localStorage['whatif.games'] = JSON.stringify(all); }, t.floods);
         await page.reload(); await page.locator('.play').waitFor();
       }
-      await pass(); await look('river');                                                      // 1 the river
+      await pass(); await look('river'); await yearOn(page, bad, 'the river', '5000 BCE');                                                      // 1 the river
       await page.locator('.chip', { hasText: 'Big lake' }).click(); await page.locator('.chip', { hasText: 'Mountains' }).click();
       await page.locator('.acts .big').waitFor(); await look('flood'); await big(); await big(); await answer(); await pop('bomb');
-      await pass(); await page.waitForFunction(() => document.querySelector('.sheet')?.style.width); await look('settle');                                                     // 2 settle
+      await pass(); await page.waitForFunction(() => document.querySelector('.sheet')?.style.width); await look('settle'); await yearOn(page, bad, 'choosing a town', '5000 BCE');                                                     // 2 settle
       for (const name of ['Open desert', 'Badari', 'Merimde', 'Faiyum lake', t.site]) {        // every town is one tap away from the last
         if (name === 'Open desert' && !t.desertFirst) continue;
         await page.locator('.chip', { hasText: name }).click();
@@ -185,7 +186,7 @@ const problems = [];
           await page.locator('.land').waitFor(); await big(); await pop('bomb');
           if (t.idea === 'move') await page.waitForTimeout(60);
         }
-        await pass(); await page.locator('.land').waitFor(); await look('map' + y); await big();
+        await pass(); await page.locator('.land').waitFor(); await look('map' + y); await yearOn(page, bad, 'year ' + y, { Merimde: '5000 BCE', 'Faiyum lake': '4000 BCE', Badari: '4400 BCE' }[t.site]); await big();
         await page.locator('.scene').waitFor(); await page.locator('.acts .big').waitFor(); await look('flood' + y); await big();
         await page.locator('.land').waitFor(); await page.locator('.acts .big').waitFor(); await look('mapflood' + y); await big();
         while (!await page.locator('.board.picking').count()) { if (await page.locator('.acts .big:enabled').count()) { if (await page.locator('.scene').count()) await look('mud' + y); await big(); } await page.waitForTimeout(60); }

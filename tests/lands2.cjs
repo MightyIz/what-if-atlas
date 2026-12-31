@@ -4,6 +4,7 @@
  * MOTION=1 keeps the animations on. ONLY='level 6' plays one run. */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const yearOn = require('./year.cjs');
 const ROOT = path.join(__dirname, '..'), SHOTS = process.argv[2], problems = [];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const RUNS = [
@@ -97,7 +98,7 @@ const RUNS = [
       if (await has('.atlas')) {
         if (await has('.acts .big')) { await look('sailed'); await big(); return true; }
         if (!trip) {
-          await look('map'); for (const id of R.TOWNS) { await page.locator('.chip', { hasText: names[id] }).click(); await page.locator('.head h2').waitFor(); if (id === 'buto' || id === 'hierakonpolis') await look('card-' + id); await page.locator(id === 'naqada' ? '.shut' : '.acts .big').first().click(); if (id === 'naqada') await page.locator('.chip', { hasText: 'Abydos' }).click(), await page.locator('.acts .big').click(); }
+          await look('map'); await yearOn(page, bad, 'the towns', '3150 BCE'); for (const id of R.TOWNS) { await page.locator('.chip', { hasText: names[id] }).click(); await page.locator('.head h2').waitFor(); if (id === 'buto' || id === 'hierakonpolis') await look('card-' + id); await page.locator(id === 'naqada' ? '.shut' : '.acts .big').first().click(); if (id === 'naqada') await page.locator('.chip', { hasText: 'Abydos' }).click(), await page.locator('.acts .big').click(); }
           await page.locator('.acts .big', { hasText: 'Load up' }).waitFor(); await look('ready'); await big(); return true;
         }
         await look('choose'); const to = plan[stopped++];

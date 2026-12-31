@@ -56,6 +56,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DOCS-BUILD` | `tools/make_docs.mjs` | Writes `CHANGELOG.md` and `docs/FACTS.md` |
 | `WORDS-SHEET` | `tools/words_sheet.mjs` | Fills or compares the encyclopedia's Google Sheet |
 | `PLAN-FILES` | `tools/plan_files.cjs` | Turns the Nile plan, the Two Lands design and the Story Guide (`docs/`) into .txt and .pdf files for Iz |
+| `TESTS-YEAR` | `tests/year.cjs` | Checks the year at the top of a map, for the other tests |
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
 | `TESTS-BACK` | `tests/back.cjs` | Goes back and forth after every step of both games |

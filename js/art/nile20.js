@@ -94,7 +94,8 @@ export function nileBoard(g, on, room) {
     k = Math.min(w / (x1 - x0), tall / (y1 - y0));
     z = Math.max(1, Math.min(1.45, k / .46));
     const left = Math.max(x1 - w / k, Math.min((x0 + x1) / 2 - w / k / 2, 1946 - W / k));   // stay on the map where there is room beside the panel
-    el.setAttribute('viewBox', `${left} ${(y0 + y1) / 2 - tall / k / 2} ${W / k} ${H / k}`);
+    const spare = tall - (y1 - y0) * k, lower = W < 600 ? Math.max(12, Math.min(26, spare / 2)) : 0;                    // on a phone, Bubastis sits clear of the year
+    el.setAttribute('viewBox', `${left} ${(y0 + y1) / 2 - tall / k / 2 - lower / k} ${W / k} ${H / k}`);
     for (const id in PLACES) {
       const [a, b] = q(`[data-place="${id}"]`).children, [x, y] = at[id], lw = u(Math.max(92, PLACES[id].name.length * 8.6 + 18)), put = (r, o) => { for (const i in o) r.setAttribute(i, o[i]); };
       put(a, { x: x - u(24), y: y - u(24), width: u(48), height: u(48) }); put(b, { x: PLACES[id].side > 0 ? x + u(24) : x - u(30) - lw, y: y - u(24), width: lw + u(6), height: u(46) });

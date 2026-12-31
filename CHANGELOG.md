@@ -3,6 +3,13 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0032 (2026-12-31)
+
+- The year is at the top of every map, in all three games: about 5000 BCE in The River, about 3150 BCE in The Two Lands and about 2600 BCE in 20 Years on the Nile.
+- Tap the year to open the timeline that shows how many years ago that was.
+- In The River, the year follows the town you choose, because people farmed in some places earlier than in others.
+- In 20 Years on the Nile, Bubastis sits a little lower on small phones, clear of the numbers at the top.
+
 ## v01.0031 (2026-12-31)
 
 - Five ending pictures in The Two Lands are redrawn to fit ancient Egypt: The Two Kings, The City in the Middle, The Land of Letters, The Quiet, Angry River, and Good Neighbors.

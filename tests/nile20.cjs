@@ -5,6 +5,7 @@
  * Follows the Sage's tips by touch at every level, on iPhone and iPad sizes. */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const yearOn = require('./year.cjs');
 const ROOT = path.join(__dirname, '..'), SHOTS = process.argv[2];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const RUNS = [{ level: 6, size: [390, 744] }, { level: 8, size: [375, 611] }, { level: 10, size: [820, 1180] }, { level: 12, size: [1180, 820], lazy: true }];
@@ -163,7 +164,8 @@ const problems = [];
           if (await page.locator('.acts .card').count()) { await look('surprise'); await page.locator('.acts .card:enabled').first().click(); } else await big();
           await page.waitForTimeout(process.env.MOTION ? 200 : 30);
         }
-        await ready(); if (y < 4 || y % 6 === 0) await look('plan' + y);
+        await ready(); if (y < 4 || y % 6 === 0) await look('plan' + y); if (y === 1) await yearOn(page, bad, 'the plan', '2600 BCE');
+        const under = await page.evaluate(() => { const r = document.querySelector('[data-place="bubastis"] rect').getBoundingClientRect(), on = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return on?.closest('.hud') && on.className; }); if (under) bad(`year ${y}: Bubastis is under ${under}`);
         if (y === 1 && t.level === 8) {                                              // practice from the ? button leaves the game as it was
           const was = JSON.stringify(await game()); await page.locator('.help').click(); await look('howto'); await page.locator('.acts .big').click(); await learn(); await ready();
           if (JSON.stringify(await game()) !== was) bad('the practice year changed the real game');
