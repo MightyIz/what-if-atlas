@@ -1,6 +1,6 @@
-# How to make a What If Atlas story
+# The What If Story Guide
 
-The guidelines for every chapter and game in the book. Iz asked for them on 2026-12-31.
+How to make any story or game in The What If Atlas: the Nile, the Silk Road, the civil rights movement, or an idea nobody has had yet. Iz asked for it on 2026-12-31. The Nile is used as the example, because it is the part we have built.
 
 What Iz asked for by name is marked **Iz**. The numbers and the rest are Claude's suggestions until Iz says yes.
 
@@ -13,7 +13,46 @@ A child changes history, sees what happens, and then finds out what really happe
 - **About 20 minutes,** with a save at the end.
 - **All four subjects**: arts, science, history and geography. (**Iz**)
 
-## 2. The shape of a chapter
+## 2. From an idea to a story
+
+### Is it a good What If?
+
+A good idea gets a yes to all six:
+
+1. **A real person had a real choice to make.** Something could have gone another way.
+2. **The place matters.** You can point to it on a map, and the land, the weather or the distance changes the story.
+3. **There is something to do** over and over that is fun, such as farming, sailing, bargaining or persuading.
+4. **There is something to test** with a hands-on experiment.
+5. **It still matters today,** so there is a Big Picture to tell.
+6. **We can tell it truthfully to a 6-year-old,** even the sad parts.
+
+### Pick the kind of story
+
+| Kind | What the player grows | What gets in the way | Examples |
+| --- | --- | --- | --- |
+| **Builder** | A village, a city, a great work | Weather, hunger, time | The Nile, City on a Lake |
+| **Explorer** | A route, a map, friendships | Distance, storms, not knowing | The Silk Road, Vikings |
+| **Changemaker** | Courage, supporters, attention, unity | Unfair laws, fear, getting tired | Montgomery, Votes for Women |
+| **Science leader** | Clues and proof | Wrong ideas, people who don't believe it | John Snow, Katherine Johnson |
+
+The kind decides the main game. A Changemaker story never uses armies, attack or defense.
+
+### Write the What If
+
+Finish this sentence: **"What if ___ had ___, and not ___?"** For the Nile it was "What if a village had dug a ditch 2,000 years early?"
+
+- Change one thing at a time, so the child can see what it caused.
+- The change must have been possible then. No phones in ancient Egypt.
+- In a story about justice, the player always works for justice. "What if" changes the plan, such as where to march or who to ask for help. It never lets a player try the unfair side.
+- Never turn real suffering into a score.
+
+### One chapter, or a saga?
+
+- Start with one chapter that is a whole story by itself.
+- Make a saga only when there is a bigger question that needs several chapters, such as "Who does a river belong to?"
+- In a saga, each chapter needs its own main game, and something should carry over, such as a place, a family or an object.
+
+## 3. The shape of a chapter
 
 | Part | What happens | Minutes |
 | --- | --- | --- |
@@ -27,16 +66,15 @@ A child changes history, sees what happens, and then finds out what really happe
 | 8. Real history | Your story and the real one, on flip cards with links to sources | 2 |
 | 9. The journal | A picture, a word or a paragraph, the ending earned, and a peek at the next chapter | 1 |
 
-A longer game, such as 20 Years on the Nile, repeats parts 3 to 6 and needs a good place to stop about every 20 minutes.
+A longer game, such as 20 Years on the Nile, repeats rounds and pops from parts 3 to 6, and needs a good place to stop about every 20 minutes.
 
 ### Choices and endings
 
 - Every main choice has a good side and a cost. If one answer is always right, it is a question, not a choice.
-- "What if" changes the plan, never who deserves to be treated fairly.
 - 5 to 8 endings. Even a hard ending is kind, and says what to try next.
 - Something changes from game to game, so a second game is a new story.
 
-## 3. Tutorials
+## 4. Tutorials
 
 (**Iz** asked for clearer ones.)
 
@@ -49,7 +87,7 @@ A longer game, such as 20 Years on the Nile, repeats parts 3 to 6 and needs a go
 7. **Help comes back.** After a mistake, or a long wait, the tip returns in different words. The ? button always has the rules.
 8. **Pass the grown-up test:** a 6-year-old with the voice on can finish the first round without help.
 
-## 4. Fact Bombs
+## 5. Fact Bombs
 
 A Fact Bomb is a quick surprise from the real world. (**Iz**: fun facts, concepts, and even complex parts of the history.) The test is whether a child would run and tell someone.
 
@@ -82,7 +120,7 @@ A Fact Bomb is a quick surprise from the real world. (**Iz**: fun facts, concept
 
 "Dig deeper" is told truthfully at every age. At 6 it is simple: "The builders had to come. The king said so."
 
-## 5. Big Picture
+## 6. Big Picture
 
 A Big Picture pop tells how and why something long ago fits into the world today. (**Iz**)
 
@@ -117,7 +155,7 @@ It always has the same four parts, so children learn the pattern:
 > **Why:** Plants use up the food in soil, so somebody has to put it back. Farmers now do the river's old job, with fertilizer.
 > **You:** What do you use every day that comes from a river?
 
-## 6. Who says it
+## 7. Who says it
 
 | Who | What they do |
 | --- | --- |
@@ -125,35 +163,48 @@ It always has the same four parts, so children learn the pattern:
 | The scientist | Experiments, and "How it works" Fact Bombs |
 | People of the time | What it was like. A real person never says made-up words as if they were a true quote |
 
-## 7. Truth
+## 8. Truth
 
 1. Check every fact before it goes in, and add it to `js/data/facts.js` with a source. Pops use the same list.
 2. Use museums, universities and dig teams first. Back up an encyclopedia with one of those when you can.
 3. If experts disagree, say so. "Nobody knows for sure" is a fine thing to teach.
 4. Keep "your story" and "real history" apart, so a child always knows which is which.
 5. Hard things, such as war, forced work, slavery and death, are never hidden and never played for fun. Simple and true at 6, with more detail at 12.
-6. Show women, workers, children and Egypt's neighbors, not only kings.
+6. Show women, workers, children and neighbors, not only rulers.
+7. Draw sizes and distances true to scale, or say that they are not.
+8. For people who are still alive, or whose families are, take extra care. Get legal advice before using a modern person's speeches or likeness.
 
-## 8. Words
+## 9. Words
 
 - Write each part at 6, 8, 10 and 12. At 12, players get harder choices and fewer hints.
 - Every name and hard word shows how to say it, and has a page in the encyclopedia. (**Iz**)
 - Dates are written BCE and CE, and can be tapped. (**Iz**)
 
-## 9. Before a chapter is built
+## 10. The one-page design
 
-Fill this in for Iz to say yes to:
+Copy this for any new idea, fill it in, and Iz says yes before it is built. The right side shows how it looks for the Nile, chapter 1.
 
-- The big question, who you are, where, and when
-- The main game in one sentence, and how it differs from the last chapter's
-- The "what if" choices, and the endings
-- The experiment, and one to try at home
-- What the player makes for the arts
-- 5 to 7 Fact Bombs and 2 or 3 Big Pictures, with sources
-- What is hard or sad, and how it is told at each age
-- The art list for the studio
+| Fill this in | The Nile, chapter 1 |
+| --- | --- |
+| **Title** | The River |
+| **Kind of story** | Builder |
+| **Big question** | Why did people live beside a river that floods? |
+| **Who you are, where and when** | A village leader on the Nile, about 5000 BCE |
+| **What could go wrong** | Too much water, or too little |
+| **The main game, in one sentence** | Place huts and fields, then live through three floods |
+| **How the place matters** | Hills stay dry, low land gets mud, and the desert is a long walk |
+| **What if** | Dig a ditch, move to high ground, or share with neighbors |
+| **Endings, 5 to 8** | Hilltop Village, Big River Town and six more |
+| **Experiment, and one for home** | Sand or mud for wheat? At home: two paper cups |
+| **Arts** | Paint a clay pot, and make a harvest song |
+| **5 to 7 Fact Bombs, all three kinds** | Being added now |
+| **2 or 3 Big Pictures** | Being added now |
+| **Hard or sad parts, at each age** | Families go hungry and leave. Nobody is shown dying |
+| **What changes in a second game** | The order of the floods |
+| **Sources** | One for each fact |
+| **Art list for the studio** | People, huts, fields and animals |
 
-## 10. Before a chapter is finished
+## 11. Before a chapter is finished
 
 - [ ] A first-time player finishes the first round without asking for help
 - [ ] It takes about 20 minutes
