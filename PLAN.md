@@ -41,7 +41,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | River picture | The river rising and falling is shown big on the screen, not small and wide (2026-12-30) |
 | Dates | Tapping a date opens a timeline that shows how many years ago it was, and teaches BCE (2026-12-30) |
 | Your Egypt, Real Egypt | A list of cards, one for each topic. Flipping one shows Real Egypt with an Egyptian family. Iz loves the links to sources (2026-12-30) |
-| Scientist | A scientist character who pops up for the science parts. The art is requested from the studio (2026-12-30) |
+| Scientist | A scientist character who pops up for the science parts. In the game since v01.0023, with Iz's studio art (2026-12-30) |
 | Sage gets attention | The Sage flashes or blinks each time he starts to talk, so children look at him for messages (2026-12-30) |
 | Versions | v01.xxxx, shown on the upper part of the screen. Tapping it updates the game (2026-12-27) |
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |

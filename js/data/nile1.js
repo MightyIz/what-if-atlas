@@ -78,6 +78,12 @@ export const PLACE = {
 
 // --- 4. THE FLOOD SOIL EXPERIMENT -------------------------------------------------------
 export const SOIL = {
+  /** The scientist pops up. */
+  meet: {
+    6: 'Hi! I’m a scientist. I love to ask questions and test them. Let’s test some soil!',
+    8: 'Hello! I’m a scientist. When I wonder about something, I test it. Today I wonder which soil grows the best wheat. Will you help me?',
+    10: 'Hello! I’m a scientist. I don’t just guess, I test. Which soil grows the best wheat? Help me run an experiment.',
+  },
   intro: {
     6: 'Let’s be scientists! I have two pots. One has desert sand. One has mud from the flood. Which one will grow the best wheat? Take a guess!',
     8: 'Before you plant, let’s test the soil. One pot has desert sand and one has flood mud. Which will grow the best wheat? A scientist’s guess is called a prediction.',
@@ -157,9 +163,9 @@ export const POT = {
   },
   paint: {
     6: 'Now paint your pot! Pick a color and draw with your finger. Or pick a pattern and tap the pot.',
-    8: 'Now paint it! The red and yellow come from earth called ochre, the white from chalk and the black from burned wood. Draw with your finger, or pick a pattern and tap the pot.',
-    10: 'Now decorate it. Red and yellow ochre are colored earth, white is chalk, and black is burned wood. Draw with your finger, or tap to add a pattern. What will your pot say about your village?',
-    12: 'Decorate it with ochre, chalk and burned wood. Could someone thousands of years from now learn something about your village from this pot?',
+    8: 'Now paint it! The red and yellow come from earth called ochre, the white from chalk and the black from soot. Draw with your finger, or pick a pattern and tap the pot.',
+    10: 'Now decorate it. Red and yellow ochre are colored earth, white is chalk, and black is soot from a fire. Draw with your finger, or tap to add a pattern. What will your pot say about your village?',
+    12: 'Decorate it with ochre, chalk and soot. Could someone thousands of years from now learn something about your village from this pot?',
   },
   full: 'Your pot is full of paint! Tap Undo to make room.',
   done: { 6: 'What a beautiful pot! It goes in your journal.', 8: 'What a beautiful pot! There is no other like it in the world. It goes in your journal.' },
@@ -175,7 +181,7 @@ export const SONG = {
   done: { 6: 'Hooray! Everyone danced to your song.', 8: 'Everyone danced! Your song goes in your journal, so you can hear it again.' },
   real: {
     6: 'Clappers are very, very old. People in Egypt danced to them long ago!',
-    8: 'Clappers are the first percussion instrument we know of along the Nile, from before the first kings. Later pictures show flute players and singers in the fields at harvest.',
+    8: 'Clappers are the oldest rhythm instrument we know of along the Nile, from before the first kings. Later pictures show flute players and singers in the fields at harvest.',
   },
 };
 

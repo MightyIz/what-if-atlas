@@ -11,6 +11,12 @@ export const CHANGELOG = [
     "There is a new flip card about the arts, two new questions at every level, and four new pages in the encyclopedia.",
     "Every chapter now has to include arts, science, history and geography. Games already started carry on from the right place.",
   ] },
+  { "v": "v01.0023", "date": "2026-12-31", "notes": [
+    "A scientist pops up for the science parts, with a box of science tools. The art is new, from Iz's cartoon studio.",
+    "In chapter 1, the scientist runs the soil test: the guess, the watering, what happened and why, the project to try at home, and the question at the end.",
+    "In 20 Years on the Nile, the scientist comes to Memphis for the damp sand test.",
+    "The scientist talks from the round spot by the words, on a gold background. The Sage comes back when the science part is over.",
+  ] },
   { "v": "v01.0022", "date": "2026-12-30", "notes": [
     "Your Egypt is now a list of cards, one for each topic, in both games. Tap a card and it flips over to Real Egypt, with a picture of an Egyptian family.",
     "Tap again to flip it back and compare. The finger points at the next card to flip, and a line at the top counts them.",

@@ -160,11 +160,14 @@ const problems = [];
       await page.locator('.shut').click(); if (await page.locator('.panel').isVisible() || await page.locator('.chip[aria-pressed="true"]').count()) bad('the card did not close');
       await page.locator('.chip', { hasText: t.site }).click(); await big();
       await pass(); await page.locator('.places').waitFor(); await look('build'); await big(); await huts(t.home); await look('huts'); await dragHuts(); await big();   // 3 build
-      await pass(); await look('soil'); await card(t.wrong ? 'sand' : 'mud');                 // 4 soil
+      await pass(); await page.waitForTimeout(1300); await look('scientist');
+      if (!await page.locator('.lab .whole').isVisible() || !await page.locator('.sage.scientist').count()) bad('the scientist does not pop up for the soil test');
+      await big(); await look('soil'); await card(t.wrong ? 'sand' : 'mud');                 // 4 soil
       if (t.levels.length === 1 ? t.levels[0] >= 10 : false) await card(0);
       if (await page.locator('.acts .card').count()) await card(0);
       for (const c of await page.locator('.cell').all()) await c.click();
-      await big(); await look('grown'); await big(); await big(); await big(); await answer();
+      await big(); await look('grown'); await big(); await big(); await look('try-at-home'); await big(); await look('soil-question'); await answer();
+      if (await page.locator('.sage.scientist').count()) bad('the Sage does not come back after the soil test');
 
       for (let y = 1; y <= 3; y++) {                                                           // 5 the three years
         if (y === 3) {
@@ -281,7 +284,7 @@ const problems = [];
   const taught = await page.evaluate(async () => { const m = await import('./js/chapter/nile1.js'), all = m.STEPS.flatMap(x => x.teaches || []), name = (step, more) => m.STEPS[m.openGame({ step, ...more }).step].run.name;
     return [['arts', 'science', 'history', 'geography'].filter(x => !all.includes(x)).join(), [name(4), name(5), name(6), name(8), name(8, { ending: 'hill' }), name(9)].join(), m.openGame({ step: 6, arts: true }).step]; });
   if (taught[0]) problems.push('chapter 1 does not teach: ' + taught[0]);
-  if (taught[1] !== 'run,pot,idea,song,ending,timelines' && taught[1] !== ',pot,idea,song,ending,timelines' || taught[2] !== 6) problems.push('old saved games open at the wrong step: ' + taught);
+  if (taught[1] !== ',clay,idea,party,ending,timelines' && taught[1] !== 'run,clay,idea,party,ending,timelines' || taught[2] !== 6) problems.push('old saved games open at the wrong step: ' + taught);
   // The land: every village has two fields at each level, room on the hills for six huts, and fields the water can reach
   const land = await page.evaluate(async () => {
     const m = await import('./js/data/land.js'), out = [];

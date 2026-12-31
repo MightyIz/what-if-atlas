@@ -97,6 +97,7 @@ main { flex: 1; width: 100%; }
 /* He flashes gold and blinks each time he starts to talk. With less motion asked for, the gold ring shows without moving */
 .sage.talking { box-shadow: 0 0 0 5px var(--wheat); animation: look-here .6s ease-in-out 8; }
 @keyframes look-here { 0%, 100% { box-shadow: 0 0 0 0 var(--wheat); } 45% { box-shadow: 0 0 0 9px var(--wheat); background: #fff3b0; transform: scale(1.09); } }
+.sage.scientist { background: #ffe08a; }
 .sage.talking [data-part=blink] { animation: blink .6s step-end 8; }
 .sage [data-part=blink] { display: inline !important; opacity: 0; }
 @keyframes blink { 25% { opacity: 1; } 60% { opacity: 0; } }
@@ -253,6 +254,7 @@ main { flex: 1; width: 100%; }
 /* ---- 9B THE ARTS: painting a pot, and the harvest song ---- */
 .potter { text-align: center; }
 .canvas { display: block; width: min(100%, 44dvh, 420px); margin: 0 auto; touch-action: none; }
+.working .canvas { width: min(100%, 34dvh, 420px); margin-bottom: 10px; }
 .paints { display: flex; justify-content: center; gap: 7px; margin-bottom: 9px; }
 .paint, .tool, .wipe { flex: 0 0 auto; width: 48px; height: 48px; padding: 4px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; }
 .paint { border-radius: 50%; }
@@ -265,7 +267,7 @@ main { flex: 1; width: 100%; }
 .gallery .icon, .mypot .icon { width: 100%; height: auto; }
 .mypot { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .mypot > .icon { width: 130px; }
-.listen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 4px 18px; border: 3px solid var(--ink); border-radius: 30px; background: var(--wheat); font-weight: 700; }
+.listen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 4px 18px; border: 3px solid var(--ink); border-radius: 30px; background: var(--wheat); color: var(--ink); font-weight: 700; }
 .listen .icon { width: 30px; height: 30px; }
 .song { max-width: 560px; text-align: center; color: #fff; }
 .song h3 { margin: 6px 0 2px; font-size: 16px; text-align: left; }
@@ -280,6 +282,10 @@ main { flex: 1; width: 100%; }
 .note[aria-pressed=true] { background: var(--on) !important; box-shadow: none; }
 .note[aria-pressed=true] .icon { opacity: 1; }
 .note.now { outline: 4px solid #fff; outline-offset: -4px; }
+/* The scientist and the science kit (lab in js/art/people.js) */
+.lab { display: flex; align-items: flex-end; justify-content: center; gap: 4px; max-width: 620px; }
+.lab .whole { height: min(46dvh, 460px); width: auto; flex: 0 1 auto; min-width: 0; }
+.lab .kit { height: min(21dvh, 210px); width: auto; flex: 0 1 auto; min-width: 0; margin-bottom: 1dvh; }
 
 /* ---- 10 TIMELINES ---- */
 .show:has(.times), .show:has(.page) { align-items: flex-start; }
@@ -404,6 +410,7 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
   .times article { font-size: 18px; }
 }
 @media (min-width: 960px) and (orientation: landscape) {
+  .working .canvas { width: min(100%, 58dvh); }
   body:has(.play) { height: 100dvh; }
   .play { flex-direction: row; min-height: 0; }
   .show { flex: 1.5; overflow-y: auto; padding: 18px; }

@@ -124,7 +124,7 @@ export const WORDS = {
   ochre: { part: 'things', word: 'ochre', say: 'OH-kur', src: 'mw', page: 'ocher', art: ['ochre'], facts: ['paints'],
     what: { 6: 'Red or yellow earth. You can make paint with it!', 8: 'Red or yellow earth with iron in it. Ground up and mixed with something sticky, it makes paint.' } },
   clappers: { part: 'things', word: 'clappers', say: 'KLAP-urz', src: 'mw', page: 'clapper', art: ['clappers'], facts: ['clappers'],
-    what: { 6: 'Two sticks that you knock together to make a beat. Clack, clack!', 8: 'Two pieces of wood or ivory that are knocked together to keep a beat. They are the first percussion instrument known in the Nile valley. Later ones were shaped like hands.' } },
+    what: { 6: 'Two sticks that you knock together to make a beat. Clack, clack!', 8: 'Two pieces of wood or ivory that are knocked together to keep a beat. They are the oldest rhythm instrument known in the Nile valley. Later ones were shaped like hands.' } },
   flute: { part: 'things', word: 'flute', forms: ['flute', 'flutes'], plain: true, art: ['flute'], facts: ['flute', 'fieldsong'],
     what: { 6: 'A long pipe that you blow to make music.', 8: 'A long pipe that you blow to make music. A picture of one was carved in Egypt before the first kings. Later pictures show flute players in the fields at harvest.' } },
   hippo: { part: 'things', word: 'hippo', forms: ['hippo', ['hippos', 'HIP-ohz']], say: 'HIP-oh', src: 'mw', art: ['hippo'], facts: ['hippo', 'hipponame'],

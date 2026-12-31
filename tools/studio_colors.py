@@ -18,6 +18,7 @@ FILL = {
     'Baker': {'sash': '#3f7fc4', 'tray': '#b98650', 'bread': '#e2a24a'},
     'Brewer': {'sash': '#4f9d8c', 'clay': '#cf7442', 'claydark': '#a9552c', 'brew': '#ecb64e'},
     'Pharaoh Khufu': {'collar': '#f2b93b', 'beads': '#2f9fc4', 'kilt': '#fbf8f6', 'sandals': '#c98a4a', 'beard': '#4a3324'},
+    'Scientist full body': {'boots': '#c98a4a', 'glasses': '#e8553a', 'mud': '#8a5a32'},
 }
 SWAP = {'Pharaoh Khufu': {'crown': ('#f6f2e6', '#fbf9f6')}}
 
@@ -26,6 +27,9 @@ SKIP = {
     'gcmy86crwm1vmu': 'Baker in a modern chef hat and shoes. The first one is dressed for ancient Egypt',
     'gcmy86ecwjn69r': 'Brewer in a modern cap and shoes. The first one is dressed for ancient Egypt',
     'gcmy86bekykl36': 'Khufu without the talk, happy and worried animations that the story uses',
+    'gcmyad68e2o1yi': 'Scientist full body, first try. Iz made a newer one on 2026-12-31',
+    'gcmyad7uxywqna': 'Scientist head and shoulders, first try. Iz made a newer one on 2026-12-31',
+    'gcmyad98no7bd8': 'Science kit, first try. Iz made a newer one on 2026-12-31',
 }
 
 out = []

@@ -6,7 +6,7 @@
  * the step began, plays the answers again in an instant, and stops at the last one, so it can be changed. */
 import { h, $, calm } from './dom.js';
 import { icon } from '../art/icons.js';
-import { person, setFace } from '../art/people.js';
+import { person, scientistFace, setFace } from '../art/people.js';
 import { player, saveGame } from './store.js';
 import { rich, setReaders } from './words.js';
 import { speak, hush, isReading, setReading } from './voice.js';
@@ -38,6 +38,8 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
   const put = w => { now = s.t(w); words.replaceChildren(...rich(now).filter(Boolean)); };
   const sage = person('sage', { bust: true, label: 'The Wise Old Sage' });
   const round = h('div', { class: 'sage' }, sage);
+  let host = 'sage';                                          // who is talking: the Sage, or the scientist in the science parts
+  const look = face => host === 'scientist' ? round.replaceChildren(scientistFace(face)) : setFace(sage, face);
   /** The Sage flashes and blinks as he starts to talk, so that children look at him and not at the picture. */
   let hushed;
   const lookHere = () => { clearTimeout(hushed); if (quiet()) return; round.classList.remove('talking'); void round.offsetWidth; round.classList.add('talking'); hushed = setTimeout(() => round.classList.remove('talking'), 4900); };
@@ -88,10 +90,12 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
     /** Waits, and never comes back if the player has left. */
     wait: ms => quiet() ? Promise.resolve() : new Promise(r => setTimeout(async () => { await held; if (alive()) r(); }, ms)),
     show(...els) { if (alive()) { show.replaceChildren(...els); scrollTo(0, 0); } },
-    face(f) { setFace(sage, f); },
+    face(f) { look(f); },
+    /** Changes who is talking. host('scientist') for a science part, and host() to bring the Sage back. The face changes with the next words. */
+    host(name = 'sage') { if (!alive()) return; host = name; if (name === 'sage') round.replaceChildren(sage); round.classList.toggle('scientist', name === 'scientist'); },
     say(w, face = 'face') {
       if (!alive()) return;
-      put(w); setFace(sage, face); acts.replaceChildren();
+      put(w); look(face); acts.replaceChildren();
       head.replaceChildren(); panel.hidden = false;
       panel.scrollTop = 0;
       lookHere();
@@ -110,7 +114,7 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
       if (!calm()) panel.animate([{ transform: 'translateY(70px)', opacity: 0 }, {}], { duration: 240, easing: 'cubic-bezier(.2, 1.2, .4, 1)' });
     },
     /** Changes the Sage's words and keeps the buttons that are showing. */
-    react(w, face = 'face') { if (alive()) { put(w); setFace(sage, face); lookHere(); readOut(now); } },
+    react(w, face = 'face') { if (alive()) { put(w); look(face); lookHere(); readOut(now); } },
     acts(...els) { if (alive()) { acts.replaceChildren(...els); if (showBack && els.length) addBack(); } },
     /** One big button. Resolves on a tap. */
     next: (label = 'Next') => s.turn(() => new Promise(r => s.acts(h('button', { class: 'big', type: 'button', onclick: () => { hush(); if (alive()) { acts.replaceChildren(); r(); } } }, label)))),

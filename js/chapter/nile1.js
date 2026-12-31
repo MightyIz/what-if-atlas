@@ -3,7 +3,7 @@
  * Words live in js/data/nile1.js, pictures in js/art/. The numbers that balance the game are in RULES. */
 import { h } from '../core/dom.js';
 import { icon } from '../art/icons.js';
-import { person } from '../art/people.js';
+import { lab, person } from '../art/people.js';
 import { picture } from '../art/studio.js';
 import { fullMap, mapBoard } from '../art/map.js';
 import { valley, FIELDS } from '../art/valley.js';
@@ -176,6 +176,8 @@ async function home(s) {
 
 // --- 4. THE FLOOD SOIL EXPERIMENT ----------------------------------------------------------------
 async function soil(s) {
+  s.host('scientist'); s.show(lab('talk', true));
+  await s.tell(T.SOIL.meet, 'face-talk', 'Let’s test it!');
   const kinds = s.level >= 10 ? ['sand', 'mix', 'mud'] : ['sand', 'mud'], pots = kinds.map(pot);
   const cells = kinds.map((k, i) => h('button', { class: 'cell', type: 'button', disabled: true, 'data-pot': k }, pots[i].el, h('b', {}, SOILS[k].name), h('small', {}, ' ')));
   s.show(h('div', { class: 'pots n' + kinds.length }, cells));
@@ -205,8 +207,11 @@ async function soil(s) {
   await s.wait(700);
   await s.tell(right ? T.SOIL.right : T.SOIL.wrong, 'face-happy');
   await s.tell(T.SOIL.why, 'face-talk');
+  s.show(lab('cheer'));
   await s.tell(T.SOIL.home, 'face-happy');
+  s.show(lab('think'));
   await s.ask(T.QUESTIONS.soil);
+  s.host();
 }
 
 /** The food basket. Nobody can finish while a family is hungry and there is still food. */
@@ -369,7 +374,7 @@ const year = n => async s => {
 };
 
 // --- THE ARTS: every player makes a pot, and one player makes the song for the harvest party --------------------
-async function pot(s) {
+async function clay(s) {
   const g = s.g, turn = g.turn, pots = {};
   for (const [i, id] of g.players.entries()) {
     g.turn = i;                                                // everyone gets a go. The turns carry on from before afterward
@@ -378,17 +383,19 @@ async function pot(s) {
     s.say(T.POT.intro, 'face-happy');
     const shape = await s.pick(T.POT.shapes.map(([id, label]) => ({ id, label, icon: potPicture({ shape: id }) })));
     s.show(h('div', { class: 'potter' }, potPicture({ shape }, { name: 'canvas' })));
+    s.host('scientist');                                       // baking clay is the science part
     s.say(T.POT.bake, 'face-talk');
     const bake = await s.pick(T.POT.bakes.map(([id, label, note]) => ({ id, label, note, icon: potPicture({ shape, bake: id }) })));
     s.show(h('div', { class: 'potter' }, potPicture({ shape, bake }, { name: 'canvas' })));
-    await s.tell(T.POT.baked[bake], 'face-surprised', 'Paint it');
+    await s.tell(T.POT.baked[bake], 'face-happy', 'Paint it');
+    s.host();
     s.say(T.POT.paint, 'face-happy');
     const marks = await s.turn((before = []) => new Promise(done => {
       const work = { shape, bake, marks: [...before] }, note = h('p', { class: 'left', hidden: true }, T.POT.full);
       const go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(work.marks); } } }, 'My pot is done');
       const show = () => { go.classList.toggle('finger', work.marks.length > 0); note.hidden = true; };
       const art = paintPot(work, { onChange: show, onFull: () => { note.hidden = false; } });
-      show(); s.show(h('div', { class: 'potter' }, art.el)); s.acts(art.paints, art.tools, note, go);
+      show(); s.show(h('div', { class: 'potter working' }, art.el, art.paints, art.tools)); s.acts(note, go);
     }));
     pots[id] = { shape, bake, marks };
     s.show(h('div', { class: 'potter' }, potPicture(pots[id], { name: 'canvas', label: 'Your painted pot' })));
@@ -400,9 +407,9 @@ async function pot(s) {
   await s.ask(T.QUESTIONS.pot);
 }
 
-async function song(s) {
-  const party = () => h('div', { class: 'crowd' }, picture('farmer_woman', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('farmer_man', 'cheer', 'person'));
-  s.show(party());
+async function party(s) {
+  const crowd = () => h('div', { class: 'crowd' }, picture('farmer_woman', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('farmer_man', 'cheer', 'person'));
+  s.show(crowd());
   await s.tell(T.SONG.intro, 'face-happy', 'Make a song');
   s.say(T.SONG.make, 'face-talk');
   s.g.song = await s.turn((before = newSong()) => new Promise(done => {
@@ -410,7 +417,7 @@ async function song(s) {
     s.show(songBoard(mine, { onPlay: () => go.classList.add('finger') }));
     s.acts(go);
   }));
-  s.show(party());
+  s.show(crowd());
   await s.tell(T.SONG.done, 'face-happy');
   await s.tell(T.SONG.real, 'face-talk');
   await s.ask(T.QUESTIONS.song);
@@ -540,11 +547,11 @@ export const STEPS = [
   { job: T.JOBS.home, run: home },
   { job: T.JOBS.soil, run: soil, teaches: ['science'] },
   farm(1),
-  { run: pot, teaches: ['arts', 'science'] },
+  { run: clay, teaches: ['arts', 'science'] },
   farm(2),
   { job: T.JOBS.idea, run: idea },
   farm(3),
-  { job: T.JOBS.song, run: song, teaches: ['arts', 'history'] },
+  { job: T.JOBS.song, run: party, teaches: ['arts', 'history'] },
   { run: ending, keep: true },
   { job: T.JOBS.timelines, run: timelines, teaches: ['history'] },
   { run: journal, keep: true },

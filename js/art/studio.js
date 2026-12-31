@@ -29,9 +29,9 @@ export function sprite(key, x, y, size, anim = 'idle', { once = false } = {}) {
 }
 
 /** The same picture as an element of its own, for lists and cards. `tight` leaves out the empty room its animations need. */
-export function picture(key, anim = null, name = 'icon', tight = false) {
+export function picture(key, anim = null, name = 'icon', tight = false, once = false) {
   const g = art[key], b = tight ? g.still : { ...g.cell, x: 0, y: 0 };
-  return svg(`<svg ${tag(key)} class="${name}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${g.cell.w}" height="${g.cell.h}">${film(g, anim)}</svg></svg>`);
+  return svg(`<svg ${tag(key)} class="${name}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${g.cell.w}" height="${g.cell.h}">${film(g, anim, once)}</svg></svg>`);
 }
 
 /** Whether a picture's name is a studio graphic, and not an icon. */
