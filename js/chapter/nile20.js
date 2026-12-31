@@ -13,6 +13,7 @@ import { pageOf } from '../data/words.js';
 import { meet, openWord, rich } from '../core/words.js';
 import { flipCards } from '../core/flipcards.js';
 import { showPyramid } from '../art/pyramid.js';
+import { paintPot, potPicture } from '../art/potpaint.js';
 import { bigPicture, bomb } from '../core/pops.js';
 import { BIG, BOMBS } from '../data/pops.js';
 import * as T from '../data/nile20.js';
@@ -106,6 +107,7 @@ async function year(s) {
 
   // The year ends: everyone eats, the builders build, and towns grow
   board.open(false);
+  const crewNext = STEPS[g.step + 1]?.run === crew;                            // that step opens the pyramid screen by itself
   const cut = g.towns.elephantine.granite, before = g.blocks, r = R.endYear(g), words = {};
   g.last = { stones: r.stones }; s.save();
   for (const id in r.grew) words[id] = `+${r.grew[id]}`;
@@ -126,12 +128,33 @@ async function year(s) {
   await s.turn(() => new Promise(done => s.acts(h('ul', { class: 'sums' }, row('stone', `New stones. Now ${g.blocks} of ${g.need}`, '+' + r.stones), !R.done(g) && s.level > 6 && R.pace(g) ? row('target', 'Stones needed each year to finish', R.pace(g)) : null, row('family', 'New people', '+' + grew),
     g.towns.elephantine.granite > cut ? row('granite', 'Granite cut', '+' + r.cut) : null, r.spoiled ? row('basket', 'Grain that spoiled. Store rooms help', '−' + r.spoiled) : null),
   g.blocks ? h('button', { class: 'undo look', type: 'button', onclick: () => { hush(); showPyramid(s, T.SIZE, 'Back'); } }, pic('pyramid'), 'See the pyramid up close') : null,
-  button(R.done(g) || g.year > R.RULES.years ? 'See your story' : `Go to year ${g.year}`, () => { if (s.alive()) { hush(); s.acts(); done(); } }))));
+  button(R.done(g) || g.year > R.RULES.years ? 'See your story' : crewNext ? 'Next' : `Go to year ${g.year}`, () => { if (s.alive()) { hush(); s.acts(); done(); } }))));
   const asked = [5, 10, 15].includes(y) && !R.done(g);
   if (asked) await s.ask(pictured(T.QUESTIONS[y]));
   // The pyramid at its real size: after the first stones, at halfway and at the end. Other years may bring a pop-up
-  if (!before && g.blocks || before < half && g.blocks >= half || R.done(g)) return s.turn(() => { s.acts(); return showPyramid(s, T.SIZE, R.done(g) ? 'See your story' : 'Go on'); });
+  if (!before && g.blocks && !crewNext || before < half && g.blocks >= half || R.done(g)) return s.turn(() => { s.acts(); return showPyramid(s, T.SIZE, R.done(g) ? 'See your story' : 'Go on', s.back()); }, null, { own: true });
   if (!asked) await popUp(s, y);
+}
+
+// --- THE ARTS: the player names the crew and paints its mark on a block -------------------------------------------------
+async function crew(s) {
+  const g = s.g;
+  s.show(h('div', { class: 'team' }, picture('stonecutter', 'cheer', 'person'), picture('stone_haulers', 'cheer', 'person')));
+  s.say(T.CREW.name, 'face-happy');
+  const name = await s.pick(T.CREW.names.map(([id, i]) => ({ id, label: id, icon: i === 'star' ? icon(i) : picture(i, null, 'icon', true) })));
+  s.say(fill(T.CREW.paint, { crew: name }), 'face-happy');
+  const marks = await s.turn((before = []) => new Promise(done => {
+    const work = { shape: 'block', marks: [...before] }, note = h('p', { class: 'left', hidden: true }, T.CREW.full);
+    const go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { hush(); s.acts(); done(work.marks); } } }, 'Our mark is done');
+    const show = () => { go.classList.toggle('finger', work.marks.length > 0); note.hidden = true; };
+    const art = paintPot(work, { onChange: show, onFull: () => { note.hidden = false; } });
+    show(); s.show(h('div', { class: 'potter working' }, h('h2', { class: 'crewname' }, name), art.el, art.paints, art.tools)); s.acts(note, go);
+  }));
+  g.crew = { name, marks }; s.save();
+  s.show(h('div', { class: 'potter' }, h('h2', { class: 'crewname' }, name), potPicture({ shape: 'block', marks }, { name: 'canvas', label: 'Your crew’s mark' })));
+  await s.turn(() => { s.acts(); return showPyramid(s, T.SIZE, 'Go on', s.back()); }, null, { own: true });
+  (g.pops ||= []).push('gangs'); g.popYear = 3;                                // the real crew's name, now that they have made up their own
+  await bomb(s, 'gangs');
 }
 
 /** When each pop-up fits what the player has just done. The ones about the pyramid's progress come first. */
@@ -384,11 +407,12 @@ export function compare(g) {
     { pic: 'pyramid', title: 'The pyramid', mine: R.done(g) ? `You finished your pyramid in ${g.took} years.` : `After 20 years, your pyramid was ${Math.floor(g.blocks / g.need * 100)}% built.`, real: 'The real one has about 2.3 million blocks. An old story says it took 20 years, and some experts today think about 26.', facts: ['pyramid', 'twenty'] },
     { pic: 'bread', title: 'Bread and beer', mine: `You had ${many(g.towns.memphis.bakery, 'bakery', 'bakeries')} and ${many(g.towns.memphis.brewery, 'brewery', 'breweries')} in Memphis. ${g.hungry ? `People went hungry in ${many(g.hungry, 'year')}.` : 'Nobody went hungry.'}`, real: 'Real builders got bread and beer as pay. Diggers found their bakeries, and heaps of broken bread pots.', facts: ['bread'] },
     { pic: 'builder', title: 'The builders', mine: `${many(g.towns.memphis.workers, 'builder')} worked for you at the end.`, real: 'Real builders were mostly ordinary people from villages all over Egypt. They had to come and work for the king for a while. They were fed and cared for, but the work was very hard.', facts: ['duty', 'workers', 'doctor'] },
+    g.crew && { pic: 'stonecutter', title: 'The arts', mine: `Your crew, the ${g.crew.name}, painted its own mark on a block.`, real: 'Real crews left their names on the stones in red paint, in places nobody was meant to see. One was called “Friends of Khufu”.', facts: ['gangs', 'crewmarks'] },
     { pic: 'boat', title: 'The boats', mine: `Your boats made ${many(S.shipped, 'trip')} along the river.`, real: 'Granite came by boat from Aswan, more than 900 kilometers away. A boat captain’s diary about carrying stone for this pyramid still exists.', facts: ['granite', 'merer', 'sails'] },
     { pic: 'hut', title: 'The towns', mine: fresh.length ? `You started ${many(fresh.length, 'new town')}: ${list(fresh)}.` : 'You kept to your first three towns.', real: 'These places were real towns, though some may have started earlier or later than in your game. The king also built a whole town just for the builders.', facts: ['newtowns', 'memphis', 'abydos', 'bubastis', 'hermopolis', 'coptos', 'edfu'] },
     { pic: 'ditch', title: 'What if you had more canals?', mine: S.low ? `You had ${many(lows, 'low flood')}. Canals in every town would have saved ${S.low} grain.` : 'Your canals did their job. No grain was lost to low floods.', real: 'Low floods could bring hunger in real Egypt too, so people dug ditches to lead water to their fields.', facts: ['badfloods', 'ditch'] },
     { pic: 'pit', title: 'What if you had more store rooms?', mine: S.spoiled ? `${S.spoiled} grain spoiled because there was no room to keep it.` : 'None of your grain spoiled. Well planned!', real: 'Grain was like money in Egypt, so a grain store was a bank as well.', facts: ['graincoin', 'edfu'] },
-  ];
+  ].filter(Boolean);
 }
 async function timelines(s) {
   await bigPicture(s, 'station');
@@ -404,11 +428,11 @@ async function journal(s) {
     const keep = (k, v) => { draft[k] = v; s.save(); };
     const chips = (key, options, make, label) => { const box = h('div', { class: 'chips ' + key, role: 'group', 'aria-label': label }, options.map(x => h('button', { type: 'button', 'aria-pressed': String(draft[key] === x), 'aria-label': x, onclick: e => { keep(key, x); for (const b of box.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, make(x)))); return box; };
     const field = (key, label, rows) => { const el = h('textarea', { id: 'j-' + key, rows, maxlength: 1200, oninput: e => keep(key, e.target.value) }); el.value = draft[key] || ''; return [h('label', { for: 'j-' + key }, label), el]; };
-    s.show(h('div', { class: 'page' }, h('h2', {}, `${p.name}’s journal`), h('h3', {}, T.NAME), chips('picture', T.JOURNAL.pictures, x => icon(x), 'Pick a picture'),
+    s.show(h('div', { class: 'page' }, h('h2', {}, `${p.name}’s journal`), h('h3', {}, T.NAME), g.crew && h('div', { class: 'mypot' }, potPicture({ shape: 'block', marks: g.crew.marks }, { label: 'My crew’s mark' }), h('b', {}, g.crew.name)), chips('picture', T.JOURNAL.pictures, x => icon(x), 'Pick a picture'),
       p.level === 6 ? [h('p', { class: 'ask' }, 'My Egypt was…'), chips('word', T.JOURNAL.words, x => x, 'Pick a word')] : p.level === 12 ? field('text', 'My paragraph: what was my hardest choice, and what would I change?', 8) : [field('changed', 'My hardest choice was…', 2), field('why', 'Next time I would…', 2)]));
     await s.tell(T.JOURNAL.intro, 'face-talk', 'Put it in my journal');
     const { word, ...rest } = draft, me = player(p.id);
-    me.journal = [{ chapter: T.NAME, date: new Date().toLocaleDateString(), ...rest, ...(word ? { changed: `My Egypt was ${word}.` } : {}), line: `Ending: ${T.ENDINGS[g.ending].name}. ${R.done(g) ? `Pyramid finished in ${many(g.took, 'year')}` : `Pyramid ${Math.floor(g.blocks / g.need * 100)}% built`}. ${R.people(g)} people in ${many(R.ids(g).length, 'town')}. ${many(g.stars, 'star')}. What if I had ${g.whatif.toLowerCase()}?` }, ...(me.journal || [])];
+    me.journal = [{ chapter: T.NAME, date: new Date().toLocaleDateString(), ...rest, crew: g.crew, ...(word ? { changed: `My Egypt was ${word}.` } : {}), line: `Ending: ${T.ENDINGS[g.ending].name}. ${R.done(g) ? `Pyramid finished in ${many(g.took, 'year')}` : `Pyramid ${Math.floor(g.blocks / g.need * 100)}% built`}. ${R.people(g)} people in ${many(R.ids(g).length, 'town')}. ${many(g.stars, 'star')}. What if I had ${g.whatif.toLowerCase()}?` }, ...(me.journal || [])];
     savePlayer(me); g.written = true; s.save();
   }
 }
@@ -417,4 +441,7 @@ async function end(s) {
   await s.tell(T.END, 'face-happy', 'Close the book');
 }
 
-export const STEPS = [{ run: intro }, ...Array.from({ length: R.RULES.years }, () => ({ run: year })), { run: ending }, { run: timelines }, { run: journal, keep: true }, { run: end, keep: true }];
+/** `teaches` says where each subject comes up, and `npm test` checks that none is missing. Years follow g.year and not the step, so
+ * a game saved before the crew's step was added still plays on. Science is the damp sand test in year 4. */
+export const STEPS = [{ run: intro }, { run: year, teaches: ['geography'] }, { run: crew, teaches: ['arts', 'history'] },
+  ...Array.from({ length: R.RULES.years - 1 }, (_, i) => ({ run: year, teaches: i === 2 ? ['science', 'geography'] : ['geography'] })), { run: ending }, { run: timelines, teaches: ['history'] }, { run: journal, keep: true }, { run: end, keep: true }];

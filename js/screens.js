@@ -89,7 +89,7 @@ const endings = (p, { name, all, key, draw }) => h('section', { class: 'page end
 export function journal(id, { onBack }) {
   const p = store.player(id), pages = p.journal || [];
   put('leaf book', h('h1', {}, `${p.name}’s journal`), SHELVES.map(b => endings(p, b)),
-    pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.stone && h('div', { class: 'mypot' }, palettePicture(e.stone, { label: 'My palette' })), (e.pot || e.song) && h('div', { class: 'mypot' }, e.pot && potPicture(e.pot, { label: 'My pot' }), e.song && songButton(e.song)), e.picture && icon(e.picture, e.picture),
+    pages.length ? pages.map(e => h('article', { class: 'page' }, h('h2', {}, e.chapter), h('small', {}, e.date), e.crew && h('div', { class: 'mypot' }, potPicture({ shape: 'block', marks: e.crew.marks }, { label: 'My crew’s mark' }), h('b', {}, e.crew.name)), e.stone && h('div', { class: 'mypot' }, palettePicture(e.stone, { label: 'My palette' })), (e.pot || e.song) && h('div', { class: 'mypot' }, e.pot && potPicture(e.pot, { label: 'My pot' }), e.song && songButton(e.song)), e.picture && icon(e.picture, e.picture),
       e.word && h('p', {}, `My village was ${e.word}.`), e.changed && h('p', {}, e.changed), e.why && h('p', {}, e.why), e.text && h('p', {}, e.text),
       h('small', {}, e.line || `${ENDINGS[e.ending] ? `Ending: ${ENDINGS[e.ending].name}. ` : ''}We ${e.idea}. ${e.families} ${e.families === 1 ? 'family' : 'families'}, ${e.stars} ${e.stars === 1 ? 'star' : 'stars'}.`))) : h('p', {}, 'No pages yet. Finish a chapter to write your first one.'),
     collection(p),

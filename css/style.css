@@ -253,6 +253,9 @@ main { flex: 1; width: 100%; }
 
 /* ---- 9B THE ARTS: painting a pot, and the harvest song ---- */
 .potter { text-align: center; }
+.team { display: flex; justify-content: center; align-items: flex-end; }
+.team .person { width: auto; height: 130px; }
+.crewname { margin: 0 0 10px; color: #fff; }
 .canvas { display: block; width: min(100%, 44dvh, 420px); margin: 0 auto; touch-action: none; }
 .working .canvas { width: min(100%, 34dvh, 420px); margin-bottom: 10px; }
 .paints { display: flex; justify-content: center; gap: 7px; margin-bottom: 9px; }
