@@ -10,7 +10,7 @@ import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20
 import { player, savePlayer } from '../core/store.js';
 import { hush } from '../core/voice.js';
 import { pageOf } from '../data/words.js';
-import { meet, openWord, rich } from '../core/words.js';
+import { meet, openWord, rich, yearSign } from '../core/words.js';
 import { flipCards } from '../core/flipcards.js';
 import { showPyramid } from '../art/pyramid.js';
 import { paintPot, potPicture } from '../art/potpaint.js';
@@ -40,7 +40,7 @@ function openMap(s, on = {}, sign) {
   };
   const help = h('button', { class: 'help', type: 'button', hidden: true, 'aria-label': 'How to play', onclick: () => on.help?.() }, '?');
   const goal = h('button', { class: 'goal', type: 'button', hidden: true, onclick: () => on.goal?.() });
-  board.el.append(h('div', { class: 'hud' }, hud, h('div', { class: 'when' }, sign || `Year ${Math.min(g.year, R.RULES.years)} of ${R.RULES.years}`), goal, help));
+  board.el.append(h('div', { class: 'hud' }, hud, yearSign('nile20', sign || `Year ${Math.min(g.year, R.RULES.years)} of ${R.RULES.years}`), goal, help));
   s.full(); document.getElementById('app').classList.add('years');
   s.show(board.el); paint();
   /** A small framed picture in the corner of the map, for a big moment. With no graphic it goes away. */

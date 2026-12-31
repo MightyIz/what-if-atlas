@@ -4,6 +4,7 @@ import { $, h, toast } from './core/dom.js';
 import { startUpdates } from './core/update.js';
 import { loadPeople } from './art/people.js';
 import { loadStudio } from './art/studio.js';
+import { watchPictures } from './core/load.js';
 import { loadMaps } from './art/map.js';
 import { openBook, setReaders, startWords } from './core/words.js';
 import { icon } from './art/icons.js';
@@ -66,6 +67,7 @@ $('home').onclick = () => { showWho(); toast('Saved. Come back any time.'); };
 $('voice').onclick = () => { voice.setReading(!voice.isReading()); if (voice.isReading()) document.querySelector('.hear')?.click(); };
 voice.onChange(paintVoice); paintVoice();
 
+watchPictures();
 Promise.all([loadPeople(), loadStudio(), loadMaps()]).then(() => {
   // After an update the page reloads, so go straight back to the game that was open
   const was = store.flag.get('playing'), { ids, page } = Array.isArray(was) ? { ids: was } : was || {};   // before v01.0010 this was only a list of players

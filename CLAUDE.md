@@ -36,6 +36,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - A bouncy finger points at the button to tap on certain parts, such as Build on the map: add the class `finger`. Never point it at the answer to a choice or question. (2026-12-30)
 - The side view of the river rising and falling fills the screen above the Sage, and the water has a long way to move. (2026-12-30)
 - Dates can be tapped, and open a timeline that shows how many years ago something happened. The game writes BCE, not BC. Text that goes through `rich()` gets this by itself. (2026-12-30)
+- The year in the story is at the top of every map, and a tap opens the timeline: `yearSign()` in `js/core/words.js`. (2026-12-31)
 - Your Egypt is a list of cards, one for each topic. Flipping a card shows Real Egypt with a picture of an Egyptian family. The players' own characters stand at the top. Keep the links to sources. (2026-12-30)
 - Every chapter includes arts, science, history and geography. Mark each step with `teaches`, and `npm test` checks that no subject is missing. (2026-12-31)
 - Every game has Fact Bombs (fun facts, concepts, complex history) and Big Picture pops (how and why it fits into modern day). (2026-12-31)

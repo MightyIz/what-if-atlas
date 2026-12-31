@@ -2,6 +2,7 @@
  * TAG: ART-LANDS2
  * The map with the boat, the boat being loaded, the four towns, the papyrus test, name signs, the palette and the endings.
  * The goods and crowns are studio graphics too: FROM_STUDIO in js/art/icons.js says which. */
+import { yearSign } from '../core/words.js';
 import { h, svg, calm } from '../core/dom.js';
 import { fullMap, nileLine, spot } from './map.js';
 import { islandPicture } from './endings.js';
@@ -35,6 +36,7 @@ export function riverMap(g, { onPick }) {
   }
   const over = svg('<svg class="over" viewBox="0 0 1946 1738" aria-hidden="true"><g id="l-boat"></g></svg>'), boat = over.firstElementChild;
   map.sheet.querySelector('img').after(over);
+  map.el.append(yearSign('lands2'));
   const put = ([x, y]) => boat.setAttribute('transform', `translate(${x} ${y + 14})`);
   const draw = (north, moving) => { boat.innerHTML = sprite(STUDIO[north ? 'rowing' : 'boat'], 0, 0, 190, moving ? north ? 'row' : 'sail' : 'idle'); };
   draw(false, false); put(river[near[g.at]]);

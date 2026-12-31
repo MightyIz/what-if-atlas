@@ -8,7 +8,7 @@ import { picture, isStudio } from '../art/studio.js';
 import { player, savePlayer } from './store.js';
 import { hush, isReading, speak } from './voice.js';
 import { PARTS, WORDS, split } from '../data/words.js';
-import { BCE, CE, SUM } from '../data/dates.js';
+import { BCE, CE, SUM, WHEN } from '../data/dates.js';
 import { findDates, tellDate, timeline } from './dates.js';
 
 const ALL = Object.keys(WORDS);
@@ -60,6 +60,13 @@ function withDates(text) {
     at = d.at + d.text.length;
   }
   return [...out, text.slice(at)].filter(Boolean);
+}
+
+/** The sign at the top of a map: the year in the story, and under it the player's turn, such as "Year 1 of 3". A tap opens the timeline.
+ * `place` is a key of WHEN in js/data/dates.js. */
+export function yearSign(place, turn) {
+  const d = findDates(WHEN[place])[0], { name } = tellDate(d), [how, ...rest] = name.split(' ');      // "About" over "5000 BCE" keeps it narrow
+  return h('button', { class: 'when year', type: 'button', 'data-date': d.from, 'aria-label': `${turn ? turn + '. ' : ''}The year is ${name.toLowerCase().replace('bce', 'BCE')}. How long ago is that?`, onclick: () => openDate(d) }, h('span', {}, turn || how), h('b', {}, turn ? name : rest.join(' ')));
 }
 
 // --- The button in the top bar. It shows the newest find for a few seconds, and a tap then opens that page ---------------

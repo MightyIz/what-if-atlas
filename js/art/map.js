@@ -2,12 +2,13 @@
  * TAG: ART-MAP
  * Shows a cartoon map from assets/map and places buttons, labels and moving water on it by
  * real longitude and latitude. The maps are built by tools/build_map.py (see docs/MAPS.md). */
+import { get } from '../core/load.js';
 import { h, svg, calm } from '../core/dom.js';
 import { iconShape } from './icons.js';
 import { rich } from '../core/words.js';
 
 let maps, nile;
-export const loadMaps = async () => { [maps, nile] = await Promise.all(['projection', 'nile'].map(async f => (await fetch(`assets/map/${f}.json`)).json())); };
+export const loadMaps = async () => { [maps, nile] = await Promise.all(['projection', 'nile'].map(async f => get(`assets/map/${f}.json`))); };
 /** The river on the map of Egypt, as points from south to north (tools/river_line.py). */
 export const nileLine = () => nile;
 

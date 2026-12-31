@@ -2,6 +2,7 @@
  * TAG: ART-LOAD
  * The Wise Old Sage comes from Civ Iz. The players are drawn by tools/draw_people.cjs. The families and farmers are studio art. */
 import { h, svg } from '../core/dom.js';
+import { get } from '../core/load.js';
 import { picture, runTime, sprite } from './studio.js';
 
 export const AVATARS = ['kid-reed', 'kid-lotus', 'kid-river', 'kid-sun', 'kid-clay', 'kid-night'];
@@ -9,7 +10,7 @@ const files = {};
 
 export async function loadPeople() {
   await Promise.all(['sage', ...AVATARS].map(async n => {
-    files[n] = await (await fetch(`assets/art/${n}.svg`)).text();
+    files[n] = await get(`assets/art/${n}.svg`, 'text');
   }));
 }
 

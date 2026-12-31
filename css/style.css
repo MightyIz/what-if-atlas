@@ -176,6 +176,15 @@ main { flex: 1; width: 100%; }
 @media (orientation: portrait) { .scene.tall { min-height: 88vw; } }
 .valley.tall { position: absolute; inset: 0; height: 100%; max-height: none; border: 0; border-radius: 0; }
 .when { position: absolute; right: 14px; top: 14px; z-index: 1; padding: 6px 14px; background: var(--page); border: 3px solid var(--ink); border-radius: 30px; font-size: 18px; font-weight: 800; }
+/* The year on a map (yearSign in js/core/words.js). A tap opens the timeline */
+.when.year { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 46px; padding-block: 3px; color: var(--ink); line-height: 1.1; white-space: nowrap; cursor: pointer; }
+.when.year b { text-decoration: underline dotted 2px; text-underline-offset: 3px; }
+.hud .when.year b { font-size: .88em; }
+.hud:has(.year) { align-items: flex-start; }
+.hud .when.year { margin-bottom: -10px; }                       /* the goal under the numbers stays where it was */
+.hud:has(.year) .help { top: calc(100% + 14px); }
+.when.year:not(.hud *) span { font-size: 14px; }
+@media (max-width: 599px) { .map > .when.year, .atlas > .when.year { right: 8px; top: 8px; padding-inline: 10px; font-size: 17px; } .sandy > .when.year { top: 104px; } }   /* under the northern towns' names */
 .flow { animation: flow 2.4s linear infinite; }
 .flow.slow { animation-duration: 4.5s; animation-direction: reverse; }
 @keyframes flow { to { transform: translateX(120px); } }
@@ -351,7 +360,7 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .hear { z-index: 1; }
 @media (max-width: 599px) { .full .words { line-height: 1.28; } }
 [data-item] { cursor: pointer; }
-.hud .stats span { pointer-events: auto; }
+.hud .stats span, .hud .when.year { pointer-events: auto; }
 #wordbook { position: relative; flex: none; width: 44px; height: 44px; padding: 6px; border: 0; border-radius: 12px; background: #ffffffd0; color: var(--ink); }
 #wordbook .icon { display: block; width: 32px; height: 32px; }
 #wordbook > b { position: absolute; top: -4px; right: -5px; min-width: 21px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 12px; background: var(--wheat); font-size: 12px; line-height: 17px; text-align: center; }

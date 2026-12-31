@@ -11,7 +11,7 @@ import { board } from '../art/board.js';
 import { shareScene } from '../art/share.js';
 import { pot, SOILS } from '../art/pots.js';
 import { player, savePlayer } from '../core/store.js';
-import { rich } from '../core/words.js';
+import { rich, yearSign } from '../core/words.js';
 import { buildable, everyTile, kindOf, level } from '../data/land.js';
 import { flipCards } from '../core/flipcards.js';
 import * as T from '../data/nile1.js';
@@ -78,6 +78,7 @@ async function river(s) {
     places: [{ id: 'sea', name: 'The sea', at: [29.6, 31.7], chip: [-16, 4] }, { id: 'ethiopia', name: 'Mountains', at: [37.6, 10.6], chip: [-3, 8] }, { id: 'victoria', name: 'Big lake', at: [33, -1], chip: [-22, -7] }],
     onPick: id => picked?.(id),
   });
+  board.el.append(yearSign('nile1'));
   s.show(board.el);
   s.say(T.RIVER.intro, 'face-talk');
   for (;;) {
@@ -115,6 +116,7 @@ async function settle(s) {
     },
   });
   s.full();
+  map.el.append(yearSign('nile1'));
   s.show(map.el);
   s.say(T.SETTLE);
   const { site, tried } = await s.turn(async () => ({ site: await chosen, tried: s.g.triedDesert }));
@@ -126,7 +128,7 @@ async function settle(s) {
 const badges = g => [['family', g.families, 'families'], ['pit', g.stored, 'pieces of saved food'], ['star', g.stars, 'stars']].map(([pic, n, name]) => h('span', { role: 'img', 'aria-label': `${n} ${name}` }, icon(pic), h('b', {}, n)));
 function openMap(s, map, title) {
   const hud = h('div', { class: 'stats' }, badges(s.g));
-  s.show(h('div', { class: 'land' }, map.el, h('div', { class: 'hud' }, hud, title && h('div', { class: 'when' }, title))));
+  s.show(h('div', { class: 'land' }, map.el, h('div', { class: 'hud' }, hud, yearSign(s.g.site, title))));
   return () => hud.replaceChildren(...badges(s.g));
 }
 
@@ -244,7 +246,7 @@ const year = n => async s => {
   if (g.years[n - 1]) return n === 2 && s.ask(T.QUESTIONS.years);   // came back after the harvest: only the question is left
   // The side view of the flood fills the space beside or above the Sage. A phone on its side has no room for the tall picture
   const upright = matchMedia('(orientation: portrait), (min-width: 960px)').matches, map = board(g.site, s.p.who), v = valley({ lake: g.site === 'faiyum', tall: upright });
-  const diagram = () => { v.homes(homes(g)); s.show(h('div', { class: 'scene' + (upright ? ' tall' : '') }, ...upright ? [v.el, h('div', { class: 'hud' }, h('div', { class: 'stats' }, badges(g)), h('div', { class: 'when' }, title))] : [h('div', { class: 'when' }, title), v.el, stats(g)])); };
+  const diagram = () => { v.homes(homes(g)); s.show(h('div', { class: 'scene' + (upright ? ' tall' : '') }, ...upright ? [v.el, h('div', { class: 'hud' }, h('div', { class: 'stats' }, badges(g)), yearSign(g.site, title))] : [yearSign(g.site, title), v.el, stats(g)])); };
   map.huts(g.huts);
   if (g.idea === 'ditch') { v.ditch(); map.ditch(); }
 

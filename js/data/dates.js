@@ -8,6 +8,11 @@ export const EVENTS = [
   { year: -2600, name: 'Great Pyramid', fact: 'pyramid', move: 9 },
   { year: 1, name: 'Year 1', fact: 'bce' },
 ];
+/** The year on the sign at the top of each game's maps. In chapter 1 it follows the place the players settle. Facts: merimde, faiyum, badari, king, pyramid. */
+export const WHEN = {
+  nile1: 'about 5000 BCE', merimde: 'about 5000 BCE', faiyum: 'more than 6,000 years ago', badari: 'about 4400 BCE',
+  lands2: 'about 3150 BCE', nile20: 'about 2600 BCE',
+};
 /** What BCE and CE mean, by age. */
 export const BCE = {
   6: 'BCE means “before year 1”. Look: the bigger a BCE number is, the longer ago it was!',
