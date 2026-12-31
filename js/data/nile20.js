@@ -108,7 +108,20 @@ export const GOALS_SAY = { 6: 'These are your goals. Finish the pyramid before t
 export const GRANITE_SOON = { 6: 'Good work! But look out: soon you need 6 pink stones from Elephantine, or the builders must stop.', 8: 'Good work! But look out: at halfway the builders need 6 loads of granite in Memphis. Get it from Elephantine soon.', 12: 'The pyramid stops at halfway unless 6 loads of granite have reached Memphis.' };
 
 /** The big pyramid screen. {me} children, {high} meters, {done} percent, {real} blocks. */
+// --- THE ARTS: the crew's name and its mark, after year 1 -------------------------------------------------------
+export const CREW = {
+  name: { 6: 'Your builders are a team now. Every team needs a name! Pick one.', 8: 'Your builders are a crew now. Real crews had names, and used the king’s name in them. What will yours be called?', 10: 'Your builders are a crew now. Real crews had names, often with the king’s name in them. Some were funny! What will yours be called?' },
+  names: [['Stars of Khufu', 'star'], ['Hippos of Khufu', 'hippo'], ['Crocodiles of Khufu', 'crocodile'], ['Cats of Khufu', 'cat']],
+  paint: {
+    6: 'Now paint your team’s mark on this block! Draw with your finger. Or pick a shape and tap the block.',
+    8: 'Real crews put their names on the stones in red paint. Paint a mark for the {crew}! Draw with your finger, or pick a shape and tap the block.',
+    10: 'Real crews put their names on the stones in red paint. Design a mark for the {crew}. Keep it simple, so that everyone can spot it from far away. Draw, or tap to add a shape.',
+    12: 'Crews put their names on stones in red paint. The groups inside a crew each had one picture sign, with a meaning such as “strong”. Design a mark that says what the {crew} are like, with as few lines as you can.',
+  },
+  full: 'Your block is full of paint! Tap Undo to make room.',
+};
 export const SIZE = {
+  mark: { 6: 'Look, your mark!', 8: 'Look, the mark of the {crew}!' },
   title: 'The pyramid, at its real size',
   block: { 6: 'This is you, next to one real block. It is taller than you!', 8: 'This is you, beside a block from the bottom layer. It is about 1.5 meters high! Higher up, the blocks get smaller.', 10: 'This is you, beside a block from the bottom layer, about 1.5 meters high. Layers near the top are only a little over half a meter. 1 stone in your game stands for about {real} real blocks!' },
   crew: { 6: 'Heave! Teams pulled the blocks on wooden sleds.', 8: 'Teams pulled the blocks on sleds, with no iron tools. They probably used ramps, but nobody knows for sure what the ramps looked like.', 10: 'Teams pulled the blocks on sleds. They had no iron and no pulleys. They probably used ramps, but experts still argue about the shape.' },

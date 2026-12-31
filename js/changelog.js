@@ -3,6 +3,12 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0029", "date": "2026-12-31", "notes": [
+    "20 Years on the Nile has an arts part. After year 1 you name your pyramid crew and paint its mark on a stone block, with a brush or with shapes such as a star, a sun, a boat and a bird.",
+    "Your painted block stands beside you on the pyramid screen, and your crew's mark goes in your journal.",
+    "The cards at the end have a new one about the arts: your crew's mark beside the red paint that real crews left on the stones.",
+    "The pyramid screen has a Back button when it opens by itself, so you can go back past it."
+  ] },
   { "v": "v01.0027", "date": "2026-12-31", "notes": [
     "20 Years on the Nile has a pyramid screen. It shows the pyramid at its real size: stand beside one block, zoom out to the builders, then to the whole pyramid. Pinch and drag to look around.",
     "The pyramid screen opens after the first stones, at halfway and at the end. You can also open it from the pyramid on the map, or from the report each year.",
