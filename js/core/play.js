@@ -16,6 +16,7 @@ export const stopRun = () => { run++; hush(); };
 
 /** Holds the game still while something else is open, such as Iz's notes. The Sage's waits finish once it is let go. */
 let letGo = null, held = null, still = [];
+export const isPaused = () => !!held;
 export function pause(on) {
   if (on && !held) {
     hush(); held = new Promise(r => { letGo = r; });

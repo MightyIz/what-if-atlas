@@ -28,6 +28,8 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
 | `ART-SHARE` | `js/art/share.js` | The food basket, hungry families and store room |
 | `ART-ENDINGS` | `js/art/endings.js` | A picture for each ending |
+| `ART-POTPAINT` | `js/art/potpaint.js` | The clay pot players shape, bake and paint, and its tools |
+| `ART-MUSIC` | `js/art/music.js` | The harvest song: the beat board, the sounds and the button that plays it |
 | `ART-POTS` | `js/art/pots.js` | The soil experiment's pots |
 | `CHAPTER-NILE1` | `js/chapter/nile1.js` | Chapter 1: the order of play and its `RULES` numbers |
 | `RULES-ENDINGS` | `js/chapter/endings.js` | The surprise floods, and which ending a village earns |
@@ -76,7 +78,7 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Change a village's land:** the letter grids in `js/data/land.js`.
 - **Make 20 Years on the Nile easier or harder:** `RULES.stones` in `js/chapter/rules20.js`.
 - **Change the practice year:** `LEARN` (one step at a time) and `HOWTO` (the ? card) in `js/data/nile20.js`. The steps run in `plan` in `js/chapter/nile20.js`.
-- **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
+- **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, mark its steps with `teaches` so that arts, science, history and geography are all there, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
 
 ## The Back button
 

@@ -196,6 +196,15 @@ const problems = [];
           await big();
         }
         if (y === 2) await answer();
+        if (y === 3) {                                                                          // the harvest song
+          await pass(); await big(); await page.locator('.song').waitFor();
+          const note = (r, b) => page.locator('.beats').nth(r).locator('.note').nth(b);
+          for (const [r, b] of [[0, 0], [2, 3], [3, 1], [3, 5]]) await note(r, b).click();
+          if (await page.locator('.note[aria-pressed=true]').count() !== 6) bad('the song has the wrong notes');
+          await page.locator('.song .listen').click(); await page.locator('.note.now').first().waitFor(); await look('song');
+          await page.locator('.song .listen').click(); if (await page.locator('.note.now').count()) bad('the song did not stop');
+          await big(); await big(); await look('party'); await big(); await answer();
+        }
         if (y === 1) {                                                                          // leave, come back, reload
           const step = await page.evaluate(() => Object.values(JSON.parse(localStorage['whatif.games']))[0].step);
           await page.reload(); await page.locator('.play').waitFor();
@@ -204,6 +213,17 @@ const problems = [];
           await page.locator('#home').click(); await page.locator('.who').waitFor();
           for (const b of await page.locator('[data-player]').all()) await b.click();
           await page.locator('[data-page=nile1]').getByText('Keep playing').click();
+          for (const _ of t.levels) {                                                            // everyone paints a pot
+            await pass(); await page.locator('.potter').waitFor(); await look('pot'); await card('jar'); await look('bake'); await card('black'); await big();
+            const box = await page.locator('.canvas').boundingBox(), at = (x, y) => [box.x + box.width * x, box.y + box.height * y];
+            await page.locator('[data-tool=zigzag]').click(); await page.locator('[data-paint=yellow]').click(); await page.mouse.click(...at(.5, .72));
+            await page.locator('[data-tool=boat]').click(); await page.locator('[data-paint=white]').click(); await page.mouse.click(...at(.5, .5));
+            await page.locator('[data-tool=brush]').click(); await page.mouse.move(...at(.3, .4)); await page.mouse.down(); for (let i = 1; i < 9; i++) await page.mouse.move(...at(.3 + i * .05, .4 + (i % 2) * .04)); await page.mouse.up();
+            await page.locator('[data-tool=dots]').click(); await page.mouse.click(...at(.5, .6)); await page.locator('.wipe').click();
+            if (await page.locator('.canvas [data-paint] path').count() !== 3) bad('the pot has the wrong paint on it');
+            await look('painted'); await big(); await big();
+          }
+          await look('pots'); await big(); await answer();
         }
       }
       await page.locator('.finale').waitFor(); await look('ending');
@@ -236,6 +256,7 @@ const problems = [];
       if (t.levels[0] > 6 && !(await page.locator('.book .page:not(.endings)').first().innerText()).includes('We tested <b>this</b> & it worked.')) bad('the journal lost what was typed');
       if (await page.locator('.shelf .got').count() !== 1 || await page.locator('.shelf article').count() !== 8 || await page.locator('.shelf .got').getAttribute('data-ending') !== earned) bad('the journal does not show the ending that was found');
       if (SHOTS) await page.locator('.endings').screenshot({ path: path.join(SHOTS, `${t.name.replace(' ', '')}-endings.png`) });
+      if (await page.locator('.book .mypot [data-paint] path').count() !== 3 || await page.locator('.book .mypot .listen').count() !== 1) bad('the journal lost the pot or the song');
       if (await page.locator('.book .page:not(.endings) b').count()) bad('journal text was treated as HTML');
       // Play again: the floods are different, and the Sage says so
       await page.locator('.go .big').click(); await page.locator('.who').waitFor(); await page.locator('[data-player]').first().click(); await page.locator('[data-page=nile1] .big').click(); await page.locator('.play').waitFor();
@@ -256,6 +277,11 @@ const problems = [];
     m.plots({ families: 3, site: 'merimde', huts: [0, 1, 7] }), m.plots({ families: 6, site: 'merimde', huts: [2] }), m.spoiled({ stored: 7, huts: [1, 2, 3] }, 3), m.spoiled({ stored: 6, huts: [1, 2, 3] }, 1),
     m.homes(m.giveTiles({ site: 'badari', home: 'bank', families: 3 })).join('')]; });   // a game saved by v01.0001
   if (r.join() !== '4,2,3,5,1,4,10,4,1,bankbankbank') problems.push('rules: got ' + r.join());
+  // Every chapter teaches all four subjects, and games saved before the arts were added open at the right step
+  const taught = await page.evaluate(async () => { const m = await import('./js/chapter/nile1.js'), all = m.STEPS.flatMap(x => x.teaches || []), name = (step, more) => m.STEPS[m.openGame({ step, ...more }).step].run.name;
+    return [['arts', 'science', 'history', 'geography'].filter(x => !all.includes(x)).join(), [name(4), name(5), name(6), name(8), name(8, { ending: 'hill' }), name(9)].join(), m.openGame({ step: 6, arts: true }).step]; });
+  if (taught[0]) problems.push('chapter 1 does not teach: ' + taught[0]);
+  if (taught[1] !== 'run,pot,idea,song,ending,timelines' && taught[1] !== ',pot,idea,song,ending,timelines' || taught[2] !== 6) problems.push('old saved games open at the wrong step: ' + taught);
   // The land: every village has two fields at each level, room on the hills for six huts, and fields the water can reach
   const land = await page.evaluate(async () => {
     const m = await import('./js/data/land.js'), out = [];

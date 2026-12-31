@@ -15,6 +15,8 @@ import { rich } from '../core/words.js';
 import { buildable, everyTile, kindOf, level } from '../data/land.js';
 import { flipCards } from '../core/flipcards.js';
 import * as T from '../data/nile1.js';
+import { potPicture, paintPot } from '../art/potpaint.js';
+import { newSong, songBoard, songButton, stopSong } from '../art/music.js';
 import { endingPicture } from '../art/endings.js';
 import { endingOf, pickFloods } from './endings.js';
 
@@ -32,7 +34,7 @@ export const RULES = {
 /** The floods are a surprise in every game (js/chapter/endings.js). `again` is true when anyone here has played before. */
 export function newGame(ids) {
   const all = ids.map(player), again = all.some(p => p.journal?.length || p.endings?.length);
-  return { chapter: 'nile1', players: ids, step: 0, turn: 0, stars: 0, families: RULES.families, stored: 0, years: [], drafts: {}, started: Date.now(), again, floods: pickFloods(!again, all.find(p => p.floods)?.floods) };
+  return { chapter: 'nile1', arts: true, players: ids, step: 0, turn: 0, stars: 0, families: RULES.families, stored: 0, years: [], drafts: {}, started: Date.now(), again, floods: pickFloods(!again, all.find(p => p.floods)?.floods) };
 }
 
 /** How many levels of land this flood covers, after the place and any ditch are counted.
@@ -50,6 +52,11 @@ export const homes = g => g.huts.map(t => kindOf(g.site, t));
 export const plots = g => Math.max(2, Math.min(RULES.maxPlots, g.families * RULES.plots) - Math.min(2, homes(g).filter(k => k === 'desert').length));
 /** Food lost: up to half of what is saved, by how many of the huts the water reached. */
 export const spoiled = (g, hit) => Math.ceil(g.stored / 2 * hit / g.huts.length);
+/** Games saved before the arts were added have two steps fewer. This moves them to the right step, once. */
+export function openGame(g) {
+  if (!g.arts) { g.arts = true; g.step += g.step > 8 || g.ending ? 2 : g.step > 5 ? 1 : 0; }
+  return g;
+}
 /** Games saved by v01.0001 knew only one kind of place. This gives those villages tiles to stand on. */
 export function giveTiles(g) {
   if (!g.huts && g.home) g.huts = buildable(g.site, g.home).slice(0, g.families);
@@ -361,6 +368,54 @@ const year = n => async s => {
   if (n === 2) await s.ask(T.QUESTIONS.years);
 };
 
+// --- THE ARTS: every player makes a pot, and one player makes the song for the harvest party --------------------
+async function pot(s) {
+  const g = s.g, turn = g.turn, pots = {};
+  for (const [i, id] of g.players.entries()) {
+    g.turn = i;                                                // everyone gets a go. The turns carry on from before afterward
+    await s.pass(s.p, T.JOBS.pot);
+    s.show(h('div', { class: 'potter' }, potPicture({}, { name: 'canvas' })));
+    s.say(T.POT.intro, 'face-happy');
+    const shape = await s.pick(T.POT.shapes.map(([id, label]) => ({ id, label, icon: potPicture({ shape: id }) })));
+    s.show(h('div', { class: 'potter' }, potPicture({ shape }, { name: 'canvas' })));
+    s.say(T.POT.bake, 'face-talk');
+    const bake = await s.pick(T.POT.bakes.map(([id, label, note]) => ({ id, label, note, icon: potPicture({ shape, bake: id }) })));
+    s.show(h('div', { class: 'potter' }, potPicture({ shape, bake }, { name: 'canvas' })));
+    await s.tell(T.POT.baked[bake], 'face-surprised', 'Paint it');
+    s.say(T.POT.paint, 'face-happy');
+    const marks = await s.turn((before = []) => new Promise(done => {
+      const work = { shape, bake, marks: [...before] }, note = h('p', { class: 'left', hidden: true }, T.POT.full);
+      const go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { s.acts(); done(work.marks); } } }, 'My pot is done');
+      const show = () => { go.classList.toggle('finger', work.marks.length > 0); note.hidden = true; };
+      const art = paintPot(work, { onChange: show, onFull: () => { note.hidden = false; } });
+      show(); s.show(h('div', { class: 'potter' }, art.el)); s.acts(art.paints, art.tools, note, go);
+    }));
+    pots[id] = { shape, bake, marks };
+    s.show(h('div', { class: 'potter' }, potPicture(pots[id], { name: 'canvas', label: 'Your painted pot' })));
+    await s.tell(T.POT.done, 'face-happy');
+  }
+  g.turn = turn; g.pots = pots;
+  if (g.players.length > 1) s.show(h('div', { class: 'gallery' }, g.players.map(id => h('figure', {}, potPicture(pots[id]), h('figcaption', {}, player(id).name)))));
+  await s.tell(T.POT.real, 'face-talk');
+  await s.ask(T.QUESTIONS.pot);
+}
+
+async function song(s) {
+  const party = () => h('div', { class: 'crowd' }, picture('farmer_woman', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('farmer_man', 'cheer', 'person'));
+  s.show(party());
+  await s.tell(T.SONG.intro, 'face-happy', 'Make a song');
+  s.say(T.SONG.make, 'face-talk');
+  s.g.song = await s.turn((before = newSong()) => new Promise(done => {
+    const mine = before.map(row => [...row]), go = h('button', { class: 'big', type: 'button', onclick: () => { if (s.alive()) { stopSong(); s.acts(); done(mine); } } }, 'My song is done');
+    s.show(songBoard(mine, { onPlay: () => go.classList.add('finger') }));
+    s.acts(go);
+  }));
+  s.show(party());
+  await s.tell(T.SONG.done, 'face-happy');
+  await s.tell(T.SONG.real, 'face-talk');
+  await s.ask(T.QUESTIONS.song);
+}
+
 // --- THE BIG IDEA: one change to history, by vote in a group ---------------------------------------------
 async function idea(s) {
   const g = giveTiles(s.g), v = valley({ lake: g.site === 'faiyum' }), map = board(g.site, s.p.who), all = g.players.map(player);
@@ -424,6 +479,7 @@ export function compare(g) {
     { pic: 'hill', title: 'The huts', mine: `You built ${first}${g.idea === 'move' ? ', then moved to high ground' : ''}.`, real: 'In the delta, towns stood on natural high places. During a flood they looked like islands.', facts: ['high'] },
     { pic: 'mud', title: 'The soil', mine: `You tested the soil. Your guess was ${SOILS[g.guess].name.toLowerCase()}, and flood mud grew the best wheat.`, real: 'Real farmers planted in the wet mud after each flood. They called their country Kemet, the “black land”.', facts: ['sowing', 'kemet', 'soil'] },
     { pic: 'water', title: 'The floods', mine: `The river brought ${floods.slice(0, -1).join(', ')} and ${floods.at(-1)}. ` + (bad ? `${bad} ${bad === 1 ? 'family' : 'families'} had to leave when food ran out.` : g.years.some(y => y.helped) ? 'You ran short of food, but neighbors shared theirs.' : 'Nobody had to leave.'), real: 'Low floods could bring hunger, and very high floods could wreck villages. Saving grain mattered.', facts: ['badfloods', 'faiyum'] },
+    { pic: 'pot', title: 'The arts', mine: [g.pots && (g.players.length > 1 ? 'Each of you shaped, baked and painted a pot.' : 'You shaped, baked and painted a pot.'), g.song && 'You made up a song for the harvest party.'].filter(Boolean).join(' ') || 'Your village was busy farming. Next time, it will make art too!', real: 'Potters around Badari made red pots with black tops. In about 3500 to 3300 BCE, pots had painted boats and birds. People played clappers and flutes before Egypt had kings, but nobody knows how the tunes went.', facts: ['blacktop', 'paintedpots', 'clappers', 'flute', 'nonotes'] },
     { pic: big.icon, title: 'The big idea', mine: `Your village ${big.did}.`, real: big.real, facts: [big.fact] },
     { pic: 'star', title: 'What came next', mine: `After 3 years you had ${g.families} ${g.families === 1 ? 'family' : 'families'} and ${g.stored} ${g.stored === 1 ? 'piece' : 'pieces'} of saved food.`, real: 'Villages grew into towns. Egypt became one country in about 3150 BCE. The Nile flooded every summer until a big dam stopped it in 1970.', facts: ['king', 'dam'] },
   ];
@@ -451,6 +507,7 @@ async function journal(s) {
     };
     const field = (key, label, rows, start = '') => { draft[key] ??= start; const id = `j-${key}`; const el = h('textarea', { id, rows, maxlength: 1200, oninput: e => keep(key, e.target.value) }); el.value = draft[key]; return [h('label', { for: id }, label), el]; };
     s.show(h('div', { class: 'page' }, h('h2', {}, `${p.name}’s journal`), h('h3', {}, 'The Nile: The River'),
+      g.pots?.[p.id] && h('div', { class: 'mypot' }, potPicture(g.pots[p.id], { label: 'My pot' }), g.song && songButton(g.song)),
       chips('picture', T.JOURNAL.pictures, x => icon(x), 'Pick a picture'),
       p.level === 6 ? [h('p', { class: 'ask' }, 'My village was…'), chips('word', T.JOURNAL.words, x => x, 'Pick a word')]
         : p.level === 8 ? [field('changed', 'I changed history when…', 2, `We ${big.did.replace('made friends', 'became friends')}`), field('why', 'I did it because…', 2)]
@@ -458,7 +515,7 @@ async function journal(s) {
             : field('text', 'My paragraph', 8)));
     await s.tell(T.JOURNAL.intro, 'face-talk', 'Put it in my journal');
     const me = player(p.id);
-    me.journal = [{ chapter: 'The Nile: The River', date: new Date().toLocaleDateString(), ...draft, families: g.families, idea: big.did, stars: g.stars, ending: g.ending }, ...(me.journal || [])];
+    me.journal = [{ chapter: 'The Nile: The River', date: new Date().toLocaleDateString(), ...draft, families: g.families, idea: big.did, stars: g.stars, ending: g.ending, pot: g.pots?.[p.id], song: g.song }, ...(me.journal || [])];
     savePlayer(me);
     (g.written ??= []).push(p.id); s.save();
   }
@@ -476,16 +533,20 @@ async function end(s) {
 }
 
 const farm = n => ({ job: T.JOBS.year, run: year(n) });
+/** Every chapter teaches geography, history, science and the arts. `teaches` says where, and `npm test` checks that none is missing. */
 export const STEPS = [
-  { job: T.JOBS.river, run: river },
-  { job: T.JOBS.settle, run: settle },
+  { job: T.JOBS.river, run: river, teaches: ['geography', 'science'] },
+  { job: T.JOBS.settle, run: settle, teaches: ['geography', 'history'] },
   { job: T.JOBS.home, run: home },
-  { job: T.JOBS.soil, run: soil },
-  farm(1), farm(2),
+  { job: T.JOBS.soil, run: soil, teaches: ['science'] },
+  farm(1),
+  { run: pot, teaches: ['arts', 'science'] },
+  farm(2),
   { job: T.JOBS.idea, run: idea },
   farm(3),
+  { job: T.JOBS.song, run: song, teaches: ['arts', 'history'] },
   { run: ending, keep: true },
-  { job: T.JOBS.timelines, run: timelines },
+  { job: T.JOBS.timelines, run: timelines, teaches: ['history'] },
   { run: journal, keep: true },
   { run: end, keep: true },
 ];

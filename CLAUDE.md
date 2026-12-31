@@ -38,6 +38,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Dates can be tapped, and open a timeline that shows how many years ago something happened. The game writes BCE, not BC. Text that goes through `rich()` gets this by itself. (2026-12-30)
 - Your Egypt is a list of cards, one for each topic. Flipping a card shows Real Egypt with a picture of an Egyptian family. The players' own characters stand at the top. Keep the links to sources. (2026-12-30)
 - A scientist character pops up for the science parts, once Iz's studio art arrives. (2026-12-30)
+- Every chapter includes arts, science, history and geography. Mark each step with `teaches`, and `npm test` checks that no subject is missing. (2026-12-31)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 
 ## Working on the code

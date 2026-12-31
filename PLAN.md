@@ -12,7 +12,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | --- | --- |
 | Name | The What If Atlas |
 | Separate game | Completely separate from Civ Iz, with its own project and repository |
-| Subjects | Geography, history and sciences |
+| Subjects | Arts, science, history and geography, all four in every chapter (arts added 2026-12-31) |
 | Changing history | Players can change history, then compare it with what really happened |
 | People | Leaders of all kinds, not just rulers |
 | Civil rights | A scenario on the spread of the civil rights movement, and others like it |
@@ -89,6 +89,12 @@ v01.0010 (2026-12-29) added 20 Years on the Nile. These parts were Claude's choi
 - the first boat each way asks whether the sail goes up or down, and year 4 has the damp sand test
 
 v01.0014 (2026-12-29): Iz asked for a small tutorial. It is a practice year in 20 Years on the Nile, offered before year 1 and from the ? button on the map. Nothing in it is saved. These parts were Claude's choices.
+
+v01.0024 (2026-12-31): Iz asked for more arts in chapter 1. These parts were Claude's choices:
+
+- every player shapes, bakes and paints a clay pot after year 1. Baking it teaches how air changes the color of clay
+- one player makes an 8-beat harvest song after year 3, with a flute, clappers and stamping feet
+- the pot and the song are kept in the journal
 
 ## Suggested
 

@@ -37,7 +37,7 @@ function showWho() {
 }
 function play(ids, fresh, page = 'nile1') {
   if (fresh) store.removeGame(ids, page);
-  const g = store.game(ids, page) ?? PAGES[page].newGame(ids);
+  const saved = store.game(ids, page), g = saved ? PAGES[page].openGame?.(saved) ?? saved : PAGES[page].newGame(ids);
   store.saveGame(g); store.flag.set('playing', { ids, page });
   bar(page);
   setReaders(g.players);

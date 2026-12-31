@@ -3,7 +3,7 @@
  * Text is written for ages 6, 8, 10 and 12: { 6: '…', 8: '…' }. A missing age uses the next
  * younger one. Facts used here are listed, with sources, in js/data/facts.js. */
 
-export const JOBS = { river: 'Explorer', settle: 'Explorer', home: 'Builder', soil: 'Scientist', year: 'Farmer', idea: 'Leader', timelines: 'Historian', journal: 'Storyteller' };
+export const JOBS = { river: 'Explorer', settle: 'Explorer', home: 'Builder', soil: 'Scientist', pot: 'Artist', song: 'Musician', year: 'Farmer', idea: 'Leader', timelines: 'Historian', journal: 'Storyteller' };
 
 // --- 1. THE RIVER ------------------------------------------------------------------
 export const RIVER = {
@@ -145,6 +145,40 @@ export const WASHED = (huts, all, lost) => {
 /** How to say each flood in the story of a game. */
 export const FLOODS = { normal: 'a good flood', high: 'a very high flood', low: 'a low flood' };
 
+// --- THE ARTS: A PAINTED POT AND A HARVEST SONG --------------------------------------------
+export const POT = {
+  intro: { 6: 'Your village has food, so now there is time to make art! Let’s make a pot out of river clay. Pick a shape.', 8: 'The harvest is in, and there is time to make something beautiful. Shape a pot from river clay. Which shape do you like?', 10: 'The harvest is in, and now there is time for art. People here shaped pots by hand, without a potter’s wheel. Choose a shape.' },
+  shapes: [['jar', 'Round jar'], ['bowl', 'Wide bowl'], ['tall', 'Tall pot']],
+  bake: { 6: 'Now bake it in the fire! How should it look?', 8: 'Now bake it in the fire. Air changes the color of the clay! How will you bake yours?', 10: 'Now fire it. Air changes the color of clay: plenty of air turns it red, and no air turns it black. How will you fire yours?' },
+  bakes: [['black', 'Black on top', 'Bury the top in ash, where there is no air'], ['red', 'Red all over', 'Let the air get all around it']],
+  baked: {
+    black: { 6: 'Wow! The top turned black, because no air got in.', 8: 'The buried part got no air, so it turned black. The rest got air and turned red. That is art and science together!' },
+    red: { 6: 'Wow! It turned red, because the air got all around it.', 8: 'Air got to every side, so the whole pot turned red. That is art and science together!' },
+  },
+  paint: {
+    6: 'Now paint your pot! Pick a color and draw with your finger. Or pick a pattern and tap the pot.',
+    8: 'Now paint it! The red and yellow come from earth called ochre, the white from chalk and the black from burned wood. Draw with your finger, or pick a pattern and tap the pot.',
+    10: 'Now decorate it. Red and yellow ochre are colored earth, white is chalk, and black is burned wood. Draw with your finger, or tap to add a pattern. What will your pot say about your village?',
+    12: 'Decorate it with ochre, chalk and burned wood. Could someone thousands of years from now learn something about your village from this pot?',
+  },
+  full: 'Your pot is full of paint! Tap Undo to make room.',
+  done: { 6: 'What a beautiful pot! It goes in your journal.', 8: 'What a beautiful pot! There is no other like it in the world. It goes in your journal.' },
+  real: {
+    6: 'Real people in Egypt made pots like this, long ago. They painted boats and birds, too!',
+    8: 'Potters around Badari really made red pots with black tops. Later, in about 3500 to 3300 BCE, people painted boats, birds and water on their pots.',
+    10: 'Potters around Badari really made red pots with black tops. At Merimde, someone made a painted clay head, one of the oldest human faces ever found in Egypt. By about 3500 to 3300 BCE, pots showed boats, people and birds.',
+  },
+};
+export const SONG = {
+  intro: { 6: 'The last harvest is in. Time for a party! Let’s make a song.', 8: 'Three years of farming are done, and the village has a harvest party. You are the musician!', 10: 'Three years of farming are done, and the village has a harvest party. No tunes from ancient Egypt were written down in a way we can read, so this song is yours to make up.' },
+  make: { 6: 'Tap the squares to add sounds. Then tap Play!', 8: 'Each row is a sound, and each square is a beat. Tap squares to add notes, then tap Play the song.', 10: 'Each row is a sound, and each square is one of 8 beats. Try a pattern that repeats, then change one thing in it.', 12: 'Each row is a sound, and each square is one of 8 beats. Try leaving some beats quiet. The rests matter too.' },
+  done: { 6: 'Hooray! Everyone danced to your song.', 8: 'Everyone danced! Your song goes in your journal, so you can hear it again.' },
+  real: {
+    6: 'Clappers are very, very old. People in Egypt danced to them long ago!',
+    8: 'Clappers are the first percussion instrument we know of along the Nile, from before the first kings. Later pictures show flute players and singers in the fields at harvest.',
+  },
+};
+
 // --- THE BIG IDEA: the change to history --------------------------------------------------
 export const IDEA = {
   intro: {
@@ -225,6 +259,18 @@ export const QUESTIONS = {
     8: { q: 'Why did the sand pot drip so much?', o: [['Sand has big gaps, so water runs through', 'sand'], ['It got more water', 'water'], ['The sun was hotter', 'sun']], hint: 'Both pots got the same water. What is different about sand grains?', yes: 'Yes! Big grains leave big gaps.' },
     10: { q: 'The Egyptians called their land Kemet, the “black land”. Why?', o: [['For the dark mud left by the flood', 'mud'], ['For the night sky', 'star'], ['For dark clouds', 'rain']], hint: 'What color was the soil after the water went down?', yes: 'Yes. The desert was Deshret, the “red land”.' },
     12: { q: 'What made our pot test fair?', o: [['Only the soil was different', 'mud'], ['Every pot had the same soil', 'sand'], ['We used the best seeds', 'seed']], yes: 'Right. Change one thing at a time, and you know what caused the result.' },
+  },
+  pot: {
+    6: { q: 'What can you use to make red paint?', o: [['Red earth', 'ochre'], ['River water', 'water'], ['Green leaves', 'sprout']], hint: 'It comes from the ground, and it is the same color as the paint.', yes: 'Yes! Red earth, called ochre.' },
+    8: { q: 'Why did some pots turn black on top?', o: [['No air reached that part in the fire', 'pot'], ['They were left in the sun', 'sun'], ['They were washed in the river', 'water']], hint: 'Think of the ash. What could not get in?', yes: 'Yes! Air turns clay red, and no air turns it black.' },
+    10: { q: 'How can a painted pot tell us about people who lived before writing?', o: [['Its pictures show what they saw and cared about', 'pot'], ['It has their names on it', 'book'], ['It shows how high the flood was', 'water']], hint: 'What did potters paint on their pots?', yes: 'Yes. Art is evidence. It shows boats, animals and people.' },
+    12: { q: 'Many old pots show boats. What is the most careful conclusion?', o: [['Boats mattered to the people who made them', 'boat'], ['Everybody owned a boat', 'family'], ['There were no roads at all', 'sand']], yes: 'Right. Art is good evidence, but it does not tell you everything.' },
+  },
+  song: {
+    6: { q: 'How do clappers make a sound?', o: [['You knock them together', 'clappers'], ['You blow into them', 'flute'], ['You put them in water', 'water']], hint: 'Clack, clack, clack!', yes: 'Yes! Clack, clack!' },
+    8: { q: 'Why don’t we know how their songs went?', o: [['Nobody wrote the tunes down', 'book'], ['They had no songs', 'quiet'], ['The river washed them away', 'water']], hint: 'We have pictures of music, but what is missing?', yes: 'Yes. We can see the players in pictures, but we cannot hear the tunes.' },
+    10: { q: 'How do we know that people played music so long ago?', o: [['From instruments and pictures that were found', 'flute'], ['From recordings', 'speaker'], ['From written songs with notes', 'book']], hint: 'What can last for thousands of years?', yes: 'Yes. Clappers and pictures of flutes lasted, but the tunes did not.' },
+    12: { q: 'A tomb picture shows a flute player beside farmers at work. What does it NOT tell us?', o: [['Which tune was played', 'flute'], ['That flutes existed', 'pot'], ['That music was heard in the fields', 'wheat']], yes: 'Right. Knowing the limits of evidence is part of being a historian.' },
   },
   years: {
     6: { q: 'Why save food?', o: [['For a hungry year', 'pit'], ['To feed the river', 'water'], ['To build a boat', 'sea']], hint: 'What if the river is low and not much grows?', yes: 'Yes! Saved food keeps everyone fed.' },
