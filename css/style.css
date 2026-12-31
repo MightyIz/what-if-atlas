@@ -1,7 +1,7 @@
 /* The What If Atlas: all styles.
  * TAG: STYLE
  * Sections: 1 BASICS, 2 TOP BAR, 3 BUTTONS, 4 TITLE, 5 PLAYERS, 6 PLAY LAYOUT, 7 MAP, 7B FULL-SCREEN MAP,
- * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE,
+ * 8 VALLEY, 8B PLAYABLE MAP, 8C FOOD BASKET, 9 POTS, 9B THE ARTS, 10 TIMELINES, 11 JOURNAL, 12 DIALOG AND TOAST, 12B SMALL PHONES, 13 IPAD AND WIDE,
  * 13B ENDINGS, 13E THE BOUNCY FINGER, 14 PAGES OF THE BOOK, 15 20 YEARS ON THE NILE */
 
 /* ---- 1 BASICS ---- */
@@ -251,6 +251,37 @@ main { flex: 1; width: 100%; }
 .pour, .drip { animation: fall .45s linear infinite; }
 @keyframes fall { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
 
+/* ---- 9B THE ARTS: painting a pot, and the harvest song ---- */
+.potter { text-align: center; }
+.canvas { display: block; width: min(100%, 44dvh, 420px); margin: 0 auto; touch-action: none; }
+.working .canvas { width: min(100%, 34dvh, 420px); margin-bottom: 10px; }
+.paints { display: flex; justify-content: center; gap: 7px; margin-bottom: 9px; }
+.paint, .tool, .wipe { flex: 0 0 auto; width: 48px; height: 48px; padding: 4px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; }
+.paint { border-radius: 50%; }
+.paint i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--ink); }
+.tool .icon { width: 100%; height: 100%; }
+.wipe { width: auto; padding: 0 14px; font-weight: 700; }
+.wipe:disabled { opacity: .45; }
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; color: #fff; font-weight: 700; text-align: center; }
+.gallery figure { margin: 0; width: min(42%, 240px); }
+.gallery .icon, .mypot .icon { width: 100%; height: auto; }
+.mypot { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.mypot > .icon { width: 130px; }
+.listen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 4px 18px; border: 3px solid var(--ink); border-radius: 30px; background: var(--wheat); color: var(--ink); font-weight: 700; }
+.listen .icon { width: 30px; height: 30px; }
+.song { max-width: 560px; text-align: center; color: #fff; }
+.song h3 { margin: 6px 0 2px; font-size: 16px; text-align: left; }
+.dancers { display: flex; justify-content: center; height: clamp(76px, 15dvh, 170px); margin-bottom: 4px; }
+.dancer { height: 100%; width: auto; }
+.beats { display: grid; grid-template-columns: repeat(8, 1fr); }
+.note { height: 44px; padding: 5px; border: 2px solid var(--ink); border-radius: 0; background: #e9e2cd; display: grid; place-items: center; }
+.note:nth-child(5) { border-left-width: 5px; }
+.note:first-child { border-radius: 12px 0 0 12px; }
+.note:last-child { border-radius: 0 12px 12px 0; }
+.note .icon { width: 26px; height: 26px; opacity: .22; }
+.note[aria-pressed=true] { background: var(--on) !important; box-shadow: none; }
+.note[aria-pressed=true] .icon { opacity: 1; }
+.note.now { outline: 4px solid #fff; outline-offset: -4px; }
 /* The scientist and the science kit (lab in js/art/people.js) */
 .lab { display: flex; align-items: flex-end; justify-content: center; gap: 4px; max-width: 620px; }
 .lab .whole { height: min(46dvh, 460px); width: auto; flex: 0 1 auto; min-width: 0; }
@@ -379,6 +410,7 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
   .times article { font-size: 18px; }
 }
 @media (min-width: 960px) and (orientation: landscape) {
+  .working .canvas { width: min(100%, 58dvh); }
   body:has(.play) { height: 100dvh; }
   .play { flex-direction: row; min-height: 0; }
   .show { flex: 1.5; overflow-y: auto; padding: 18px; }

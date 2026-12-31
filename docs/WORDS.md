@@ -59,6 +59,10 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | ditch | Things |  |  | `ditch` |
 | canal | Things | kuh-NAL | [Merriam-Webster](https://www.merriam-webster.com/dictionary/canal) | `wordbook` |
 | flood mud | Things |  |  | `mud`, `soil` |
+| clay pot | Things |  |  | `blacktop`, `paintedpots` |
+| ochre | Things | OH-kur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ocher) | `paints` |
+| clappers | Things | KLAP-urz | [Merriam-Webster](https://www.merriam-webster.com/dictionary/clapper) | `clappers` |
+| flute | Things |  |  | `flute`, `fieldsong` |
 | hippo | Things | HIP-oh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/hippo) | `hippo`, `hipponame` |
 | Akhet | Words to know | AH-ket | **worked out** | `seasons` |
 | Peret | Words to know | PEH-ret | **worked out** | `seasons` |

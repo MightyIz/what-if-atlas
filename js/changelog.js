@@ -3,6 +3,14 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0024", "date": "2026-12-31", "notes": [
+    "Chapter 1 has more arts. After the first harvest, every player makes a clay pot: pick a shape, bake it black on top or red all over, and paint it with a finger.",
+    "The paints are ones Egyptians really used: red and yellow ochre, white and black. There are patterns to tap on, plus a boat and a bird.",
+    "After the third harvest there is a party, and the player makes up a song with a flute, clappers and stamping feet.",
+    "The pot and the song go in the journal, where the song can be played again.",
+    "There is a new flip card about the arts, two new questions at every level, and four new pages in the encyclopedia.",
+    "Every chapter now has to include arts, science, history and geography. Games already started carry on from the right place.",
+  ] },
   { "v": "v01.0023", "date": "2026-12-31", "notes": [
     "A scientist pops up for the science parts, with a box of science tools. The art is new, from Iz's cartoon studio.",
     "In chapter 1, the scientist runs the soil test: the guess, the watering, what happened and why, the project to try at home, and the question at the end.",
