@@ -26,7 +26,7 @@ export const pyramidPicture = (p, khufu) => h('div', { class: 'pyramid' }, svg(`
 /** What is going on in a town, for the top of its card: [studio graphic, animation] side by side. */
 export function townScene(id, t) {
   const show = id === 'elephantine' ? [['granite_quarry', 'idle'], ...(t.workers ? [['stonecutter', 'work']] : [])]
-    : [...(t.bakery ? [['bakery', 'idle'], ['baker', 'work']] : []), ...(t.brewery ? [['brewery', 'idle'], ['brewer', 'work']] : [])];
+    : [...(t.store ? [['store_room_full', 'idle'], ['cat', 'idle']] : []), ...(t.bakery ? [['bakery', 'idle'], ['baker', 'work']] : []), ...(t.brewery ? [['brewery', 'idle'], ['brewer', 'work']] : [])];
   if (!show.length) return null;
   return h('div', { class: 'scene', 'aria-hidden': 'true' }, svg(`<svg viewBox="0 0 ${show.length * 100} 100">${show.map(([key, anim], i) => sprite(key, i * 100 + 50, 97, 118, anim)).join('')}</svg>`));
 }
@@ -38,9 +38,11 @@ export const PLACES = {
   abydos: { name: 'Abydos', at: [31.919, 26.185], side: -1 }, coptos: { name: 'Coptos', at: [32.816, 25.996], side: 1 }, edfu: { name: 'Edfu', at: [32.873, 24.978], side: 1 }, elephantine: { name: 'Elephantine', at: [32.89, 24.09], side: 1 },
 };
 const BOX = [560, 185, 1476, 1425], GIZA = [704, 668];
+/** [studio graphic, animation, the place it is near, and how far from it in screen pixels]. */
+const ANIMALS = [['ibis', 'peck', 'hermopolis', 42, -30], ['donkey', 'walk', 'hermopolis', -62, 30], ['cow_and_calf', 'graze', 'abydos', -66, 76], ['crocodile', 'snap', 'edfu', -62, 22]];
 const HAND = `<path d="M-9 6Q-9 -5 0 -5Q9 -5 9 6V34Q13 29 19 32Q23 34 23 40Q28 36 32 40Q35 43 34 49Q40 47 42 54V72Q42 92 24 95H6Q-6 94 -14 80L-27 60Q-29 51 -21 50Q-15 49 -9 57Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
 
-/** on: { town(id), site(id), pyramid(), sail(from, to), noBoat() }. `room()` gives the screen space the Sage's panel needs: { right, bottom }. */
+/** on: { town(id), site(id), pyramid(), animal(graphic), sail(from, to), noBoat() }. `room()` gives the screen space the Sage's panel needs: { right, bottom }. */
 export function nileBoard(g, on, room) {
   const at = {}, river = nileLine(), near = {};
   for (const id in PLACES) {
@@ -50,7 +52,7 @@ export function nileBoard(g, on, room) {
   const el = svg(`<svg class="board nile20" role="group" aria-label="A map of Egypt, with your towns along the Nile">
     <rect x="-3000" y="-3000" width="8000" height="8000" fill="#efc57a"/><rect x="-3000" y="-3000" width="8000" height="3240" fill="#4fb3d9"/><rect x="1900" y="-3000" width="4000" height="8000" fill="#e0a65c"/><image href="assets/map/egypt.svg" width="1946" height="1738"/>
     <path id="n-flood" class="wash" d="M${river.map(p => p.join(' ')).join('L')}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <g id="n-pyramid"></g><g id="n-towns"></g><g id="n-guest" pointer-events="none"></g><path id="n-way" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/><g id="n-demo" pointer-events="none"></g><circle class="aim" style="display:none"/>
+    <g id="n-animals"></g><g id="n-pyramid"></g><g id="n-towns"></g><g id="n-guest" pointer-events="none"></g><path id="n-way" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/><g id="n-demo" pointer-events="none"></g><circle class="aim" style="display:none"/>
     <g id="n-hits"></g><g id="n-air" pointer-events="none"></g></svg>`);
   const q = s => el.querySelector(s), wrap = h('div', { class: 'land egypt' }, el);
   let k = .45, z = 1, locked = true, chosen = null, keys = null, visitor = null;
@@ -64,6 +66,8 @@ export function nileBoard(g, on, room) {
     const num = (pic, n, dx, red) => `<g transform="translate(${x0 + u(dx)} ${y0 + u(20)}) scale(${u(18) / 64})">${iconShape(pic)}</g><text x="${x0 + u(dx + 21)}" y="${y0 + u(34.5)}" font-size="${u(15)}" font-weight="800" ${red ? 'fill="#c22a20"' : ''}>${n}</text>`;
     return `<rect x="${x0}" y="${y0}" width="${u(w)}" height="${u(tall)}" rx="${u(9)}" fill="${chosen === id ? '#ffc93c' : t ? '#fff8e3' : '#fff8e3c0'}" stroke="${INK}" stroke-width="${u(t && lacks(t) ? 3 : 2)}" ${t && lacks(t) ? 'style="stroke:#c22a20"' : ''}/><text x="${x0 + u(w / 2)}" y="${y0 + u(17)}" text-anchor="middle" font-size="${u(14.5)}" font-weight="800">${p.name}</text>` + (t ? num('family', t.people, 6) + num('basket', t.grain, 48, lacks(t)) : '');
   }
+  /** Animals by the river, in the open land beside the towns. A tap opens the animal's page. */
+  const animals = () => ANIMALS.map(([key, anim, id, dx, dy]) => { const [x, y] = [at[id][0] + u(dx), at[id][1] + u(dy)]; return `<g data-animal="${key}"><rect x="${x - u(25)}" y="${y - u(44)}" width="${u(50)}" height="${u(48)}" fill="transparent"/>${sprite(key, x, y, u(64), anim)}</g>`; }).join('');
   function draw() {
     const p = g.blocks / g.need, [px, py] = GIZA, workers = g.towns.memphis.workers;
     q('#n-pyramid').innerHTML = `<g transform="translate(${px} ${py}) scale(${u(108) / 250})"><g class="heap">${pyramidArt(p)}</g></g>`
@@ -97,7 +101,7 @@ export function nileBoard(g, on, room) {
     }
     const [a, b] = q('[data-place="pyramid"]').children, s = { x: GIZA[0] - u(56), y: GIZA[1] - u(68), width: u(112), height: u(108) };
     for (const i in s) { a.setAttribute(i, s[i]); b.setAttribute(i, s[i]); }
-    draw(); if (keys) demo(...keys); if (visitor) api.visit(...visitor);
+    q('#n-animals').innerHTML = animals(); draw(); if (keys) demo(...keys); if (visitor) api.visit(...visitor);
   }
   new ResizeObserver(fit).observe(wrap);
 
@@ -119,7 +123,7 @@ export function nileBoard(g, on, room) {
     back: () => { q('#n-air').innerHTML = ''; q('.aim').style.display = 'none'; q('#n-way').setAttribute('d', ''); },
     drop(d, p) { if (d.none) return on.noBoat(); const to = placeAt(p); if (to && to !== d.from) on.sail(d.from, to); },
   });
-  const tap = e => { const id = e.target.closest('[data-place]')?.dataset.place; if (!id || locked) return; stopDemo(); if (id === 'pyramid') on.pyramid(); else if (g.towns[id]) on.town(id); else on.site(id); };
+  const tap = e => { const pet = e.target.closest('[data-animal]')?.dataset.animal; if (pet && !locked) return on.animal?.(pet); const id = e.target.closest('[data-place]')?.dataset.place; if (!id || locked) return; stopDemo(); if (id === 'pyramid') on.pyramid(); else if (g.towns[id]) on.town(id); else on.site(id); };
   el.addEventListener('click', tap);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e); } });
 

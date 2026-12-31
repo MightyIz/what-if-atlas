@@ -217,7 +217,7 @@ const problems = [];
           for (const b of await page.locator('[data-player]').all()) await b.click();
           await page.locator('[data-page=nile1]').getByText('Keep playing').click();
           for (const _ of t.levels) {                                                            // everyone paints a pot
-            await pass(); await page.locator('.potter').waitFor(); await look('pot'); await card('jar'); await look('bake'); await card('black'); await big();
+            await pass(); await page.locator('.crowd [data-item=potter]').waitFor(); await look('pot'); await card('jar'); await look('bake'); await card('black'); await big();
             const box = await page.locator('.canvas').boundingBox(), at = (x, y) => [box.x + box.width * x, box.y + box.height * y];
             await page.locator('[data-tool=zigzag]').click(); await page.locator('[data-paint=yellow]').click(); await page.mouse.click(...at(.5, .72));
             await page.locator('[data-tool=boat]').click(); await page.locator('[data-paint=white]').click(); await page.mouse.click(...at(.5, .5));

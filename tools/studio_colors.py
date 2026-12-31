@@ -18,6 +18,7 @@ FILL = {
     'Baker': {'sash': '#3f7fc4', 'tray': '#b98650', 'bread': '#e2a24a'},
     'Brewer': {'sash': '#4f9d8c', 'clay': '#cf7442', 'claydark': '#a9552c', 'brew': '#ecb64e'},
     'Pharaoh Khufu': {'collar': '#f2b93b', 'beads': '#2f9fc4', 'kilt': '#fbf8f6', 'sandals': '#c98a4a', 'beard': '#4a3324'},
+    'Surprise: Dry year': {'heat': '#ff9f1c'},
     'Scientist full body': {'boots': '#c98a4a', 'glasses': '#e8553a', 'mud': '#8a5a32'},
 }
 SWAP = {'Pharaoh Khufu': {'crown': ('#f6f2e6', '#fbf9f6')}}

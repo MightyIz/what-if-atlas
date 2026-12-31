@@ -7,6 +7,7 @@ EXPORT_FOLDER is the studio's game folder "The What If Atlas" at size 512, with 
 Writes assets/studio/. Names and folders stay the same as in the studio's manifest.
 - Cuts the empty space around the drawings, and leaves out animations the game does not use.
 - SIZES makes pictures smaller when they are never shown as big as 512. An iPhone has to hold every sheet in memory.
+- LATER holds art that is ready in the studio but has no place in the game yet, so it is not packed.
 - food_basket_front comes from tools/studio_colors.py, which must run before the export.
 Each graphic in the new manifest.json gets `cell`: the part of the frame that was kept, in that frame's pixels.
 And `still`: the part of the first picture that has art in it, inside the cell, for small icons.
@@ -17,12 +18,14 @@ from PIL import Image
 
 src, out = Path(sys.argv[1]), Path(__file__).resolve().parent.parent / 'assets' / 'studio'
 SKIP, PAD = {'build', 'hit', 'destroyed'}, 3
-SIZES = [('pyramid_', 400), ('nile_town_', 256), ('nile_boat_', 320), ('bakery', 256), ('brewery', 256), ('granite_quarry', 256), ('grain_basket', 160), ('science_kit', 256), ('bread', 160), ('beer_jar', 160), ('granite_block', 160), ('limestone_block', 160)]
+LATER = {'hands_on_folder', 'seed_pots', 'clay_boat', 'ramp_and_block'}         # for the Hands On folder, once Iz picks how it works
+SIZES = [('ending_', 400), ('surprise_', 320), ('gold_star', 256), ('two_paper_cups_test', 320), ('pyramid_', 400), ('nile_town_', 256), ('nile_boat_', 320), ('bakery', 256), ('brewery', 256), ('granite_quarry', 256), ('grain_basket', 160), ('science_kit', 256), ('bread', 160), ('beer_jar', 160), ('granite_block', 160), ('limestone_block', 160)]
 def size_of(g):
     return next((s for k, s in SIZES if g['key'].startswith(k)), 320 if g['kind'] == 'character' else g['frameSize'])
 manifest = json.loads((src / 'manifest.json').read_text())
 packed = []
 for g in manifest['graphics']:
+    if g['key'] in LATER: continue
     folder, F = src / g['folder'], g['frameSize']
     atlas = json.loads((folder / f"{g['key']}.json").read_text())['frames']
     sheet = Image.open(folder / f"{g['key']}.png").convert('RGBA')

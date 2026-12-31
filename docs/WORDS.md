@@ -16,6 +16,9 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | inspector | People | in-SPEK-tur | [Merriam-Webster](https://www.merriam-webster.com/dictionary/inspector) | `wordbook`, `merer` |
 | Herodotus | People | hih-ROD-uh-tus | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Herodotus) | `twenty` |
 | historian | People | hih-STOR-ee-un | [Merriam-Webster](https://www.merriam-webster.com/dictionary/historian) | `wordbook` |
+| scribe | People | SKRYBE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/scribe) | `scribe` |
+| potter | People |  |  | `blacktop` |
+| fisher | People |  |  | `fishing`, `reedboat`, `faiyum` |
 | Nile | Places | NYLE | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Nile) | `length`, `flow`, `season` |
 | Egypt | Places | EE-jipt | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Egypt) | `kemet`, `king` |
 | Ethiopia | Places | ee-thee-OH-pee-uh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/Ethiopia) | `cause` |
@@ -64,6 +67,11 @@ Each one is checked in Merriam-Webster or Wikipedia, and written the way Global 
 | clappers | Things | KLAP-urz | [Merriam-Webster](https://www.merriam-webster.com/dictionary/clapper) | `clappers` |
 | flute | Things |  |  | `flute`, `fieldsong` |
 | hippo | Things | HIP-oh | [Merriam-Webster](https://www.merriam-webster.com/dictionary/hippo) | `hippo`, `hipponame` |
+| crocodile | Things | KROK-uh-dyle | [Merriam-Webster](https://www.merriam-webster.com/dictionary/crocodile) | `crocodile` |
+| ibis | Things | EYE-biss | [Merriam-Webster](https://www.merriam-webster.com/dictionary/ibis) | `ibis` |
+| donkey | Things |  |  | `donkey` |
+| cat | Things |  |  | `cat` |
+| cattle | Things |  |  | `cattle`, `feast` |
 | Akhet | Words to know | AH-ket | **worked out** | `seasons` |
 | Peret | Words to know | PEH-ret | **worked out** | `seasons` |
 | Shemu | Words to know | SHEH-moo | **worked out** | `seasons` |
