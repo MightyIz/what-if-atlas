@@ -177,6 +177,39 @@ const problems = [];
     }
     await ctx.close();
   }));
+  // --- The studio's pictures for big moments, and the animals: each from a game set up to reach it ------------------
+  await Promise.all([[375, 611], [820, 1180], [1180, 820]].filter(() => !process.env.ONLY || process.env.ONLY === 'pictures').map(async ([width, height]) => {
+    const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce' }), page = await ctx.newPage(), bad = m => problems.push(`pictures at ${width}: ${m}`);
+    page.setDefaultTimeout(9000); page.on('pageerror', e => bad('error: ' + e.message));
+    const card = () => page.locator('.postcard svg').first(), snap = async name => { await page.waitForTimeout(500); if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `n20-card-${width}-${name}.png`) }); };
+    const seen = async (name, on = true) => {
+      if (on) await card().waitFor().catch(() => bad(`no picture for ${name}`)); await snap(name);
+      if (!on) return await page.locator('.postcard').count() && bad(`the picture stayed after ${name}`);
+      const over = await page.evaluate(() => { const [a, b] = ['.postcard', '.panel'].map(q => document.querySelector(q)?.getBoundingClientRect()); return !a || a.left < 0 || a.top < 60 || (a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom); });
+      if (over) bad(`the picture for ${name} touches the words or the edge`);
+    };
+    const big = () => page.locator('.acts .big:enabled').last().click();
+    try {
+      await page.goto(base); await page.getByText('Open the book').click(); await page.locator('.add').click();
+      await page.locator('#pname').fill('Tester'); await page.locator('[data-level="8"]').click(); await page.getByText('Join the game').click();
+      await page.locator('[data-player]').click(); await page.locator('[data-page=nile20] .big').click(); await big(); await big(); await page.locator('[data-id=skip]').click(); await page.locator('.nile20').waitFor();
+      const start = async (flood, event) => {
+        await page.locator('#home').click(); await page.locator('[data-player]').waitFor();
+        await page.evaluate(([flood, event]) => { const all = JSON.parse(localStorage['whatif.games']), g = Object.entries(all).find(([k]) => k.endsWith('@nile20'))[1]; g.floods[0] = flood; g.year = 1; g.phase = 'flood'; g.events = event ? { 1: event } : {}; g.towns.memphis.grain = 40; localStorage['whatif.games'] = JSON.stringify(all); }, [flood, event]);
+        await page.reload(); await page.getByText('Open the book').click(); await page.locator('[data-player]').click(); await page.locator('[data-page=nile20] .big').click(); await page.locator('.nile20').waitFor();
+      };
+      for (const flood of ['high', 'low']) { await start(flood); await seen(flood); await page.locator('.acts .big').waitFor(); await big(); await page.locator('.acts .big', { hasText: 'Finish year' }).waitFor(); await seen('after-' + flood, false); }
+      for (const pet of ['ibis', 'donkey', 'cattle', 'crocodile']) { const spot = await page.locator(`[data-animal]:has([data-item=${pet}]) rect`).first().boundingBox(); if (spot.width < 43.5 || spot.height < 43.5) bad(`the ${pet} is hard to tap`); await page.touchscreen.tap(spot.x + spot.width / 2, spot.y + spot.height * .6); if (await page.locator('#words[open] .entry').getAttribute('data-entry') !== pet) bad(`tapping the ${pet} did not open its page`); await snap(pet); await page.locator('#words .shut').tap(); }
+      for (const [event, pick] of [['stuck', 'pull'], ['feast', 'yes'], ['cedar']]) {
+        await start('normal', event); await page.locator('.acts .big').waitFor(); await big(); if (event !== 'feast') await seen(event);
+        if (pick) { await page.locator(`.acts [data-id=${pick}]`).click(); await seen(event + '-' + pick); }
+        for (let i = 0; i < 4 && !await page.locator('.acts .big', { hasText: 'Finish year' }).count(); i++) { await big(); await page.waitForTimeout(400); }
+        await seen('after-' + event, false);
+      }
+      console.log(`✓ pictures at ${width}`);
+    } catch (e) { bad('stopped: ' + e.message.split('\n')[0]); await snap('FAILED'); }
+    await ctx.close();
+  }));
   await browser.close(); server.close();
   if (problems.length) { console.log('\n' + problems.length + ' problems:\n' + [...new Set(problems)].join('\n')); process.exit(1); }
   console.log('All checks passed.');

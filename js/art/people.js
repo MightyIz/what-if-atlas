@@ -42,10 +42,10 @@ export function scientistFace(face = 'face') {
   return el;
 }
 
-/** The whole scientist beside the science kit. With `pop`, the scientist pops up first and then does `anim`. */
-export function lab(anim = 'talk', pop = false) {
+/** The whole scientist beside the science kit, or another project from the studio. With `pop`, the scientist pops up first and then does `anim`. */
+export function lab(anim = 'talk', pop = false, project = null) {
   const now = (a, once) => picture('scientist_full_body', a, 'whole', false, once), wait = pop ? runTime('scientist_full_body', 'pop') : 0;
-  const el = h('div', { class: 'lab', role: 'img', 'aria-label': 'The scientist, with a box of science tools' }, now(wait ? 'pop' : anim, !!wait), picture('science_kit', 'bounce', 'kit'));
+  const el = h('div', { class: 'lab', role: 'img', 'aria-label': 'The scientist, with a box of science tools' }, now(wait ? 'pop' : anim, !!wait), project ? picture(...project, 'kit project') : picture('science_kit', 'bounce', 'kit'));
   if (wait) setTimeout(() => el.firstChild.replaceWith(now(anim)), wait);
   return el;
 }

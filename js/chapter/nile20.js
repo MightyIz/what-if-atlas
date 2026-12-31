@@ -9,7 +9,8 @@ import { picture } from '../art/studio.js';
 import { nileBoard, pic, PLACES, pyramidPicture, townScene } from '../art/nile20.js';
 import { player, savePlayer } from '../core/store.js';
 import { hush } from '../core/voice.js';
-import { meet, rich } from '../core/words.js';
+import { pageOf } from '../data/words.js';
+import { meet, openWord, rich } from '../core/words.js';
 import { flipCards } from '../core/flipcards.js';
 import * as T from '../data/nile20.js';
 import * as R from './rules20.js';
@@ -35,7 +36,20 @@ function openMap(s, on = {}, sign) {
   board.el.append(h('div', { class: 'hud' }, hud, h('div', { class: 'when' }, sign || `Year ${Math.min(g.year, R.RULES.years)} of ${R.RULES.years}`), help));
   s.full(); document.getElementById('app').classList.add('years');
   s.show(board.el); paint();
-  return { board, paint, help };
+  /** A small framed picture in the corner of the map, for a big moment. With no graphic it goes away. */
+  const postcard = (key, anim, once) => {
+    board.el.querySelector('.postcard')?.remove();
+    if (!key) return;
+    const card = h('div', { class: 'postcard' }, picture(key, anim, 'icon', false, once)), panel = document.querySelector('.panel');
+    const place = () => {                                      // just above the Sage's words, or in the corner when they are at the side
+      if (!card.isConnected) return watch.disconnect();
+      const p = panel.getBoundingClientRect(), c = card.getBoundingClientRect(), side = p.left > c.left + card.offsetWidth;
+      card.style.bottom = (side ? 14 : board.el.getBoundingClientRect().bottom - p.top + 8) + 'px';
+    };
+    const watch = new ResizeObserver(place);
+    board.el.append(card); watch.observe(panel); watch.observe(board.el);
+  };
+  return { board, paint, help, postcard };
 }
 
 // --- The start ------------------------------------------------------------------------------------------------
@@ -71,9 +85,11 @@ async function year(s) {
     const flood = g.floods[y - 1];
     s.say(T.FLOOD[flood], flood === 'normal' ? 'face-happy' : 'face-surprised');
     await board.flood(flood, s.wait);
+    if (flood === 'high') map.postcard('surprise_huge_flood', 'idle'); else if (flood === 'low') map.postcard('surprise_dry_year', 'dryup', true);
     const got = R.riverRises(g); s.save(); paint();
     board.float(Object.fromEntries(Object.entries(got).map(([id, n]) => [id, '+' + n])));
     await s.next(g.events[y] ? 'Next' : 'Plan the year');
+    map.postcard();
   }
   if (g.phase === 'event') {
     if (g.events[y] === 'sand') await sand(s, map); else if (g.events[y]) await surprise(s, map, g.events[y]);
@@ -108,12 +124,13 @@ async function year(s) {
 const pictured = q => Object.fromEntries(Object.entries(q).map(([level, x]) => [level, { ...x, o: x.o.map(([label, i]) => [label, pic(i)]) }]));
 
 /** A surprise. Some ask for a choice, and each ends with what really happened. */
-async function surprise(s, { board, paint }, id) {
+async function surprise(s, { board, paint, postcard }, id) {
   const g = s.g, e = T.EVENTS[id], m = g.towns.memphis;
   const town = id === 'hippo' ? R.ids(g).filter(t => g.towns[t].grain >= 5).sort((a, b) => g.towns[b].grain - g.towns[a].grain)[0] ?? 'abydos' : 'memphis', names = { town: nameOf(town) };
   let got = null;
   const guest = { hippo: ['hippo', 'munch'], stuck: ['nile_boat_stuck', 'idle'], feast: ['pharaoh_khufu', 'talk'], cedar: ['nile_boat_sail_up', 'sail'], doctor: ['stone_haulers', 'hungry'] }[id];
   board.select(town); if (guest) board.visit(town, ...guest);
+  if (id === 'stuck') postcard('boat_captain', 'point', true); else if (id === 'cedar') postcard('boat_captain', 'cheer');
   s.say(fill(e.say, names), 'face-surprised');
   if (e.options) {
     const off = id === 'feast' && m.grain < 6 ? ['yes'] : id === 'doctor' && m.grain < 3 ? ['care'] : [];
@@ -130,9 +147,10 @@ async function surprise(s, { board, paint }, id) {
   if (id === 'stone') board.bump();
   const after = { chase: ['hippo', 'run'], pull: ['nile_boat_stuck', 'free', true], yes: ['pharaoh_khufu', 'happy'], care: ['stone_haulers', 'cheer'] }[got];
   if (after) board.visit(town, ...after);
+  if (got === 'pull') postcard('boat_captain', 'cheer'); else if (got === 'yes') postcard('surprise_builders_feast', 'cheer');
   if (!e.options) await s.next();
   await s.tell(e.real, 'face-talk', 'Plan the year');
-  board.visit(town);
+  board.visit(town); postcard();
 }
 /** The damp sand test, with the scientist. It is an experiment, so everyone finds the answer in the end. */
 async function sand(s, { board }) {
@@ -203,6 +221,7 @@ function planning(s, { board, paint, help }, on, lesson, before) {
       sending = null; hush(); board.select(null);
       open({ title: 'How to play', words: T.HOWTO.say, body: [h('ul', { class: 'sums howto' }, T.HOWTO.rows.map(([i, w]) => h('li', {}, pic(i), h('span', {}, rich(s.t(w), { spell: 'never' }))))), button('Play a practice year', () => { hush(); leave('practice'); })] });
     };
+    on.animal = key => { if (!lesson && !finished) openWord(pageOf(key)); };
     on.noBoat = () => main({ 6: 'All your boats are busy this year!', 8: 'Every boat has sailed this year. They will be back next year.' });
     on.pyramid = () => {
       if (lesson) return main();
@@ -339,7 +358,7 @@ async function journal(s) {
   }
 }
 async function end(s) {
-  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, picture('farmer_man', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('farmer_woman', 'cheer', 'person')), h('h1', {}, T.ENDINGS[s.g.ending].name)));
+  s.show(h('div', { class: 'passing' }, h('div', { class: 'crowd' }, picture('farmer_man', 'cheer', 'person'), person(s.p.who, { face: 'face-happy', label: s.p.name }), picture('scribe', 'write', 'person')), h('h1', {}, T.ENDINGS[s.g.ending].name)));
   await s.tell(T.END, 'face-happy', 'Close the book');
 }
 

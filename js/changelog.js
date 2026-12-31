@@ -3,6 +3,14 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0025", "date": "2026-12-31", "notes": [
+    "New art from Iz's cartoon studio! Each of the 8 endings in chapter 1 has its own picture, on its own little island, to collect in the journal.",
+    "Animals live on the maps: a crocodile, an ibis, a donkey, and a cow with her calf. Tap one to open its page. A cat guards the store room in 20 Years on the Nile.",
+    "In 20 Years on the Nile, a picture pops up for a huge flood, a dry year and the builders' feast. A boat captain helps with the boats, and a scribe is there at the end.",
+    "In chapter 1, a potter starts the pot painting, and a fisher works on the Faiyum lake.",
+    "The project to try at home shows the two paper cups dripping, and each star you earn is a shiny new gold star.",
+    "The encyclopedia has 8 new pages: crocodile, ibis, donkey, cat, cattle, scribe, potter and fisher.",
+  ] },
   { "v": "v01.0024", "date": "2026-12-31", "notes": [
     "Chapter 1 has more arts. After the first harvest, every player makes a clay pot: pick a shape, bake it black on top or red all over, and paint it with a finger.",
     "The paints are ones Egyptians really used: red and yellow ochre, white and black. There are patterns to tap on, plus a boat and a bird.",

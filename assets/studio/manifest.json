@@ -640,6 +640,66 @@
    ]
   },
   {
+   "name": "Boat captain",
+   "key": "boat_captain",
+   "kind": "character",
+   "about": "A sturdy sun-browned boat captain in a white kilt, barefoot, with a rope coil over his shoulder and a tall wooden steering oar.",
+   "folder": "character/boat_captain",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 12,
+    "y": 30,
+    "w": 102,
+    "h": 229
+   },
+   "cell": {
+    "x": 108,
+    "y": 34,
+    "w": 124,
+    "h": 267
+   },
+   "sheet": {
+    "w": 1488,
+    "h": 1335
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "point",
+     "frames": 12,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "key": "steer",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Brewer",
    "key": "brewer",
    "kind": "character",
@@ -684,6 +744,216 @@
      "frames": 8,
      "fps": 10,
      "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Cat",
+   "key": "cat",
+   "kind": "character",
+   "about": "A slim sandy-brown striped cat on four legs, with tall ears and a long tail, facing right for a side-scrolling game.",
+   "folder": "character/cat",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 62,
+    "y": 23,
+    "w": 201,
+    "h": 237
+   },
+   "cell": {
+    "x": 11,
+    "y": 33,
+    "w": 296,
+    "h": 267
+   },
+   "sheet": {
+    "w": 4736,
+    "h": 1068
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "sleep",
+     "frames": 16,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "key": "pounce",
+     "frames": 16,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Cow and calf",
+   "key": "cow_and_calf",
+   "kind": "character",
+   "about": "A brown and white cow with long curved horns and her little calf beside her, side view facing right.",
+   "folder": "character/cow_and_calf",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 7,
+    "y": 10,
+    "w": 228,
+    "h": 238
+   },
+   "cell": {
+    "x": 35,
+    "y": 45,
+    "w": 263,
+    "h": 254
+   },
+   "sheet": {
+    "w": 4208,
+    "h": 762
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "graze",
+     "frames": 16,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Crocodile",
+   "key": "crocodile",
+   "kind": "character",
+   "about": "A long, low, goofy green Nile crocodile with a bumpy back, window eyes and a big toothy grin, facing right.",
+   "folder": "character/crocodile",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 5,
+    "y": 54,
+    "w": 264,
+    "h": 198
+   },
+   "cell": {
+    "x": 19,
+    "y": 41,
+    "w": 287,
+    "h": 259
+   },
+   "sheet": {
+    "w": 3444,
+    "h": 1036
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "snap",
+     "frames": 12,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "key": "swim",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Donkey",
+   "key": "donkey",
+   "kind": "character",
+   "about": "A small gray donkey with big ears carrying two woven baskets of grain, facing right.",
+   "folder": "character/donkey",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 24,
+    "y": 34,
+    "w": 166,
+    "h": 244
+   },
+   "cell": {
+    "x": 56,
+    "y": 15,
+    "w": 200,
+    "h": 282
+   },
+   "sheet": {
+    "w": 2800,
+    "h": 1128
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "munch",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "bray",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
     }
    ]
   },
@@ -796,6 +1066,60 @@
    ]
   },
   {
+   "name": "Fisher",
+   "key": "fisher",
+   "kind": "character",
+   "about": "A wiry young fisher in a white kilt stands barefoot on a green papyrus raft, holding a hand net with a silver fish.",
+   "folder": "character/fisher",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 4,
+    "y": 11,
+    "w": 182,
+    "h": 237
+   },
+   "cell": {
+    "x": 76,
+    "y": 45,
+    "w": 194,
+    "h": 254
+   },
+   "sheet": {
+    "w": 2716,
+    "h": 1016
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "scoop",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "key": "paddle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Hippo",
    "key": "hippo",
    "kind": "character",
@@ -839,6 +1163,60 @@
      "key": "run",
      "frames": 8,
      "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ibis",
+   "key": "ibis",
+   "kind": "character",
+   "about": "A cheerful white ibis with a big slate-blue head, window eyes and a long curved beak, built to strut, peck and fly.",
+   "folder": "character/ibis",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 12,
+    "y": 17,
+    "w": 193,
+    "h": 238
+   },
+   "cell": {
+    "x": 72,
+    "y": 38,
+    "w": 224,
+    "h": 261
+   },
+   "sheet": {
+    "w": 3136,
+    "h": 1044
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "walk",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "key": "peck",
+     "frames": 14,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "key": "fly",
+     "frames": 10,
+     "fps": 12,
      "loop": true
     }
    ]
@@ -1222,6 +1600,54 @@
    ]
   },
   {
+   "name": "Potter",
+   "key": "potter",
+   "kind": "character",
+   "about": "A cheerful kneeling potter in a white linen dress, with clay on her arms, building a coil pot by hand.",
+   "folder": "character/potter",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 34,
+    "y": 68,
+    "w": 150,
+    "h": 224
+   },
+   "cell": {
+    "x": 55,
+    "y": 1,
+    "w": 190,
+    "h": 295
+   },
+   "sheet": {
+    "w": 2660,
+    "h": 885
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "shape",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
    "name": "Scientist full body",
    "key": "scientist_full_body",
    "kind": "character",
@@ -1350,6 +1776,60 @@
      "frames": 12,
      "fps": 8,
      "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Scribe",
+   "key": "scribe",
+   "kind": "character",
+   "about": "A neat brown-skinned scribe in a long white kilt sits cross-legged with a blank papyrus on his lap, brush in hand and a small ink palette held up.",
+   "folder": "character/scribe",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.902
+   },
+   "still": {
+    "x": 3,
+    "y": 29,
+    "w": 118,
+    "h": 212
+   },
+   "cell": {
+    "x": 100,
+    "y": 52,
+    "w": 154,
+    "h": 244
+   },
+   "sheet": {
+    "w": 2156,
+    "h": 976
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "write",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "think",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
     }
    ]
   },
@@ -1510,6 +1990,54 @@
    ]
   },
   {
+   "name": "Gold star",
+   "key": "gold_star",
+   "kind": "icon",
+   "about": "A chunky, wobbly gold star with a bright shine, twinkling sparkles and a hidden burst glow.",
+   "folder": "icon/gold_star",
+   "frameSize": 256,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 19,
+    "y": 23,
+    "w": 166,
+    "h": 160
+   },
+   "cell": {
+    "x": 25,
+    "y": 29,
+    "w": 213,
+    "h": 209
+   },
+   "sheet": {
+    "w": 2556,
+    "h": 627
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "pop",
+     "frames": 12,
+     "fps": 16,
+     "loop": false
+    },
+    {
+     "key": "spin",
+     "frames": 12,
+     "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
    "name": "Beer jar",
    "key": "beer_jar",
    "kind": "item",
@@ -1589,6 +2117,342 @@
      "key": "bounce",
      "frames": 14,
      "fps": 14,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending: Big River Town",
+   "key": "ending_big_river_town",
+   "kind": "item",
+   "about": "A small floating island prize with a crowd of mud-brick houses, two swaying palm trees and a blue river strip, with three happy families waving in front.",
+   "folder": "item/ending_big_river_town",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 17,
+    "y": 54,
+    "w": 326,
+    "h": 269
+   },
+   "cell": {
+    "x": 20,
+    "y": 43,
+    "w": 360,
+    "h": 326
+   },
+   "sheet": {
+    "w": 4320,
+    "h": 652
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending: Friends of the River",
+   "key": "ending_friends_of_the_river",
+   "kind": "item",
+   "about": "Two families from neighbouring villages meet on a floating river island to share a big basket of bread and grain, with a thatched hut behind each family.",
+   "folder": "item/ending_friends_of_the_river",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 14,
+    "y": 35,
+    "w": 276,
+    "h": 221
+   },
+   "cell": {
+    "x": 48,
+    "y": 110,
+    "w": 304,
+    "h": 259
+   },
+   "sheet": {
+    "w": 3648,
+    "h": 518
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending: Hilltop Village",
+   "key": "ending_hilltop_village",
+   "kind": "item",
+   "about": "A tiny floating island where three mud-brick huts sit on a green hilltop above lapping flood water, while a happy family waves from the top.",
+   "folder": "item/ending_hilltop_village",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 8,
+    "y": 56,
+    "w": 266,
+    "h": 250
+   },
+   "cell": {
+    "x": 59,
+    "y": 60,
+    "w": 279,
+    "h": 309
+   },
+   "sheet": {
+    "w": 3348,
+    "h": 618
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending: The Great Storehouse",
+   "key": "ending_the_great_storehouse",
+   "kind": "item",
+   "about": "A big round-topped mud-brick grain store on a small floating island, with golden grain spilling from its door and full baskets and wheat sheaves stacked around it.",
+   "folder": "item/ending_the_great_storehouse",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 50,
+    "w": 266,
+    "h": 256
+   },
+   "cell": {
+    "x": 64,
+    "y": 60,
+    "w": 272,
+    "h": 309
+   },
+   "sheet": {
+    "w": 3808,
+    "h": 618
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 10,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 14,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending: The Hungry Years",
+   "key": "ending_the_hungry_years",
+   "kind": "item",
+   "about": "A tiny floating island where a hopeful family holds hands beside their mud-brick hut, an empty basket and thin wheat, as one new green shoot sprouts in front.",
+   "folder": "item/ending_the_hungry_years",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 36,
+    "w": 274,
+    "h": 180
+   },
+   "cell": {
+    "x": 60,
+    "y": 150,
+    "w": 291,
+    "h": 219
+   },
+   "sheet": {
+    "w": 4656,
+    "h": 438
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Ending: The Village That Came Back",
+   "key": "ending_the_village_that_came_back",
+   "kind": "item",
+   "about": "A small floating island where a family stacks mud bricks on their half-built hut beside a wooden ladder, with flood water and floating reeds in front.",
+   "folder": "item/ending_the_village_that_came_back",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 7,
+    "y": 95,
+    "w": 270,
+    "h": 171
+   },
+   "cell": {
+    "x": 58,
+    "y": 100,
+    "w": 280,
+    "h": 269
+   },
+   "sheet": {
+    "w": 3920,
+    "h": 538
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Ending: Village at the Desert Edge",
+   "key": "ending_village_at_the_desert_edge",
+   "kind": "item",
+   "about": "A small floating desert island with two mud-brick huts on golden dunes, a big orange sun, a thin blue river behind, and a family of three carrying water jars.",
+   "folder": "item/ending_village_at_the_desert_edge",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 15,
+    "y": 30,
+    "w": 270,
+    "h": 300
+   },
+   "cell": {
+    "x": 50,
+    "y": 36,
+    "w": 300,
+    "h": 333
+   },
+   "sheet": {
+    "w": 3600,
+    "h": 666
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 10,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Ending: Village of Green Fields",
+   "key": "ending_village_of_green_fields",
+   "kind": "item",
+   "about": "A floating island prize where a smiling farmer with a wooden hoe tends rows of tall green wheat as a bright blue ditch winds through them from the river.",
+   "folder": "item/ending_village_of_green_fields",
+   "frameSize": 400,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 4,
+    "y": 104,
+    "w": 269,
+    "h": 194
+   },
+   "cell": {
+    "x": 60,
+    "y": 68,
+    "w": 289,
+    "h": 301
+   },
+   "sheet": {
+    "w": 4046,
+    "h": 602
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "celebrate",
+     "frames": 14,
+     "fps": 12,
      "loop": true
     }
    ]
@@ -1798,6 +2662,174 @@
     {
      "key": "bounce",
      "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Surprise: Builders' feast",
+   "key": "surprise_builders_feast",
+   "kind": "item",
+   "about": "A small grassy island where happy builders in white linen kilts feast on bread, roast beef, onions and clay beer jars while one plays a hand drum.",
+   "folder": "item/surprise_builders_feast",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 44,
+    "w": 230,
+    "h": 163
+   },
+   "cell": {
+    "x": 42,
+    "y": 86,
+    "w": 236,
+    "h": 210
+   },
+   "sheet": {
+    "w": 2832,
+    "h": 420
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "cheer",
+     "frames": 12,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Surprise: Dry year",
+   "key": "surprise_dry_year",
+   "kind": "item",
+   "about": "A dry-year surprise: a sun-baked island with cracked mud banks, a thin trickle of a river, drooping wheat and a boat stranded on the mud.",
+   "folder": "item/surprise_dry_year",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 13,
+    "w": 229,
+    "h": 238
+   },
+   "cell": {
+    "x": 47,
+    "y": 42,
+    "w": 245,
+    "h": 254
+   },
+   "sheet": {
+    "w": 3920,
+    "h": 508
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "key": "dryup",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Surprise: Huge flood",
+   "key": "surprise_huge_flood",
+   "kind": "item",
+   "about": "A small flooded island where muddy blue waves rise around two half-sunk mud-brick huts, a bending palm tree and a floating basket.",
+   "folder": "item/surprise_huge_flood",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 16,
+    "y": 6,
+    "w": 214,
+    "h": 194
+   },
+   "cell": {
+    "x": 37,
+    "y": 93,
+    "w": 236,
+    "h": 203
+   },
+   "sheet": {
+    "w": 3776,
+    "h": 406
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "rise",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "Two paper cups test",
+   "key": "two_paper_cups_test",
+   "kind": "item",
+   "about": "Two see-through paper cups on a tray, one with yellow sand and one with dark soil, dripping water from small holes in their bottoms.",
+   "folder": "item/two_paper_cups_test",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 4,
+    "w": 218,
+    "h": 222
+   },
+   "cell": {
+    "x": 48,
+    "y": 67,
+    "w": 224,
+    "h": 229
+   },
+   "sheet": {
+    "w": 3584,
+    "h": 458
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "drip",
+     "frames": 16,
      "fps": 12,
      "loop": true
     }

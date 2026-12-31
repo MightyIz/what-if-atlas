@@ -120,7 +120,7 @@ main { flex: 1; width: 100%; }
 .passing p { font-size: 22px; }
 .crowd { display: flex; justify-content: center; align-items: flex-end; margin-bottom: 14px; }
 .crowd .person { width: auto; flex: 1; max-width: 170px; height: min(32vh, 260px); margin: 0 -8px; }
-.prize .icon { width: 150px; height: 150px; margin: 0 auto 8px; }
+.prize .icon { width: 190px; height: 190px; margin: 0 auto 8px; }
 .prize p { font: 800 28px/1.2 Grandstander, sans-serif; }
 .pop .icon { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes pop { from { transform: scale(.2) rotate(-40deg); } }
@@ -285,6 +285,7 @@ main { flex: 1; width: 100%; }
 /* The scientist and the science kit (lab in js/art/people.js) */
 .lab { display: flex; align-items: flex-end; justify-content: center; gap: 4px; max-width: 620px; }
 .lab .whole { height: min(46dvh, 460px); width: auto; flex: 0 1 auto; min-width: 0; }
+.lab .project { height: min(32dvh, 320px) !important; }
 .lab .kit { height: min(21dvh, 210px); width: auto; flex: 0 1 auto; min-width: 0; margin-bottom: 1dvh; }
 
 /* ---- 10 TIMELINES ---- */
@@ -521,3 +522,8 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 /* On a small phone the button stays in sight at the bottom while the list above it scrolls. */
 .places ~ .withback, .places ~ .finger { position: sticky; bottom: 0; z-index: 1; }
 .places ~ .withback { padding: 6px 0 8px; background: var(--page); }
+
+/* ---- POSTCARDS: a framed picture in the corner of the map in 20 Years on the Nile (postcard in js/chapter/nile20.js) ---- */
+.postcard { position: absolute; left: 10px; bottom: 14px; padding: 4px; border: var(--line); border-radius: var(--round); background: #c9ecfa; box-shadow: 0 4px 0 #0003; animation: pop .45s both; }
+.postcard .icon { display: block; width: auto; height: clamp(76px, 14dvh, 190px); max-width: 44vw; }
+@media (min-width: 960px) and (orientation: landscape) { .postcard .icon { height: min(30dvh, 260px); } }

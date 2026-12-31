@@ -48,6 +48,16 @@ const wheat = (x, y, good) => [[22, 44], [48, 38], [74, 44], [34, 74], [62, 74]]
     : `<ellipse cx="${x + a + 2}" cy="${y + b - tall}" rx="4" ry="6" fill="${c}" stroke="${INK}" stroke-width="2.500"/>`);
 }).join('');
 
+/** Wild animals of the river, and a fisher on the Faiyum lake: [studio graphic, animation, column, row of its feet, size]. They keep to water and reeds, where nobody builds. */
+const RIVER_LIFE = {
+  merimde: [['crocodile', 'swim', 6, 2.5, 122], ['ibis', 'peck', 5.5, 7.85, 92]],
+  faiyum: [['crocodile', 'swim', 5.75, 7.75, 122], ['fisher', 'paddle', 1.1, 7.7, 128], ['ibis', 'walk', 3.5, 5.85, 92]],
+  badari: [['crocodile', 'swim', 1, 5.6, 122], ['ibis', 'peck', 2.5, 2.85, 92]],
+};
+/** Water in front of a swimmer's legs. */
+const ripple = (x, y) => `<path d="M${x - 46} ${y - 9}q8 -8 15 0t15 0t15 0t15 0t15 0t15 0V${y + 5}H${x - 46}Z" fill="#4fb3d9"/>` + line(`M${x - 46} ${y - 9}q8 -8 15 0t15 0t15 0t15 0t15 0t15 0`, 4, 'none', '#ffffffb8');
+const riverLife = site => RIVER_LIFE[site].map(([key, anim, c, r, size]) => { const x = c * TW, y = SKY + r * TH; return `<g class="${anim === 'swim' || key === 'fisher' ? 'bob' : ''}">${sprite(key, x, y, size, anim)}${anim === 'swim' ? ripple(x, y) : ''}</g>`; }).join('');
+
 const NAMES = { h: 'Hill', d: 'Desert' };
 
 /** who: the player whose character stands with the first family. */
@@ -84,7 +94,7 @@ export function board(site, who) {
   }
   const stand = Object.keys(things).map(Number).sort((a, b) => a - b).map(r => things[r]).join('');
   const el = svg(`<svg class="board" viewBox="0 0 ${COLS * TW} ${SKY + ROWS * TH + 14}" preserveAspectRatio="xMidYMin meet" role="group" aria-label="A map of your village's land, split into tiles">
-    <defs>${friendDefs(who)}</defs><g>${ground}</g><g>${far}</g><g id="b-mud"></g><g id="b-ditch"></g><g>${floods}</g><g>${stand}</g>${site === 'faiyum' ? [[210, 40], [470, 90], [330, 160]].map(([x, y]) => `<g class="bob">${sprite('fish', x + 26, SKY + 5 * TH + y + 26, 74)}</g>`).join('') : ''}<g id="b-marks"></g><g id="b-pops"></g><g id="b-hits"></g></svg>`);
+    <defs>${friendDefs(who)}</defs><g>${ground}</g><g>${far}</g><g id="b-mud"></g><g id="b-ditch"></g><g>${floods}</g><g>${stand}</g>${site === 'faiyum' ? [[210, 40], [470, 90], [330, 160]].map(([x, y]) => `<g class="bob">${sprite('fish', x + 26, SKY + 5 * TH + y + 26, 74)}</g>`).join('') : ''}${riverLife(site)}<g id="b-marks"></g><g id="b-pops"></g><g id="b-hits"></g></svg>`);
   const q = s => el.querySelector(s), tiles = everyTile.map(() => ({ hut: false, family: 0, mud: false, crop: '', washed: false }));
 
   /** A family by its hut. The player stands with the first one, and the village child plays with the second. */

@@ -207,7 +207,7 @@ async function soil(s) {
   await s.wait(700);
   await s.tell(right ? T.SOIL.right : T.SOIL.wrong, 'face-happy');
   await s.tell(T.SOIL.why, 'face-talk');
-  s.show(lab('cheer'));
+  s.show(lab('cheer', false, ['two_paper_cups_test', 'drip']));
   await s.tell(T.SOIL.home, 'face-happy');
   s.show(lab('think'));
   await s.ask(T.QUESTIONS.soil);
@@ -379,7 +379,7 @@ async function clay(s) {
   for (const [i, id] of g.players.entries()) {
     g.turn = i;                                                // everyone gets a go. The turns carry on from before afterward
     await s.pass(s.p, T.JOBS.pot);
-    s.show(h('div', { class: 'potter' }, potPicture({}, { name: 'canvas' })));
+    s.show(h('div', { class: 'crowd' }, picture('potter', 'shape', 'person')));
     s.say(T.POT.intro, 'face-happy');
     const shape = await s.pick(T.POT.shapes.map(([id, label]) => ({ id, label, icon: potPicture({ shape: id }) })));
     s.show(h('div', { class: 'potter' }, potPicture({ shape }, { name: 'canvas' })));

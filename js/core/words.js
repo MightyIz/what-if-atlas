@@ -131,7 +131,7 @@ export function startWords() {
   $('words').addEventListener('click', e => { if (e.target === $('words')) close(); });
   document.addEventListener('click', e => {
     if (!me || e.target.closest('button, a, summary, dialog, input, textarea, label, .open, .picking, .sharing')) return;
-    const hit = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest('[data-item]')).find(Boolean) || e.target.closest('.sums li, .stats span')?.querySelector('[data-item]');
+    const hit = e.target.closest('.sums li, .stats span')?.querySelector('[data-item]') || document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest('[data-item]')).find(Boolean);
     if (hit) openWord(hit.dataset.item);
   });
 }

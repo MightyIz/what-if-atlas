@@ -6,6 +6,7 @@
  * the step began, plays the answers again in an instant, and stops at the last one, so it can be changed. */
 import { h, $, calm } from './dom.js';
 import { icon } from '../art/icons.js';
+import { picture } from '../art/studio.js';
 import { person, scientistFace, setFace } from '../art/people.js';
 import { player, saveGame } from './store.js';
 import { rich, setReaders } from './words.js';
@@ -141,7 +142,7 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
       if (star) g.stars++;
       s.save();
       s.say(q.yes + (star ? ' You earn a star!' : ''), 'face-happy');
-      if (star) s.show(h('div', { class: 'prize' + (calm() ? '' : ' pop') }, icon('star', 'A star'), h('p', {}, `Stars: ${g.stars}`)));
+      if (star) s.show(h('div', { class: 'prize', role: 'img', 'aria-label': `A star. Stars: ${g.stars}` }, picture('gold_star', calm() ? null : 'pop', 'icon', false, true), h('p', {}, `Stars: ${g.stars}`)));
       await s.next();
     },
     /** In a group game, shows whose turn is next. */

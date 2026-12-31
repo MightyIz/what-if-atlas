@@ -62,7 +62,9 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, picks which one to use when a graphic is in the folder twice (`SKIP`), and adds the front of the food basket on its own, so food can sit inside it.
 2. Export the folder from `ready.txt` at size 512 with the cartoon studio skill (`studio.cjs folder`).
-3. Run `python3 tools/pack_art.py EXPORT_FOLDER`.
+3. Run `python3 tools/pack_art.py EXPORT_FOLDER`. Art in its `LATER` list is ready in the studio but has no place in the game yet: the Hands On folder, seed pots, clay boat, and ramp and block.
+
+Where the animals stand: `RIVER_LIFE` in `js/art/board.js` for chapter 1, and `ANIMALS` in `js/art/nile20.js`. The framed pictures for big moments in 20 Years on the Nile are `postcard` in `js/chapter/nile20.js`.
 
 ### Art for 20 Years on the Nile
 
