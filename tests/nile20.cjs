@@ -107,6 +107,7 @@ const problems = [];
           if (!(await page.evaluate(() => document.querySelector('.bigpyramid').view.view.k) > v.k * 2)) bad('two fingers do not zoom in on the pyramid');
           await page.locator('.bigpyramid .big').click(); return came;
         }
+        if (await page.locator('.cutskip').count()) { await page.locator('.cutskip').click(); await page.locator('.cutscene').waitFor({ state: 'detached' }); }
         if (await page.locator('.panel[data-pop]').count()) { const k = await page.locator('.panel').getAttribute('data-pop'); kinds.push(k); came += k; await look(k + kinds.length); await big(); return came; }
         if (await page.locator('.finale, .times').count() || (await game())?.step > y0) return came;
         await page.waitForTimeout(25);

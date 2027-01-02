@@ -84,6 +84,7 @@ const RUNS = [
       await page.waitForFunction(() => document.querySelector('.who, .acts button:not(:disabled), .pull:not(:disabled), .atlas'));
       if (await page.locator('.who').count()) return false;
       const has = s => page.locator(s).count();
+      if (await has('.cutskip')) { await page.locator('.cutskip').click(); await page.locator('.cutscene').waitFor({ state: 'detached' }); }
       if (await has('.bomb, .bigpic, .pop-bomb, .banner')) { pops++; await look('pop'); await big(); return true; }
       if (await has('.packing')) {
         const g = await game(); trip++; stopped = 0;

@@ -11,6 +11,7 @@ export const KINDS = {
   dig: { name: 'Dig deeper', host: 'sage' },
 };
 
+/** `quiet` is for a serious subject, such as forced work or war: it opens without the exploding cutscene and the cheering crowd. */
 export const BOMBS = {
   // --- Chapter 1: The River ---
   longwalk: { game: 'nile1', kind: 'wow', title: 'The nine-month walk', art: ['water', 'foot'], facts: ['length', 'walk'], say: {
@@ -40,7 +41,7 @@ export const BOMBS = {
     6: 'The real builders laid about 250 blocks every day. That is so fast!',
     8: 'To finish in time, the real builders had to lay about 250 blocks a day. That is one every two or three minutes, for more than 20 years!',
     10: 'The real pyramid has about 2.3 million blocks. To finish in 27 years, builders had to lay about 250 every day. If they worked ten hours a day, that is one block every two or three minutes!' } },
-  duty: { game: 'nile20', kind: 'dig', title: 'They had to come', art: ['nile_family_3', 'builder'], facts: ['duty', 'workers'], say: {
+  duty: { game: 'nile20', kind: 'dig', quiet: true, title: 'They had to come', art: ['nile_family_3', 'builder'], facts: ['duty', 'workers'], say: {
     6: 'The builders had to come. The king said so. Then they went home again.',
     8: 'Most builders were farmers and other ordinary people. They did not choose the job. Working for the king was a duty, and after some weeks or months they went home.',
     10: 'Were the builders slaves? Experts who dug up their town say no. Most were ordinary people from villages. But they were not free to say no either. They owed the king weeks or months of work, a bit like paying a tax.',
@@ -95,7 +96,7 @@ export const BOMBS = {
     6: 'White crown for the south. Red crown for the north. One king, two crowns!',
     8: 'The south had a white crown, and the north had a red one. Narmer is the first king shown wearing each of them.',
     10: 'The south had a tall white crown, and the north had a red one. On his palette, Narmer wears the white crown on one side and the red one on the other. A picture can say “I rule both” without one word.' } },
-  howjoined: { game: 'lands2', kind: 'dig', title: 'Did Narmer fight?', art: ['palette', 'question'], facts: ['unite', 'narmerpalette'], say: {
+  howjoined: { game: 'lands2', kind: 'dig', quiet: true, title: 'Did Narmer fight?', art: ['palette', 'question'], facts: ['unite', 'narmerpalette'], say: {
     6: 'Sometimes kings used soldiers, and people got hurt. Nobody knows how much.',
     8: 'Did Narmer win Egypt by fighting? His palette shows a battle, but experts still argue. Egypt may have joined up slowly, over many years.',
     10: 'Did Narmer win Egypt by fighting? His palette shows him with beaten enemies. But some experts think Egypt joined up slowly, through trade. No clear proof of one big war has been found.',

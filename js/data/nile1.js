@@ -36,7 +36,7 @@ export const SITES = {
   merimde: { name: 'Merimde', at: [30.85, 30.317], side: 'left', icon: 'wheat', gift: 'Wide, flat land. A normal flood covers 8 fields, not 6.',
     say: { 6: 'This is the edge of the delta. It is wide and flat. Lots of room for fields!', 8: 'This is the edge of the delta, where the river spreads out. The land is wide and flat, so the flood reaches more fields.', 10: 'This is the edge of the delta, where the Nile splits into branches. On such wide, flat land, a normal flood reaches two more fields.' },
     real: 'People really did farm at Merimde, in about 5000 to 4000 BCE. They grew wheat and barley and lived in small round huts.', fact: 'merimde' },
-  faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], side: 'left', icon: 'fish', gift: 'Fish! Your village gets 2 extra pieces of food each year.',
+  faiyum: { name: 'Faiyum lake', at: [30.62, 29.49], side: 'left', icon: 'fish', gift: 'Fish! Steer a boat and catch extra food each year. Big floods bring more fish.',
     say: { 6: 'This is the lake. Splash! It is full of fish to eat.', 8: 'This big lake rises with the Nile. There are plenty of fish, so you would get extra food every year.', 10: 'The Faiyum lake is joined to the Nile and rises with it. Fishing here would give you extra food every year.' },
     real: 'People really did farm by this lake, more than 6,000 years ago. They ate lots of fish, and kept grain in pits lined with basketwork.', fact: 'faiyum' },
   badari: { name: 'Badari', at: [31.415, 26.993], side: 'right', icon: 'water', gift: 'A narrow valley, where the water rises higher. Even a low flood covers 4 fields, not 2.',
@@ -112,15 +112,27 @@ export const YEAR = {
   },
   /** Year 1 for someone who has played before. */
   again: { 6: 'Summer is here again! But the river has a surprise. It will not do the same as last time!', 8: 'It is summer, the flood season. Last time does not tell you what comes now, because the floods are a surprise in every game!', 10: 'Summer: the flood season. The floods are different in every game, so last time’s plan may not work.', 12: 'The flood season. Expect different floods from last time.' },
+  /** The level of the flood stands between stars, which makes it bold. */
   flood: {
-    normal: { 6: 'The water is just right! It covers the low fields.', 8: 'A good flood! The water covers the lower fields, but not the high ones.', 10: 'A good flood: high enough to water the lower fields, and low enough to be safe.' },
-    high: { 6: 'Whoa! The water is very high! It covers everything!', 8: 'A huge flood! The water covers every field, and keeps rising.', 10: 'A very high flood. Every field is under water. That means plenty of mud, and plenty of danger.' },
-    low: { 6: 'Uh oh. The river is very low this year.', 8: 'A low flood. The water hardly reaches the fields. There will not be much mud.', 10: 'A weak flood. Most fields stay dry, so they get no new mud. This is how hungry years began.' },
+    normal: { 6: 'The water is *just right*! It covers the low fields.', 8: 'A *good* flood! The water covers the lower fields, but not the high ones.', 10: 'A *good* flood: high enough to water the lower fields, and low enough to be safe.' },
+    high: { 6: 'Whoa! The water is *very high*! It covers everything!', 8: 'A *huge* flood! The water covers every field, and keeps rising.', 10: 'A *very high* flood. Every field is under water. That means plenty of mud, and plenty of danger.' },
+    low: { 6: 'Uh oh. The river is *very low* this year.', 8: 'A *low* flood. The water hardly reaches the fields. There will not be much mud.', 10: 'A *weak* flood. Most fields stay dry, so they get no new mud. This is how hungry years began.' },
   },
   damage: { safe: { 6: 'Your huts are safe and dry. Good thinking!', 8: 'Your huts are safe above the water. Good planning!', 10: 'Your huts stay dry, well above the flood.' } },
   map: { 6: 'Look at your map! The water is covering the land. The hills stay dry!', 8: 'Here is the flood on your map. See how the hills stay dry, like islands?', 10: 'Here is the same flood on your map. Compare the low land with the hills.', 12: 'Here is the flood on your map. See which tiles it reached.' },
   mud: { 6: 'Now the water goes down. Look! It left dark mud behind.', 8: 'The water sinks back into the river and leaves a fresh layer of dark mud on the fields.' },
   cut: { 6: 'The wheat is ready! Tap it to cut it.', 8: 'The wheat is ripe! Tap each field to harvest it.' },
+  /** The fishing game on the Faiyum lake, by the flood. */
+  fish: {
+    low: { 6: 'The lake is small this year. Drag to steer your boat. Watch out for the sand!', 8: 'A low flood makes a small, shallow lake. Drag to steer your boat to the fish, and go around the sand.' },
+    normal: { 6: 'Time to fish! Drag to steer your boat to the fish.', 8: 'A good flood filled the lake. Drag to steer your boat to the fish.' },
+    high: { 6: 'So much water, and so many fish! Drag to steer your boat.', 8: 'The huge flood made the lake wide and deep. Your boat is fast, and there are lots of fish! Drag to steer.' },
+  },
+  caught: {
+    low: { 6: 'Just one fish. Less water means less room for fish.', 8: 'Just one fish this year. In shallow water, fish have less food and fewer places to lay eggs.', 10: 'Just one fish. A low flood leaves fish less food and fewer places to lay eggs. On big rivers in Africa, a weak flood often means a small catch the next year too.' },
+    normal: { 6: 'Two fish! The flood gives fish room to grow.', 8: 'Two fish! When the flood spreads out, fish find more food and places to lay eggs.', 10: 'Two fish! A flood spreads over the land, and there fish find food and places to lay eggs.' },
+    high: { 6: 'Four fish! More water means more room for baby fish.', 8: 'Four fish! A big flood can wreck huts, but fish love it. They get more food and more places to lay eggs.', 10: 'Four fish! A big flood helps fish feed, grow and breed. On big rivers in Africa, scientists found the best catches often come the year after a big flood.' },
+  },
   hill: { 6: 'No mud up here! Try the low land.', 8: 'The flood never reaches the hills, so there is no mud here. Try the low land.' },
   ditch: { 6: 'Your ditch works! It brings water to more fields.', 8: 'Your ditch works! It leads water to 4 more fields.', 10: 'Your ditch carries the little water there is to 4 more fields.' },
   sow: {
@@ -149,7 +161,7 @@ export const WASHED = (huts, all, lost) => {
   };
 };
 /** How to say each flood in the story of a game. */
-export const FLOODS = { normal: 'a good flood', high: 'a very high flood', low: 'a low flood' };
+export const FLOODS = { normal: 'a *good* flood', high: 'a *very high* flood', low: 'a *low* flood' };
 
 // --- THE ARTS: A PAINTED POT AND A HARVEST SONG --------------------------------------------
 export const POT = {

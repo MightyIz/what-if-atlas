@@ -3103,7 +3103,7 @@
    "name": "Fish",
    "key": "fish",
    "kind": "item",
-   "about": "A cheerful striped Nile tilapia with a big window-eyed head that wags its tail at rest and flops around on the ground.",
+   "about": "A plain Nile tilapia seen from the side, with striped scales and orange fins. Drawn by tools/draw_fish.cjs.",
    "folder": "item/fish",
    "frameSize": 512,
    "anchor": {
@@ -3112,9 +3112,9 @@
    },
    "still": {
     "x": 18,
-    "y": 60,
-    "w": 365,
-    "h": 205
+    "y": 42,
+    "w": 374,
+    "h": 228
    },
    "cell": {
     "x": 60,

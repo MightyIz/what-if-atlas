@@ -18,6 +18,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-DATES` | `js/core/dates.js` | Finds the dates in the game's text and draws the timeline that a tap opens |
 | `CORE-FLIPCARDS` | `js/core/flipcards.js` | The cards that flip from Your Egypt to Real Egypt, with the links to sources |
 | `CORE-POPS` | `js/core/pops.js` | Shows Fact Bombs and Big Pictures, and their pages in the journal |
+| `ART-BOMBS` | `js/art/bombscenes.js` | The cutscenes that bring in a Fact Bomb, and whose turn it is |
 | `DATA-POPS` | `js/data/pops.js` | The words of every Fact Bomb and Big Picture, at four levels |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `LOAD` | `js/core/load.js` | Gets files on a weak signal. Hides a picture that fails, and tries again |
@@ -29,6 +30,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `ART-MAP` | `js/art/map.js` | Map board, the full-screen map with its pins, the running flood |
 | `ART-VALLEY` | `js/art/valley.js` | The river, fields and huts scene |
 | `ART-BOARD` | `js/art/board.js` | The playable map: tiles, huts, flood water, mud, crops |
+| `ART-FISHING` | `js/art/fishing.js` | The fishing game on the Faiyum lake. The flood sets the water, the sandbanks and the boat's speed |
 | `ART-SHARE` | `js/art/share.js` | The food basket, hungry families and store room |
 | `ART-ENDINGS` | `js/art/endings.js` | A picture for each ending |
 | `ART-POTPAINT` | `js/art/potpaint.js` | The clay pot players shape, bake and paint, the stone block for a pyramid crew's mark, and their tools |
@@ -51,6 +53,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `DATA-DATES` | `js/data/dates.js` | What BCE and CE mean, and the landmarks on the timeline |
 | `DATA-WORDS` | `js/data/words.js` | Every encyclopedia page: how to say it, what it is, its picture and facts |
 | `ART-PEOPLE` | `tools/draw_people.cjs` | Draws the players into `assets/art/` |
+| `ART-FISH` | `tools/draw_fish.cjs` | Draws the plain Nile fish that stands in for the studio's fish |
 | `ART-PACK` | `tools/pack_art.py` | Packs the studio's art into `assets/studio/` |
 | `MAP-BUILD` | `tools/build_map.py` | Builds the maps into `assets/map/` |
 | `MAP-RIVER` | `tools/river_line.py` | Writes the line that boats follow into `assets/map/nile.json` |
@@ -66,6 +69,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
 | `TESTS-BACK` | `tests/back.cjs` | Goes back and forth after every step of both games |
+| `TESTS-BOMBS` | `tests/bombs.cjs` | Plays every Fact Bomb cutscene on five screen sizes |
 | `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
 | `TESTS-LANDS2` | `tests/lands2.cjs` | Plays The Two Lands and checks its rules |
 | `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
@@ -78,7 +82,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, picks which one to use when a graphic is in the folder twice (`SKIP`), and adds the front of the food basket on its own, so food can sit inside it.
 2. Export the folder from `ready.txt` at size 512 with the cartoon studio skill (`studio.cjs folder`).
-3. Run `python3 tools/pack_art.py EXPORT_FOLDER`. Art in its `LATER` list is ready in the studio but has no place in the game yet.
+3. Run `python3 tools/pack_art.py EXPORT_FOLDER`. Art in its `LATER` list is ready in the studio but has no place in the game yet. Then run `node tools/draw_fish.cjs`, because the studio's fish has a person's face and Iz does not want it as food. Leave this out once the studio's fish is redrawn.
 
 Where the animals stand: `RIVER_LIFE` in `js/art/board.js` for chapter 1, and `ANIMALS` in `js/art/nile20.js`. The framed pictures for big moments in 20 Years on the Nile are `postcard` in `js/chapter/nile20.js`.
 
@@ -90,6 +94,7 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 
 - **Add or change an encyclopedia page:** `js/data/words.js`. Any new name in the game needs a page there, or `npm test` fails. Text on screen goes through `rich()` in `js/core/words.js`, which makes the words tappable.
 - **Bring in edits from Iz's Google Sheet:** download it as CSV and run `node tools/words_sheet.mjs --compare FILE`. Check any new fact first and add its source. Then update `js/data/words.js`, and the sheet if the wording changed on the way.
+- **Make words bold:** put them between stars, such as `A *weak* flood`. The level of a flood is always bold. This works in text that goes through `rich()`.
 - **Change words:** `js/data/nile1.js`.
 - **Make it easier or harder:** `RULES` in `js/chapter/nile1.js`.
 - **Add or change an ending:** the rule in `js/chapter/endings.js`, the words in `ENDINGS` in `js/data/nile1.js`, and the picture in `js/art/endings.js`.
@@ -99,6 +104,7 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Change a picture in The Two Lands:** `FROM_STUDIO` in `js/art/icons.js` says which studio graphic a short name such as `wine` or `crowns` shows, everywhere in the game. The boats are in `STUDIO`, the endings in `SCENES` and the leaders in `townView`, all in `js/art/lands2.js`.
 - **Endings of chapter 2** are saved in a player's `endings2`, and chapter 1's in `endings`. Both shelves are listed in `SHELVES` in `js/screens.js`.
 - **Add a Fact Bomb or a Big Picture:** the rules for writing them are in `docs/STORY_GUIDE.md`. Put the fact and its source in `js/data/facts.js` and the words in `js/data/pops.js`. In chapter 1, call `bomb(s, id)` or `bigPicture(s, id)` in `js/chapter/nile1.js`. In 20 Years on the Nile, add a line to `POPS` in `js/chapter/nile20.js` that says when it fits.
+- **Add a Fact Bomb cutscene:** a line in `SCENES` in `js/art/bombscenes.js`, and its moves in section 17B of `css/style.css`. `bomb()` picks the next scene by itself. Give a scene `only` if it shows something that did not exist yet in the other stories, such as a pyramid.
 - **Change the goals or lessons in 20 Years on the Nile:** `GOALS` and `LESSONS` in `js/data/nile20.js`. `goals` in `js/chapter/rules20.js` counts them.
 - **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, mark its steps with `teaches` so that arts, science, history and geography are all there, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
 

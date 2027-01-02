@@ -107,6 +107,8 @@ A Fact Bomb is a quick surprise from the real world. (**Iz**: fun facts, concept
 **How**
 
 - One idea each. Start with the surprise, not with "Did you know".
+- It comes in with a cutscene: a bomb goes BOOM in the sky like a firework, in front of a crowd of people of the time who yell "Yeah!" (**Iz**) The bomb goes up, and never falls on people.
+- A serious subject, such as forced work or war, opens quietly, without the cutscene. (**Iz**) Mark it `quiet: true` in `js/data/pops.js`.
 - It bursts in, reads aloud, and closes with one big button. It never closes by itself.
 - It goes in a collection in the journal, so nobody loses one by tapping ahead.
 - Don't repeat a fact the player has just heard on that screen.

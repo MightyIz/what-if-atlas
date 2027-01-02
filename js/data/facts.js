@@ -67,6 +67,8 @@ const S = {
   archCat: ['Archaeology magazine: Egyptians may have domesticated cats earlier than thought', 'https://archaeology.org/news/2014/03/17/140317-egypt-cats-domestication'],
   wheCount: ['World History Encyclopedia: Ancient Egyptian taxes and the cattle count', 'https://www.worldhistory.org/article/1012/ancient-egyptian-taxes--the-cattle-count/'],
   penn: ['Penn Museum: The life of scribes', 'https://www.penn.museum/sites/expedition/the-life-of-scribes/'],
+  faoFlood: ['FAO: Fish and floods in African rivers', 'https://www.fao.org/4/F9051E/F9051E05.htm'],
+  faoCatch: ['FAO: Catches and floods in African rivers', 'https://www.fao.org/4/F9051E/F9051E07.htm'],
   metFish: ['The Met: Relief fragment showing a fishing scene', 'https://www.metmuseum.org/art/collection/search/548547'],
   // For the Fact Bombs, the Big Pictures and the pyramid at its real size, checked 2026-12-31
   smartG: ['Smarthistory: The Great Pyramid', 'https://smarthistory.org/?p=1080'],
@@ -130,6 +132,7 @@ export const FACTS = {
   soil: ['Sand has big grains, so water drains away fast. Silt and clay have tiny grains that hold more water and plant food. Coarse to fine sand holds about 0.25 to 1 inch of water for plants in each foot of soil, and silt loam about 2 to 2.5 inches.', S.wisc, S.umd],
   merimde: ['People farmed at Merimde, on the western edge of the delta, in about 5000 to 4000 BCE. They grew wheat and barley, and lived in small round or oval huts.', S.uclM, S.wikiM, S.whe],
   faiyum: ['Farmers lived beside the Faiyum lake more than 6,000 years ago. They kept wheat and barley in pits lined with basketwork, and ate a great deal of fish.', S.pmc, S.wikiK],
+  fishflood: ['Fish in rivers that flood, such as the Kafue, Shire and Niger in Africa, grow and breed better in years of bigger floods, and catches rise with the flood of the year before. The game puts the flood and the bigger catch in the same year, to keep it simple. Fish bones show that people at the Faiyum lake mostly caught big tilapia and catfish, probably as the lake rose and in the months after.', S.faoFlood, S.faoCatch, S.pmc],
   lake: ['The Faiyum lake was joined to the Nile and rose each year with the flood.', S.pmc],
   badari: ['The first farmers known in southern Egypt lived around Badari, in about 4400 to 4000 BCE, in small villages of light huts.', S.uclB, S.wikiB],
   banks: ['Merimde stood on the western edge of the delta, Kom K and Kom W on the northern side of the Faiyum lake, and Badari is on the east bank of the Nile. The playable maps face the same way.', S.wikiM, S.pmc, S.wikiB],

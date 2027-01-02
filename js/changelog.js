@@ -3,6 +3,21 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0037", "date": "2027-01-02", "notes": [
+    "No more freaky fish! The fish in the food basket had a person's face. Now it is a real-looking Nile fish, in the basket, in the lake and everywhere else.",
+    "The level of the flood is in bold, such as “A weak flood”, in all three games.",
+    "A wheat total on the map grows with every field you cut.",
+    "A new fishing game at the Faiyum lake! After the wheat harvest, steer a reed boat and scoop up the fish. A big flood makes a wide lake with 4 fish. A low flood leaves a small lake with sandbanks, a slow boat and 1 fish.",
+    "The fish stay in their own net when you share the food, and not in the wheat basket.",
+  ] },
+  { "v": "v01.0036", "date": "2027-01-02", "notes": [
+    "Two serious Fact Bombs open quietly, without the explosion and the cheering crowd: “They had to come”, about the pyramid builders, and “Did Narmer fight?”",
+  ] },
+  { "v": "v01.0035", "date": "2027-01-02", "notes": [
+    "Fact Bombs now come in with a bang! A cartoon bomb goes BOOM in the sky like a firework, a giant “Fact Bomb!” title slams in, and a crowd of Egyptians yells “Yeah!” Then the Fact Bomb opens as before.",
+    "There are six cutscenes. The bomb shoots up like a rocket, bounces over the crowd like a ball, rides up on a hippo's water spout, sails in on a boat, flies right at you, or hops up the Step Pyramid. The pyramid one is only in 20 Years on the Nile, because the other stories happen before pyramids.",
+    "The cutscenes take turns, so you see every one before one comes back. Tap Skip to go straight to the fact.",
+  ] },
   { "v": "v01.0034", "date": "2027-01-02", "notes": [
     "The Hands On folder is here, on the “Who’s playing?” page. It holds five real experiments to try at home with a grown-up: The Drip Test, The Seed Race, The Tearing Test, The Clay Boat and The Ramp Pull.",
     "Every project is open to everyone from the start. It does not need stars, or even a player.",

@@ -58,9 +58,9 @@ export const PLACE_NOTES = {
 
 // --- Every year -------------------------------------------------------------------------------------
 export const FLOOD = {
-  normal: { 6: 'A good flood! Lots of grain.', 8: 'A good flood! Rich mud, and plenty of grain.', 10: 'A good flood. Rich mud, and a full harvest.' },
-  high: { 6: 'Too much water! Some fields washed away.', 8: 'A very high flood! It washed some of the fields away.', 10: 'A very high flood. It wrecked some fields, so the harvest is smaller.' },
-  low: { 6: 'Oh no, only a little water. Not much grain.', 8: 'A low flood. Many fields stayed dry, so there is little grain.', 10: 'A low flood. Fields without a canal stayed mostly dry.' },
+  normal: { 6: 'A *good* flood! Lots of grain.', 8: 'A *good* flood! Rich mud, and plenty of grain.', 10: 'A *good* flood. Rich mud, and a full harvest.' },
+  high: { 6: '*Too much* water! Some fields washed away.', 8: 'A *very high* flood! It washed some of the fields away.', 10: 'A *very high* flood. It wrecked some fields, so the harvest is smaller.' },
+  low: { 6: 'Oh no, only *a little* water. Not much grain.', 8: 'A *low* flood. Many fields stayed dry, so there is little grain.', 10: 'A *low* flood. Fields without a canal stayed mostly dry.' },
 };
 /** The Sage's tips. {a} and {b} are town names. Level 12 gets none. */
 export const TIPS = {
