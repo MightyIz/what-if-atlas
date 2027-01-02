@@ -40,6 +40,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Your Egypt is a list of cards, one for each topic. Flipping a card shows Real Egypt with a picture of an Egyptian family. The players' own characters stand at the top. Keep the links to sources. (2026-12-30)
 - Every chapter includes arts, science, history and geography. Mark each step with `teaches`, and `npm test` checks that no subject is missing. (2026-12-31)
 - Every game has Fact Bombs (fun facts, concepts, complex history) and Big Picture pops (how and why it fits into modern day). (2026-12-31)
+- A Fact Bomb comes in with a comic cutscene: a bomb goes BOOM like a firework in front of a crowd of Egyptians who yell "Yeah!", with a giant title. There are several, so each Fact Bomb gets a different one, and then the regular Fact Bomb opens. (2027-01-02)
 - The Nile has eight chapters, listed in `docs/NILE_STORY.md`, and 20 Years on the Nile is The Builders. The Two Lands is chapter 2: Iz approved its design (soldiers are one choice, with a cost, and no fight is ever shown). (2026-12-31)
 - Follow `docs/STORY_GUIDE.md` for every What If story and game, not only the Nile. Iz asked for the guidelines; parts not marked **Iz** are still suggestions. (2026-12-31)
 - At-home projects live in the Hands On folder, on "Who's playing?". It is open to everyone and is not attached to stars. Each project has a page to print (`npm run pages`). Words are in `js/data/handson.js`. (2027-01-02)

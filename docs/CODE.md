@@ -18,6 +18,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `CORE-DATES` | `js/core/dates.js` | Finds the dates in the game's text and draws the timeline that a tap opens |
 | `CORE-FLIPCARDS` | `js/core/flipcards.js` | The cards that flip from Your Egypt to Real Egypt, with the links to sources |
 | `CORE-POPS` | `js/core/pops.js` | Shows Fact Bombs and Big Pictures, and their pages in the journal |
+| `ART-BOMBS` | `js/art/bombscenes.js` | The cutscenes that bring in a Fact Bomb, and whose turn it is |
 | `DATA-POPS` | `js/data/pops.js` | The words of every Fact Bomb and Big Picture, at four levels |
 | `CORE-DOM` | `js/core/dom.js` | Small helpers for building the page |
 | `LOAD` | `js/core/load.js` | Gets files on a weak signal. Hides a picture that fails, and tries again |
@@ -66,6 +67,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
 | `TESTS-BACK` | `tests/back.cjs` | Goes back and forth after every step of both games |
+| `TESTS-BOMBS` | `tests/bombs.cjs` | Plays every Fact Bomb cutscene on five screen sizes |
 | `TESTS` | `tests/play.cjs` | Plays chapter 1 and checks it |
 | `TESTS-LANDS2` | `tests/lands2.cjs` | Plays The Two Lands and checks its rules |
 | `TESTS-NILE20` | `tests/nile20.cjs` | Plays 20 Years on the Nile and checks its rules |
@@ -99,6 +101,7 @@ The jobs each graphic does are in `STUDIO` in `js/art/nile20.js`. The town cards
 - **Change a picture in The Two Lands:** `FROM_STUDIO` in `js/art/icons.js` says which studio graphic a short name such as `wine` or `crowns` shows, everywhere in the game. The boats are in `STUDIO`, the endings in `SCENES` and the leaders in `townView`, all in `js/art/lands2.js`.
 - **Endings of chapter 2** are saved in a player's `endings2`, and chapter 1's in `endings`. Both shelves are listed in `SHELVES` in `js/screens.js`.
 - **Add a Fact Bomb or a Big Picture:** the rules for writing them are in `docs/STORY_GUIDE.md`. Put the fact and its source in `js/data/facts.js` and the words in `js/data/pops.js`. In chapter 1, call `bomb(s, id)` or `bigPicture(s, id)` in `js/chapter/nile1.js`. In 20 Years on the Nile, add a line to `POPS` in `js/chapter/nile20.js` that says when it fits.
+- **Add a Fact Bomb cutscene:** a line in `SCENES` in `js/art/bombscenes.js`, and its moves in section 17B of `css/style.css`. `bomb()` picks the next scene by itself. Give a scene `only` if it shows something that did not exist yet in the other stories, such as a pyramid.
 - **Change the goals or lessons in 20 Years on the Nile:** `GOALS` and `LESSONS` in `js/data/nile20.js`. `goals` in `js/chapter/rules20.js` counts them.
 - **Add a page to the book:** copy the shape of `js/chapter/nile1.js` (`newGame` and `STEPS`), add its words in `js/data/`, mark its steps with `teaches` so that arts, science, history and geography are all there, then list it in `PAGES` in both `js/main.js` and `js/screens.js`.
 

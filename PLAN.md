@@ -47,7 +47,7 @@ Written 2026-12-27 from the brainstorm in the Civ Iz project.
 | Updates | Every update is pushed to the GitHub repository and written in the changelog (2026-12-27) |
 | Screens | iPhone and iPad, touch first (2026-12-27) |
 | 20 Years on the Nile | A new game mode: 20 years to grow the population, build bakeries, breweries and a pyramid, found towns, and ship food and people up and down the Nile. The first version has three towns, one pyramid, surprise years and new towns to found. Playing together and more pyramids wait until Iz has tried it (2026-12-29) |
-| Fact Bombs | Pops with fun facts, concepts and even complex parts of the history, in every game, chapter 1 included (2026-12-31) |
+| Fact Bombs | Pops with fun facts, concepts and even complex parts of the history, in every game, chapter 1 included (2026-12-31). Each comes in with a different exploding cutscene and a cheering crowd (2027-01-02) |
 | Big Picture | Pops that tell how and why an event or idea fits into modern day, in every game, chapter 1 included (2026-12-31) |
 | Story guidelines | One set of guidelines for creating every What If story and game, not only the Nile: `docs/STORY_GUIDE.md`. Its details are suggestions until Iz approves them (2026-12-31) |
 | The Nile saga | Eight chapters: The River, The Two Lands, The Builders (20 Years on the Nile), The Voyage to Punt, The Great Peace, The Kings from the South, The Queen, and The River Today. The Two Lands came first, and is in the game as v01.0028. See `docs/NILE_STORY.md` (2026-12-31) |

@@ -36,6 +36,7 @@ const RUNS = [
     const still = async () => {
       let was = '';
       for (let i = 0; i < 80; i++) {
+        if (await page.locator('.cutskip').count()) { await page.locator('.cutskip').click(); await page.locator('.cutscene').waitFor({ state: 'detached' }); }
         const now = await page.evaluate(() => document.querySelector('.who, .crowd, .page') ? 'over' : document.querySelector('.acts button:enabled, .bigpyramid .big, .cell:enabled, .chip:enabled') ? document.querySelector('.panel').textContent + document.querySelectorAll('.show *, .bigpyramid *').length : '');
         if (now && now === was) return now; was = now; await page.waitForTimeout(45);
       }

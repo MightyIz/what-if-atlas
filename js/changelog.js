@@ -3,6 +3,11 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0035", "date": "2027-01-02", "notes": [
+    "Fact Bombs now come in with a bang! A cartoon bomb goes BOOM in the sky like a firework, a giant “Fact Bomb!” title slams in, and a crowd of Egyptians yells “Yeah!” Then the Fact Bomb opens as before.",
+    "There are six cutscenes. The bomb shoots up like a rocket, bounces over the crowd like a ball, rides up on a hippo's water spout, sails in on a boat, flies right at you, or hops up the Step Pyramid. The pyramid one is only in 20 Years on the Nile, because the other stories happen before pyramids.",
+    "The cutscenes take turns, so you see every one before one comes back. Tap Skip to go straight to the fact.",
+  ] },
   { "v": "v01.0034", "date": "2027-01-02", "notes": [
     "The Hands On folder is here, on the “Who’s playing?” page. It holds five real experiments to try at home with a grown-up: The Drip Test, The Seed Race, The Tearing Test, The Clay Boat and The Ramp Pull.",
     "Every project is open to everyone from the start. It does not need stars, or even a player.",

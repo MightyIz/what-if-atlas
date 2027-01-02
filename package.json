@@ -6,6 +6,6 @@
     "start": "python3 -m http.server 8080",
     "pages": "node tools/handson_pages.cjs",
     "docs": "node tools/make_docs.mjs",
-    "test": "node tools/make_docs.mjs --check && node tests/words.cjs && node tests/notes.cjs && node tests/back.cjs && node tests/load.cjs && node tests/handson.cjs && node tests/play.cjs && node tests/lands2.cjs && node tests/nile20.cjs"
+    "test": "node tools/make_docs.mjs --check && node tests/words.cjs && node tests/notes.cjs && node tests/back.cjs && node tests/load.cjs && node tests/handson.cjs && node tests/bombs.cjs && node tests/play.cjs && node tests/lands2.cjs && node tests/nile20.cjs"
   }
 }

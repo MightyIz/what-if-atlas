@@ -56,8 +56,10 @@ const problems = [];
     const big = () => page.locator('.acts .big:enabled').click();
     const card = id => page.locator(`.acts .card[data-id="${id}"]`).click();
     /** A Fact Bomb or a Big Picture: checks that it is there, then closes it. */
-    const seen = [], pop = async kind => {
+    const seen = [], scenes = [], pop = async (kind, scientist = false) => {
+      if (kind === 'bomb') { const scene = page.locator('.cutscene'); await scene.waitFor(); scenes.push(await scene.getAttribute('data-scene')); await look('cutscene' + scenes.length); if (scenes.at(-1) === scenes.at(-2)) bad('the same Fact Bomb cutscene twice in a row'); await page.locator('.cutskip').click(); await scene.waitFor({ state: 'detached' }); }
       await page.locator(`.panel[data-pop=${kind}]`).waitFor(); await look(kind + (seen.filter(k => k === kind).length + 1)); seen.push(kind);
+      if (scientist && !await page.locator('.sage.scientist').count()) bad('the scientist does not tell the How it works Fact Bomb');
       if (!(await words()).trim()) bad('a pop-up has no words');
       await big(); await page.locator('.panel[data-pop]').waitFor({ state: 'detached' });
     };
@@ -174,7 +176,7 @@ const problems = [];
       if (await page.locator('.acts .card').count()) await card(0);
       for (const c of await page.locator('.cell').all()) await c.click();
       await big(); await look('grown'); await big(); await big(); await look('try-at-home'); await big(); await look('soil-question'); await answer();
-      if (!await page.locator('.sage.scientist').count()) bad('the scientist does not tell the How it works Fact Bomb'); await pop('bomb');
+      await pop('bomb', true);
       if (await page.locator('.sage.scientist').count()) bad('the Sage does not come back after the soil test');
 
       for (let y = 1; y <= 3; y++) {                                                           // 5 the three years

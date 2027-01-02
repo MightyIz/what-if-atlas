@@ -32,7 +32,8 @@ let book = [];                                               // for Back: { star
 const missed = new Set();                                    // questions answered wrong once. Going back does not earn their star
 
 /** `again` holds the answers to play again after Back: `todo` in an instant, and `offer` is the one that can be changed. */
-export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goBack = null } = {}) {
+export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goBack = null, page: old } = {}) {
+  let returning = !!old;                                      // came here with Back, until they do something
   const mine = me, alive = () => mine === run;
   const show = h('section', { class: 'show' }), words = h('p', { class: 'words', 'aria-live': 'polite' }), acts = h('div', { class: 'acts' });
   let now = '';                                               // the Sage's words as plain text, for reading aloud
@@ -64,13 +65,15 @@ export function makeStage(g, me, page = { answers: [] }, { todo = [], offer, goB
   };
   const s = {
     g, alive,
+    /** True while Back is bringing the player here. Cutscenes are not played again then. */
+    get returning() { return returning; },
     /** One thing the player does. `live(before)` lets them do it and resolves with the answer; `before` is what they did last
      * time, if they came back to change it. `redo(answer)` does it again at once. `own` is for screens that place Back themselves. */
     async turn(live, redo, { own = false } = {}) {
       if (busy) return live();
       let answer;
       if (todo.length) { answer = todo.shift(); page.answers.push(answer); await redo?.(answer); return answer; }
-      busy = true; showBack = !own;
+      busy = true; showBack = !own; returning = false;
       const before = offer; offer = undefined;
       const doing = live(before);
       if (showBack && !acts.childElementCount) addBack();

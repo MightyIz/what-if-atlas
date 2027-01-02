@@ -588,6 +588,90 @@ dialog ul { padding-left: 22px; margin: 0 0 14px; }
 .found summary .icon { width: 34px; height: 34px; }
 @media (max-height: 700px) and (max-width: 599px) { .banner { margin-bottom: 4px; } .banner h2 { font-size: 22px; } .banner .icon { width: 40px; height: 40px; } .thennow { gap: 6px; } .thennow section { padding: 5px 7px; } .thennow p, .why { font-size: 15px; line-height: 1.2; } .why { margin-top: 6px; padding: 4px 8px; } }
 
+/* ---- 17B FACT BOMB CUTSCENES (js/art/bombscenes.js) ----
+ * The bomb rests where it bursts, at --top, so each scene's moves end with no transform. Without motion, every part shows at its last place */
+.cutscene { --top: 31dvh; --tall: 30dvh; --bank: 0dvh; position: fixed; inset: 0; z-index: 5; overflow: hidden; background: #6cc5ee; }
+.cutscene > * { position: absolute; }
+.cutscene > :not(.cutskip) { pointer-events: none; }
+.cutscene svg { display: block; }
+.cutbomb svg, .cutburst svg, .cutboom svg, .cuttitle svg { overflow: visible; }
+.cutscene.river { --bank: 10dvh; --tall: 26dvh; }
+.river .cutyeah { margin-bottom: -5dvh; }
+.cutsky { inset: 0; background: radial-gradient(circle at 84% 13%, #fff3b0 0 min(8vw, 7dvh), #ffe08a80 0 min(11vw, 9.5dvh), #0000 0), linear-gradient(#4fb3e6, #c9eefb 62%); }
+.dusk .cutsky { background: radial-gradient(circle at 50% 66%, #fff0a8 0 min(20vw, 13dvh), #ffd06a80 0 min(27vw, 18dvh), #0000 0), linear-gradient(#5b3b8c, #e8637a 42%, #ffb35c 66%); }
+.night .cutsky { background: radial-gradient(circle at 16% 12%, #fff6cf 0 min(8vw, 6dvh), #0000 0), radial-gradient(circle, #fff 0 1.6px, #0000 2.2px) 0 0 / 74px 67px, radial-gradient(circle, #ffe9a8 0 1.3px, #0000 2px) 31px 40px / 97px 89px, linear-gradient(#101c4a, #37408f 64%); }
+.cutfar { left: 0; right: 0; bottom: calc(var(--tall) * .78 + var(--bank)); display: flex; justify-content: space-around; align-items: flex-end; }
+.cutfar .icon { width: auto; height: 12dvh; max-width: 30vw; transform-origin: 50% 100%; }
+.cutland { left: -6%; right: -6%; bottom: 0; height: calc(var(--tall) * .84 + var(--bank)); border-top: 5px solid var(--ink); border-radius: 50% 50% 0 0 / 26px 26px 0 0; background: linear-gradient(#ecd08d, #c99a55); }
+.night .cutfar, .night .cutland { filter: brightness(.66) saturate(.9); }
+.cutcrowd { left: 0; right: 0; bottom: var(--bank); height: var(--tall); }
+.cutrow { position: absolute; left: -3%; right: -3%; bottom: calc(var(--tall) * .22); display: flex; justify-content: space-around; }
+.cutrow.front { bottom: calc(var(--tall) * -.1); left: 1%; right: 1%; }
+.cutwho { flex: none; display: block; width: auto; height: calc(var(--tall) * .78); margin: 0 -4%; }
+.cutwater { left: -130px; right: 0; bottom: 0; height: 13dvh; border-top: 5px solid var(--ink); background: repeating-linear-gradient(100deg, #ffffff38 0 26px, #0000 26px 120px), linear-gradient(#4fb3d9, #17588c); animation: flow 2.4s linear infinite; }
+.cutbomb { left: 50%; top: var(--top); width: min(32vw, 21dvh); translate: -50% -58%; }
+.cutbomb > svg { position: relative; width: 100%; height: auto; }
+.spark { animation: spark .22s steps(2, jump-none) infinite alternate; }
+.trail { position: absolute; left: 27%; top: 82%; width: 46%; height: 30dvh; border-radius: 50% 50% 50% 50% / 8% 8% 92% 92%; background: linear-gradient(#fff3b0, #ffb13c 22%, #ff6b3d80 50%, #ff6b3d00); opacity: 0; }
+.cutrays { left: 50%; top: var(--top); width: 260vmax; height: 260vmax; margin: -130vmax; opacity: .84; background: repeating-conic-gradient(#ffc93c 0 10deg, #fff0b0 10deg 20deg); border-radius: 50%; animation: cut-rays .45s ease-out backwards, cut-turn 24s linear infinite; }
+.cutburst { left: 50%; top: var(--top); width: max(118vw, 92dvh); translate: -50% -50%; }
+.cutburst.little { width: min(64vw, 50dvh); top: 20dvh; left: 24%; } .cutburst.little.l1 { left: 77%; top: 25dvh; }
+.bit { transform: translateX(var(--far)); animation: cut-bit 1.9s cubic-bezier(.1, .75, .3, 1) both; }
+.streak { opacity: .9; animation: cut-streak .6s ease-out both; }
+.cutboom { left: 50%; top: 15.5dvh; width: min(74vw, 46dvh); translate: -50% -50%; rotate: -6deg; animation: cut-boom 1.15s backwards; }
+.cuttitle { left: 50%; top: 41dvh; width: min(95vw, 62dvh); translate: -50% -50%; filter: drop-shadow(0 7px 0 #0005); animation: cut-slam .5s .95s cubic-bezier(.2, 1.5, .4, 1) backwards; }
+.cutyeah { left: 19%; bottom: calc(var(--tall) * .92 + var(--bank)); width: min(33vw, 21dvh); translate: -50% 0; transform-origin: 50% 100%; animation: cut-yeah .42s 1.5s cubic-bezier(.3, 1.8, .5, 1) backwards; }
+.cutyeah.y1 { left: 50%; bottom: calc(var(--tall) * .8 + var(--bank)); rotate: 3deg; animation-delay: 1.72s; }
+.cutyeah.y2 { left: 81%; rotate: 5deg; animation-delay: 1.94s; } .cutyeah.y0 { rotate: -6deg; }
+.cutflash { inset: 0; background: #fff; opacity: 0; animation: cut-flash .5s ease-out; }
+.bang { animation: cut-shake .5s linear; }
+.bang .cutcrowd { animation: cut-jump .42s ease-in-out 8 alternate; }
+.cutskip { right: 12px; top: calc(12px + env(safe-area-inset-top)); z-index: 1; min-width: 84px; min-height: 46px; padding: 0 16px; border: 3px solid var(--ink); border-radius: 30px; background: var(--page); font-weight: 800; }
+.night .cutrays { background: repeating-conic-gradient(#6a4fc4 0 10deg, #2c2f86 10deg 20deg); }
+@keyframes spark { to { transform: scale(1.45) rotate(24deg); } }
+@keyframes cut-rays { from { scale: 0; } }
+@keyframes cut-turn { to { transform: rotate(360deg); } }
+@keyframes cut-bit { 0% { transform: translateX(0) scale(.2); } 60% { opacity: 1; } 100% { transform: translateX(calc(var(--far) * 1.25)) rotate(200deg); opacity: 0; } }
+@keyframes cut-streak { from { transform: scaleX(0); } to { transform: translateX(160px); opacity: 0; } }
+@keyframes cut-boom { 0% { transform: translateY(15dvh) scale(0) rotate(-30deg); } 18% { transform: translateY(15dvh) scale(1.5) rotate(5deg); } 26%, 68% { transform: translateY(15dvh) scale(1.3); } }
+@keyframes cut-slam { from { transform: scale(3.6); opacity: 0; } }
+@keyframes cut-yeah { from { transform: scale(0); } }
+@keyframes cut-flash { from { opacity: .95; } }
+@keyframes cut-jump { to { transform: translateY(-1.6dvh); } }
+@keyframes cut-shake { 15% { transform: translate(-9px, 6px); } 30% { transform: translate(8px, -7px); } 45% { transform: translate(-6px, -4px); } 60% { transform: translate(5px, 4px); } 80% { transform: translate(-2px, 1px); } }
+/* Firework: it peeks out of the crowd, ducks, and shoots up */
+.cut-firework .cutbomb { animation: cut-firework var(--fuse) both; }
+.cut-firework .trail { animation: cut-trail var(--fuse) both; }
+@keyframes cut-firework { 0% { transform: translateY(58dvh); animation-timing-function: ease-out; } 24% { transform: translateY(30dvh) rotate(-8deg); } 42% { transform: translateY(30dvh) rotate(9deg); animation-timing-function: ease-in-out; } 58% { transform: translateY(37dvh) scale(1.12, .84); animation-timing-function: cubic-bezier(.4, 0, .8, .7); } 96%, 100% { transform: none; } }
+@keyframes cut-trail { 0%, 58% { opacity: 0; } 66%, 100% { opacity: 1; } }
+/* Bounce: the crowd plays ball with it */
+.cut-bounce .cutbomb { animation: cut-bounce var(--fuse) both; }
+@keyframes cut-bounce { 0% { transform: translate(-72vw, -8dvh) rotate(-200deg); animation-timing-function: ease-in; } 18% { transform: translate(-30vw, 30dvh) scale(1.15, .85); animation-timing-function: ease-out; } 31% { transform: translate(-8vw, 6dvh) rotate(120deg); animation-timing-function: ease-in; } 44% { transform: translate(28vw, 30dvh) rotate(180deg) scale(1.15, .85); animation-timing-function: ease-out; } 57% { transform: translate(12vw, 4dvh) rotate(270deg); animation-timing-function: ease-in; } 70% { transform: translate(0, 30dvh) rotate(360deg) scale(1.25, .75); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 100% { transform: rotate(720deg); } }
+/* Hippo: it comes up out of the river and spouts the bomb into the sky */
+.cuthippo { left: 50%; bottom: 0; translate: -50% 0; animation: cut-rise var(--fuse) backwards; }
+.cuthippo .cutwho { height: 27dvh; margin: 0; }
+.cut-hippo .cutwater { z-index: 1; height: 8dvh; } .cut-hippo .cutburst, .cut-hippo .cutboom, .cut-hippo .cuttitle, .cut-hippo .cutyeah, .cut-hippo .cutflash { z-index: 2; }
+.cut-hippo .cutbomb { animation: cut-spout var(--fuse) both; }
+.cut-hippo .trail { left: 30%; width: 40%; height: 62dvh; border: 4px solid var(--ink); border-bottom: 0; border-radius: 40px 40px 0 0; background: repeating-linear-gradient(#d9f5ff 0 14px, #7fd6f5 14px 40px); animation: cut-trail var(--fuse) both; }
+@keyframes cut-rise { 0% { transform: translateY(32dvh); } 26%, 46% { transform: none; } 54% { transform: translateY(3dvh) scale(1.1, .88); } 62% { transform: translateY(-1dvh) scale(.95, 1.08); } }
+@keyframes cut-spout { 0%, 54% { transform: translateY(58dvh) scale(.3); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 58% { opacity: 1; } 84% { transform: translateY(1dvh); } 92% { transform: translateY(3dvh) scale(1.06, .95); } 100% { transform: none; } }
+/* Boat: it sails in with the bomb on board, which hops off into the sky */
+.cutboat { left: 50%; bottom: 3dvh; translate: -50% 0; animation: cut-sail var(--fuse) ease-out backwards; }
+.cutboat .cutwho { height: 31dvh; margin: 0; }
+.cut-boat .cutbomb { width: min(24vw, 16dvh); animation: cut-hop var(--fuse) both; }
+@keyframes cut-sail { 0% { transform: translateX(-85vw) rotate(-3deg); } 20% { transform: translateX(-56vw) rotate(3deg); } 40% { transform: translateX(-14vw) rotate(-2deg); } 50%, 100% { transform: none; } }
+@keyframes cut-hop { 0% { transform: translate(-85vw, 30dvh); animation-timing-function: ease-out; } 50% { transform: translateY(30dvh); } 56% { transform: translateY(32dvh) scale(1.2, .8); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 80%, 100% { transform: none; } }
+/* Close: it flies at the screen until everything is black */
+.cut-close .cutbomb { animation: cut-close var(--fuse) both; }
+@keyframes cut-close { 0% { transform: translateY(26dvh) scale(.1) rotate(-300deg); animation-timing-function: ease-out; } 48% { transform: scale(1) rotate(0); } 58% { transform: scale(.9) rotate(-6deg); } 66% { transform: scale(1.05) rotate(6deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 100% { transform: scale(17); } }
+/* Steps: it hops up the Step Pyramid, one step at a time */
+.cutscene.cut-steps { --w: min(50dvh, 104vw); }
+.cutpyramid { left: 50%; bottom: calc(var(--tall) * .8); width: var(--w); translate: -50% 0; }
+.cutpyramid svg { width: 100%; height: auto; }
+.cut-steps .cutfar { display: none; }
+.cut-steps .cutbomb { width: min(17vw, 11dvh); animation: cut-steps var(--fuse) both; }
+@keyframes cut-steps { 0% { transform: translate(calc(var(--w) * -0.8), 40dvh); } 10% { transform: translate(calc(var(--w) * -0.58), calc(28dvh - var(--w) * 0.079)); } 20% { transform: translate(calc(var(--w) * -0.43), calc(39.3dvh - var(--w) * 0.079)) scale(1.15, .85); } 30% { transform: translate(calc(var(--w) * -0.36), calc(28dvh - var(--w) * 0.237)); } 40% { transform: translate(calc(var(--w) * -0.28), calc(39.3dvh - var(--w) * 0.237)) scale(1.15, .85); } 50% { transform: translate(calc(var(--w) * -0.21), calc(28dvh - var(--w) * 0.395)); } 60% { transform: translate(calc(var(--w) * -0.13), calc(39.3dvh - var(--w) * 0.395)) scale(1.15, .85); } 69% { transform: translate(calc(var(--w) * -0.06), calc(28dvh - var(--w) * 0.474)); } 78% { transform: translateY(calc(39.3dvh - var(--w) * 0.474)) scale(1.25, .75); } 84% { transform: translateY(calc(39.3dvh - var(--w) * 0.474)) scale(1.35, .65); } 100% { transform: scale(1.5); } }
+
 /* ---- 18 THE PYRAMID AT ITS REAL SIZE (js/art/pyramid.js) ---- */
 .bigpyramid { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; background: var(--page); }
 .bigpyramid canvas { flex: 1; min-height: 0; width: 100%; display: block; touch-action: none; }
