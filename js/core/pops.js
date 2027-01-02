@@ -20,7 +20,7 @@ function keep(s, id) { for (const p of s.g.players) { const me = player(p); if (
 export async function bomb(s, id) {
   const b = BOMBS[id], kind = KINDS[b.kind], words = s.t(b.say);
   keep(s, id);
-  const clear = s.returning ? null : await bombScene(s);                     // not again for a player who tapped Back
+  const clear = s.returning || b.quiet ? null : await bombScene(s);          // not for a serious subject, and not again for a player who tapped Back
   s.host(kind.host);
   const read = s.pop({ kind: 'bomb', words, aloud: `Fact Bomb! ${words}`, face: 'face-surprised', button: 'Wow!',
     top: [h('div', { class: 'banner' }, icon('burst'), h('h2', {}, 'Fact Bomb!'), h('small', {}, kind.name)), h('div', { class: 'boom', 'aria-hidden': 'true' }, b.art.map(pyramid))] });

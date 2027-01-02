@@ -23,7 +23,7 @@ const RUNS = [{ name: 'iphone', size: [390, 744], game: 'nile20' }, { name: 'sma
       await page.locator('.add').click(); await page.locator('[data-level="12"]').click(); await page.getByText('Join the game').click(); await page.locator('[data-player]').waitFor();
       const all = await page.evaluate(async game => {
         const [{ playChapter, pause }, { bomb }, { players }, { BOMBS }, { SCENES }] = await Promise.all(['core/play', 'core/pops', 'core/store', 'data/pops', 'art/bombscenes'].map(f => import(`./js/${f}.js`)));
-        const ids = Object.keys(BOMBS).filter(k => BOMBS[k].game === game), fits = Object.keys(SCENES).filter(k => !SCENES[k].only || SCENES[k].only.includes(game));
+        const ids = Object.keys(BOMBS).filter(k => BOMBS[k].game === game && !BOMBS[k].quiet), fits = Object.keys(SCENES).filter(k => !SCENES[k].only || SCENES[k].only.includes(game));
         window.hold = pause;
         playChapter({ chapter: game, players: [players()[0].id], step: 0, turn: 0, stars: 0 }, [{ run: s => s.tell('Ready?', 'face', 'Go') }, ...Array.from({ length: fits.length + 2 }, (_, i) => ({ run: s => bomb(s, ids[i % ids.length]) }))], () => {});
         return fits;
@@ -60,6 +60,18 @@ const RUNS = [{ name: 'iphone', size: [390, 744], game: 'nile20' }, { name: 'sma
           if (await scene.count()) bad('Back plays a cutscene again');
         }
         await big(); if (i === 2) i++;
+      }
+      // A serious Fact Bomb opens without the party
+      const serious = await page.evaluate(async () => {
+        const [{ playChapter }, { bomb }, { players }, { BOMBS }] = await Promise.all(['core/play', 'core/pops', 'core/store', 'data/pops'].map(f => import(`./js/${f}.js`)));
+        const ids = Object.keys(BOMBS).filter(k => BOMBS[k].quiet);
+        playChapter({ chapter: 'nile20', players: [players()[0].id], step: 0, turn: 0, stars: 0 }, [...ids.map(id => ({ run: s => bomb(s, id) })), { run: s => s.tell('The end', 'face', 'Done') }], () => {});
+        return ids;
+      });
+      if (!['duty', 'howjoined'].every(k => serious.includes(k))) bad('forced work and war must be quiet');
+      for (const id of serious) {
+        await page.locator('.panel[data-pop=bomb]').waitFor(); if (await scene.count()) bad(`${id} opens with a party`);
+        const words = await page.locator('.words').textContent(); await big(); await page.waitForFunction(w => document.querySelector('.words')?.textContent !== w, words);
       }
       // All of them once, then a new round that does not start with the last one
       if (seen[0] !== 'firework') bad('the first scene is not the firework');

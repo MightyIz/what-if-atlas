@@ -3,6 +3,10 @@
 
 Every change Iz can see gets a new version. Newest first.
 
+## v01.0036 (2027-01-02)
+
+- Two serious Fact Bombs open quietly, without the explosion and the cheering crowd: “They had to come”, about the pyramid builders, and “Did Narmer fight?”
+
 ## v01.0035 (2027-01-02)
 
 - Fact Bombs now come in with a bang! A cartoon bomb goes BOOM in the sky like a firework, a giant “Fact Bomb!” title slams in, and a crowd of Egyptians yells “Yeah!” Then the Fact Bomb opens as before.
