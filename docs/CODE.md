@@ -59,6 +59,10 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 | `PLAN-FILES` | `tools/plan_files.cjs` | Turns the Nile plan, the Two Lands design and the Story Guide (`docs/`) into .txt and .pdf files for Iz |
 | `TESTS-LOAD` | `tests/load.cjs` | Plays the start of the game on a bad connection |
 | `TESTS-YEAR` | `tests/year.cjs` | Checks the year at the top of a map, for the other tests |
+| `HANDSON` | `js/handson.js` | The Hands On folder: the list of projects, and a page for each |
+| `DATA-HANDSON` | `js/data/handson.js` | Every project's words. Used by the folder and by the pages to print |
+| `HANDSON-PAGES` | `tools/handson_pages.cjs` | Makes the pages to print (`npm run pages`) in `assets/handson/` |
+| `TESTS-HANDSON` | `tests/handson.cjs` | Checks the Hands On folder and its pages to print |
 | `TESTS-WORDS` | `tests/words.cjs` | Checks the words and the encyclopedia |
 | `TESTS-NOTES` | `tests/notes.cjs` | Checks the pencil, with a stand-in for Claude |
 | `TESTS-BACK` | `tests/back.cjs` | Goes back and forth after every step of both games |
@@ -74,7 +78,7 @@ Every file starts with a `TAG:` line. Search for the tag to jump to it. The game
 
 1. Save the studio's collections, then run `python3 tools/studio_colors.py graphics.txt ready.txt`. It fills in colors that were not saved with a drawing, picks which one to use when a graphic is in the folder twice (`SKIP`), and adds the front of the food basket on its own, so food can sit inside it.
 2. Export the folder from `ready.txt` at size 512 with the cartoon studio skill (`studio.cjs folder`).
-3. Run `python3 tools/pack_art.py EXPORT_FOLDER`. Art in its `LATER` list is ready in the studio but has no place in the game yet: the Hands On folder, seed pots, clay boat, and ramp and block.
+3. Run `python3 tools/pack_art.py EXPORT_FOLDER`. Art in its `LATER` list is ready in the studio but has no place in the game yet.
 
 Where the animals stand: `RIVER_LIFE` in `js/art/board.js` for chapter 1, and `ANIMALS` in `js/art/nile20.js`. The framed pictures for big moments in 20 Years on the Nile are `postcard` in `js/chapter/nile20.js`.
 

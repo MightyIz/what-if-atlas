@@ -19,10 +19,10 @@ from PIL import Image
 
 src, out = Path(sys.argv[1]), Path(__file__).resolve().parent.parent / 'assets' / 'studio'
 SKIP, PAD = {'build', 'hit', 'destroyed'}, 3
-LATER = {'hands_on_folder', 'seed_pots', 'clay_boat', 'ramp_and_block'}         # for the Hands On folder, once Iz picks how it works
-UNUSED = {'king_narmer_red_crown': {'walk', 'point', 'cheer', 'think'}, 'king_narmer_white_crown': {'walk'}, 'soldier': {'walk', 'standtall'},
+LATER = set()
+UNUSED = {'hands_on_folder': {'idle', 'close'}, 'king_narmer_red_crown': {'walk', 'point', 'cheer', 'think'}, 'king_narmer_white_crown': {'walk'}, 'soldier': {'walk', 'standtall'},
           'northern_town_leader': {'nod', 'welcome'}, 'southern_town_leader': {'nod', 'welcome'}}   # chapter 2's people: moves the game has no moment for yet
-SIZES = [('ending_', 400), ('surprise_', 320), ('gold_star', 256), ('two_paper_cups_test', 320), ('pyramid_', 400), ('nile_town_', 256), ('nile_boat_', 320), ('bakery', 256), ('brewery', 256), ('granite_quarry', 256), ('grain_basket', 160), ('science_kit', 256), ('bread', 160), ('beer_jar', 160), ('granite_block', 160), ('limestone_block', 160),
+SIZES = [('hands_on_folder', 320), ('seed_pots', 320), ('clay_boat', 320), ('ramp_and_block', 320), ('ending_', 400), ('surprise_', 320), ('gold_star', 256), ('two_paper_cups_test', 320), ('pyramid_', 400), ('nile_town_', 256), ('nile_boat_', 320), ('bakery', 256), ('brewery', 256), ('granite_quarry', 256), ('grain_basket', 160), ('science_kit', 256), ('bread', 160), ('beer_jar', 160), ('granite_block', 160), ('limestone_block', 160),
          ('ivory', 160), ('ebony', 160), ('incense', 160), ('wine_jar', 160), ('oil_jar', 160), ('copper', 160), ('cedar_wood', 160), ('papyrus_sheet', 256), ('the_two_crowns', 256), ('stone_palette', 256)]
 def size_of(g):
     return next((s for k, s in SIZES if g['key'].startswith(k)), 320 if g['kind'] == 'character' else g['frameSize'])

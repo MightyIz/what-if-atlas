@@ -9,6 +9,7 @@ import { songButton } from './art/music.js';
 import { ENDINGS } from './data/nile1.js';
 import { ENDINGS as ENDINGS2 } from './data/lands2.js';
 import { landsEnding, palettePicture } from './art/lands2.js';
+import { picture } from './art/studio.js';
 import { progress, rich } from './core/words.js';
 import { collection } from './core/pops.js';
 import * as store from './core/store.js';
@@ -34,7 +35,7 @@ export function title({ onOpen }) {
     h('div', { class: 'keeper' }, person('sage', { face: 'face-happy', label: 'The Wise Old Sage' }))));
 }
 
-export function who({ onPlay, onNew, onJournal, onWords }) {
+export function who({ onPlay, onNew, onJournal, onWords, onHands }) {
   const all = store.players(), chosen = [];
   const go = h('div', { class: 'go' });
   const update = () => {
@@ -55,7 +56,9 @@ export function who({ onPlay, onNew, onJournal, onWords }) {
   } }, person(p.who, { bust: true }), h('b', {}, p.name), h('small', {}, `Level ${p.level}`))),
     h('button', { type: 'button', class: 'add', onclick: onNew }, h('i', {}, '+'), h('b', {}, 'New player')));
   update();
-  put('leaf who', h('h1', {}, 'Who’s playing?'), grid, go, store.canSave ? null : h('p', { class: 'small' }, 'This browser is not letting the game save, so progress will be lost when you close it.'));
+  // The Hands On folder is open to everyone, with or without a player
+  const hands = h('button', { class: 'handsbtn', type: 'button', onclick: () => onHands(chosen.length === 1 ? store.player(chosen[0]).level : undefined) }, picture('hands_on_folder', null, 'icon', true), h('span', {}, h('b', {}, 'Hands On'), h('small', {}, 'Experiments to try at home')));
+  put('leaf who', h('h1', {}, 'Who’s playing?'), grid, go, hands, store.canSave ? null : h('p', { class: 'small' }, 'This browser is not letting the game save, so progress will be lost when you close it.'));
 }
 
 const LEVELS = [[6, 'Picture questions, read aloud'], [8, 'Simple facts and hints'], [10, 'Ask why things happen'], [12, 'Harder choices, no hints']];
