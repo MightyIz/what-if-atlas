@@ -100,7 +100,7 @@ export const SOIL = {
     10: 'Sand grains are big, with big gaps, so water drains away. The silt and clay in mud are tiny, so they hold more water and more plant food. Each flood left a fresh layer.',
     12: 'Grain size is the key. Fine sand holds up to about 1 inch of water for plants in each foot of soil. Silt loam, a soil rich in silt, holds about 2 to 2½ inches. Each flood also brought fresh plant food.',
   },
-  home: 'Try it at home: with a grown-up, poke holes in two paper cups. Fill one with sand and one with garden soil. Pour the same water into each. Which one drips more?',
+  home: 'Try it at home: with a grown-up, poke holes in two paper cups. Fill one with sand and one with garden soil. Pour the same water into each. Which one drips more? The steps are in the Hands On folder.',
 };
 
 // --- 5. THREE YEARS OF FARMING ------------------------------------------------------------

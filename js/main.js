@@ -17,6 +17,7 @@ import * as nile1 from './chapter/nile1.js';
 import * as lands2 from './chapter/lands2.js';
 import * as nile20 from './chapter/nile20.js';
 import * as screens from './screens.js';
+import { folder } from './handson.js';
 
 /** The pages of the book. Each has newGame(ids) and STEPS. */
 const PAGES = { nile1: { ...nile1, name: 'The Nile: The River' }, lands2: { ...lands2, name: 'The Nile: The Two Lands' }, nile20: { ...nile20, name: '20 Years on the Nile' } };
@@ -35,7 +36,7 @@ const paintVoice = () => {
 function showTitle() { bar(false); screens.title({ onOpen: showWho }); }
 function showWho() {
   stopRun(); bar(false); setReaders([]); store.flag.set('playing', null);
-  screens.who({ onPlay: play, onNew: () => screens.newPlayer({ onDone: showWho, onBack: showWho }), onWords: id => { setReaders([id]); openBook(); }, onJournal: id => screens.journal(id, { onBack: showWho }) });
+  screens.who({ onPlay: play, onNew: () => screens.newPlayer({ onDone: showWho, onBack: showWho }), onWords: id => { setReaders([id]); openBook(); }, onJournal: id => screens.journal(id, { onBack: showWho }), onHands: level => folder({ level, onBack: showWho }) });
 }
 function play(ids, fresh, page = 'nile1') {
   if (fresh) store.removeGame(ids, page);

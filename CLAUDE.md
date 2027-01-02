@@ -42,6 +42,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - Every game has Fact Bombs (fun facts, concepts, complex history) and Big Picture pops (how and why it fits into modern day). (2026-12-31)
 - The Nile has eight chapters, listed in `docs/NILE_STORY.md`, and 20 Years on the Nile is The Builders. The Two Lands is chapter 2: Iz approved its design (soldiers are one choice, with a cost, and no fight is ever shown). (2026-12-31)
 - Follow `docs/STORY_GUIDE.md` for every What If story and game, not only the Nile. Iz asked for the guidelines; parts not marked **Iz** are still suggestions. (2026-12-31)
+- At-home projects live in the Hands On folder, on "Who's playing?". It is open to everyone and is not attached to stars. Each project has a page to print (`npm run pages`). Words are in `js/data/handson.js`. (2027-01-02)
 - A scientist character pops up for the science parts, in place of the Sage: `s.host('scientist')` and `lab()`. (2026-12-30)
 - Keep personal details about real children out of this repository, including names, ages and journal entries. (2026-12-27)
 

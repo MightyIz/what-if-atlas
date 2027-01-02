@@ -2386,6 +2386,48 @@
    ]
   },
   {
+   "name": "Clay boat",
+   "key": "clay_boat",
+   "kind": "item",
+   "about": "A little gray clay boat with thumb marks carries three pebbles across a clear glass bowl of water.",
+   "folder": "item/clay_boat",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 3,
+    "w": 220,
+    "h": 164
+   },
+   "cell": {
+    "x": 47,
+    "y": 126,
+    "w": 226,
+    "h": 170
+   },
+   "sheet": {
+    "w": 3616,
+    "h": 340
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "sink",
+     "frames": 16,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
    "name": "Copper",
    "key": "copper",
    "kind": "item",
@@ -3184,6 +3226,42 @@
    ]
   },
   {
+   "name": "Hands On folder",
+   "key": "hands_on_folder",
+   "kind": "item",
+   "about": "A chunky bright orange cardboard folder with a big muddy handprint on the front and kids' drawings poking out the top.",
+   "folder": "item/hands_on_folder",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 5,
+    "y": 45,
+    "w": 170,
+    "h": 210
+   },
+   "cell": {
+    "x": 70,
+    "y": 38,
+    "w": 193,
+    "h": 258
+   },
+   "sheet": {
+    "w": 2702,
+    "h": 258
+   },
+   "animations": [
+    {
+     "key": "open",
+     "frames": 14,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
    "name": "Incense",
    "key": "incense",
    "kind": "item",
@@ -3394,6 +3472,48 @@
    ]
   },
   {
+   "name": "Ramp and block",
+   "key": "ramp_and_block",
+   "kind": "item",
+   "about": "A wooden board propped on a stack of books makes a ramp, with a stone block riding a toy sled that is pulled up by a string.",
+   "folder": "item/ramp_and_block",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 7,
+    "w": 249,
+    "h": 111
+   },
+   "cell": {
+    "x": 42,
+    "y": 175,
+    "w": 255,
+    "h": 121
+   },
+   "sheet": {
+    "w": 4080,
+    "h": 242
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "pull",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
    "name": "Science kit",
    "key": "science_kit",
    "kind": "item",
@@ -3432,6 +3552,48 @@
      "frames": 12,
      "fps": 12,
      "loop": true
+    }
+   ]
+  },
+  {
+   "name": "Seed pots",
+   "key": "seed_pots",
+   "kind": "item",
+   "about": "Two clay seed pots side by side: pale sand with a weak little sprout, and dark mud with a tall healthy wheat plant.",
+   "folder": "item/seed_pots",
+   "frameSize": 320,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.533
+   },
+   "still": {
+    "x": 3,
+    "y": 18,
+    "w": 184,
+    "h": 254
+   },
+   "cell": {
+    "x": 65,
+    "y": 21,
+    "w": 209,
+    "h": 275
+   },
+   "sheet": {
+    "w": 3344,
+    "h": 550
+   },
+   "animations": [
+    {
+     "key": "idle",
+     "frames": 12,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "key": "grow",
+     "frames": 16,
+     "fps": 12,
+     "loop": false
     }
    ]
   },
