@@ -98,8 +98,8 @@ export const PAPYRUS = {
 
 // --- 5. THE SECOND FLOOD -----------------------------------------------------------------------------
 export const FLOOD = {
-  normal: { 6: 'The river rose, just right! Everyone has food.', 8: 'The summer flood was a good one. The fields are muddy, and every town has enough to eat.' },
-  low: { 6: 'Oh no. The river stayed low. {town} does not have enough food.', 8: 'The summer flood was low, and the fields are dry. {town} does not have enough to eat.' },
+  normal: { 6: 'The river rose, *just right*! Everyone has food.', 8: 'The summer flood was a *good* one. The fields are muddy, and every town has enough to eat.' },
+  low: { 6: 'Oh no. The river stayed *low*. {town} does not have enough food.', 8: 'The summer flood was *low*, and the fields are dry. {town} does not have enough to eat.' },
   due: { 6: 'You promised to bring them food. They need it NOW!', 8: 'You promised to bring them food if they went hungry. This is the time to keep that promise!' },
   left: { 6: 'The soldiers went home for food. {town} left Egypt.', 8: 'The soldiers could not be fed, so they went home. {town} was never happy to be in Egypt, so it left.' },
 };

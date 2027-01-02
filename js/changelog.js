@@ -3,6 +3,13 @@
  * The first entry's number IS the game's version. After changing this file, run
  * `node tools/make_docs.mjs` to refresh CHANGELOG.md. */
 export const CHANGELOG = [
+  { "v": "v01.0037", "date": "2027-01-02", "notes": [
+    "No more freaky fish! The fish in the food basket had a person's face. Now it is a real-looking Nile fish, in the basket, in the lake and everywhere else.",
+    "The level of the flood is in bold, such as “A weak flood”, in all three games.",
+    "A wheat total on the map grows with every field you cut.",
+    "A new fishing game at the Faiyum lake! After the wheat harvest, steer a reed boat and scoop up the fish. A big flood makes a wide lake with 4 fish. A low flood leaves a small lake with sandbanks, a slow boat and 1 fish.",
+    "The fish stay in their own net when you share the food, and not in the wheat basket.",
+  ] },
   { "v": "v01.0036", "date": "2027-01-02", "notes": [
     "Two serious Fact Bombs open quietly, without the explosion and the cheering crowd: “They had to come”, about the pyramid builders, and “Did Narmer fight?”",
   ] },

@@ -1,10 +1,11 @@
 /* The What If Atlas: the Nile, chapter 1, The River. The rules and the order of play.
  * TAG: CHAPTER-NILE1
  * Words live in js/data/nile1.js, pictures in js/art/. The numbers that balance the game are in RULES. */
-import { h } from '../core/dom.js';
+import { calm, h } from '../core/dom.js';
 import { icon } from '../art/icons.js';
 import { lab, person } from '../art/people.js';
 import { picture } from '../art/studio.js';
+import { fishingScene } from '../art/fishing.js';
 import { fullMap, mapBoard } from '../art/map.js';
 import { valley, FIELDS } from '../art/valley.js';
 import { board } from '../art/board.js';
@@ -29,7 +30,8 @@ export const RULES = {
   welcome: 3,                                // pieces of food to welcome a new family
   reach: { normal: 3, high: 5, low: 1 },     // how far up the land each flood comes: levels 1 to 5, two fields in each
   ditch: 2,                                  // extra levels a ditch waters
-  fish: 2, trade: 3, help: 5,
+  fish: { low: 1, normal: 2, high: 4 },      // fish in the Faiyum lake, by the flood
+  trade: 3, help: 5,
 };
 
 /** The floods are a surprise in every game (js/chapter/endings.js). `again` is true when anyone here has played before. */
@@ -221,7 +223,7 @@ async function soil(s) {
 }
 
 /** The food basket. Nobody can finish while a family is hungry and there is still food. */
-async function share(s, { basket, store }) {
+async function share(s, { basket, net, store }) {
   const note = h('p', { class: 'left', 'aria-live': 'polite' }), go = h('button', { class: 'big finger', type: 'button' });
   let finished = false;
   const show = extra => {
@@ -231,9 +233,9 @@ async function share(s, { basket, store }) {
     go.textContent = !k && scene.left() ? 'Store the rest' : 'Done sharing';
     go.disabled = k > 0 && !stuck;
   };
-  const scene = shareScene({ families: s.g.families, basket, store, eats: RULES.eats, who: s.p.who, onChange: () => show(), onFull: () => show(s.level < 12 && T.YEAR.full) });
+  const scene = shareScene({ families: s.g.families, basket, net, store, eats: RULES.eats, who: s.p.who, onChange: () => show(), onFull: () => show(s.level < 12 && T.YEAR.full) });
   s.show(h('div', { class: 'land share' }, scene.el));
-  s.say(T.YEAR.share, 'face-talk');
+  s.say(net ? s.t(T.YEAR.share).replace('Touch the basket', 'Touch the basket or the net') : T.YEAR.share, 'face-talk');
   await new Promise(done => {
     go.onclick = async () => { if (!s.alive()) return; finished = go.disabled = true; go.previousElementSibling?.remove(); scene.lock(); await scene.storeRest(s.wait); await s.wait(500); s.acts(); done(); };
     s.acts(note, go); show();
@@ -323,8 +325,15 @@ const year = n => async s => {
 
   // The harvest season: tap the wheat to cut it, then share out the food
   const ripe = sown(), mud = ripe.filter(t => map.tiles[t].mud).length, dry = ripe.length - mud;
+  // A big count on the map grows with each tap: the wheat, and at the lake also the fish
+  const tally = h('div', { class: 'tally', 'aria-live': 'polite' }), wheat = h('b', {}), fishes = h('b', {}); let bundles = 0, netted = 0;
+  const count = () => { wheat.textContent = (Math.floor(bundles) || (bundles ? '' : 0)) + (bundles % 1 ? '½' : ''); fishes.textContent = netted; };
+  const addUp = (pic, name, n) => tally.append(h('span', {}, picture(pic, null, 'icon', true), name + ' ', n));
+  const bump = () => { count(); if (!calm()) tally.lastElementChild.animate([{ transform: 'scale(1.25)' }, {}], { duration: 260 }); };
+  addUp('wheat_bundle', 'Wheat:', wheat); count();
+  map.el.after(tally);
   s.say(T.YEAR.cut, 'face-happy');
-  const cutOne = t => map.cut(t, map.tiles[t].mud ? '+' + RULES.mudField : '+½');
+  const cutOne = t => { const good = map.tiles[t].mud; map.cut(t, good ? '+' + RULES.mudField : '+½'); bundles += good ? RULES.mudField : RULES.dryField; bump(); };
   await s.turn(() => new Promise(done => {
     let todo = [...ripe], over = false;
     const cut = t => { todo = todo.filter(x => x !== t); cutOne(t); };
@@ -333,11 +342,29 @@ const year = n => async s => {
     s.acts(h('button', { class: 'big', type: 'button', onclick: () => { [...todo].forEach(cut); finish(); } }, 'Cut it all'));
     show();
   }), () => ripe.forEach(cutOne));
-  const fish = g.site === 'faiyum' ? RULES.fish : 0, crop = Math.floor(mud * RULES.mudField + dry * RULES.dryField);
+  const fish = g.site === 'faiyum' ? RULES.fish[flood] : 0;
+  if (fish) {                                                // then to the lake: a big flood means more water and more fish
+    const caught = k => { netted = k; bump(); };
+    addUp('fish', 'Fish:', fishes); count();
+    await s.next('Go fishing');
+    await s.turn(() => new Promise(done => {
+      const left = h('p', { class: 'left', 'aria-live': 'polite' }), help = h('button', { class: 'big soft', type: 'button', onclick: () => lake.help() }, 'Help me catch one');
+      const show = (extra = '') => { left.textContent = extra + `Fish left: ${fish - netted}`; };
+      const lake = fishingScene({ flood, count: fish, who: s.p.who, onCatch: k => { if (s.alive()) { caught(k); show(); s.face('face-happy'); } }, onBump: () => show('Sand! Steer around it. '), onDone: () => { if (s.alive()) { s.acts(); done(fish); } } });
+      s.show(h('div', { class: 'land fishing' }, lake.el, h('div', { class: 'hud' }, h('div', { class: 'stats' }, badges(g)), yearSign(g.site, title)), tally));
+      s.say(T.YEAR.fish[flood], 'face-talk');
+      s.acts(left, help); show();
+    }), caught);
+    s.host('scientist');                                     // why the flood matters to fish is the science part
+    await s.tell(T.YEAR.caught[flood], 'face-happy');
+    s.host();
+    refresh = openMap(s, map, title); map.el.after(tally);
+  }
+  const crop = Math.floor(mud * RULES.mudField + dry * RULES.dryField);
   const need = g.families * RULES.eats, start = g.stored, total = start + crop + fish;
   const row = (pic, text, amount) => h('li', {}, picture(pic), h('span', {}, text), h('b', {}, amount));
   s.say(T.YEAR.harvest, 'face-happy');
-  const sums = h('ul', { class: 'sums' }, row('wheat_bundle', 'Wheat from your fields', '+' + crop), fish ? row('fish', 'Fish from the lake', '+' + fish) : null, start ? row('store_room_half_full', 'Saved from before', '+' + start) : null, row('nile_family_1', `Food for ${g.families} ${g.families === 1 ? 'family' : 'families'}`, '−' + need));
+  const sums = h('ul', { class: 'sums' }, row('wheat_bundle', bundles > crop ? 'Wheat from your fields. The last half is too small to share' : 'Wheat from your fields', '+' + crop), fish ? row('fish', 'Fish in your net', '+' + fish) : null, start ? row('store_room_half_full', 'Saved from before', '+' + start) : null, row('nile_family_1', `Food for ${g.families} ${g.families === 1 ? 'family' : 'families'}`, '−' + need));
   await s.turn(() => new Promise(r => s.acts(sums, h('button', { class: 'big finger', type: 'button', onclick: () => { if (s.alive()) { s.acts(); r(); } } }, 'Share out the food'))));
   map.clear();
 
@@ -345,7 +372,7 @@ const year = n => async s => {
   let left = total - need, gone = 0;
   const helped = left < 0 && g.idea === 'trade';
   if (helped) { left += RULES.help; await s.tell(T.YEAR.helped, 'face-happy'); }
-  await s.turn(() => share(s, { basket: [...Array(crop + (helped ? RULES.help : 0)).fill('wheat'), ...Array(fish).fill('fish')], store: start }));
+  await s.turn(() => share(s, { basket: crop + (helped ? RULES.help : 0), net: fish, store: start }));
   if (left < 0) {
     gone = Math.min(g.families - 1, Math.ceil(-left / RULES.eats));
     g.families -= gone; left = 0;

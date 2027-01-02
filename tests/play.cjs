@@ -46,6 +46,7 @@ const problems = [];
         const odd = document.body.innerText.match(/.{0,20}(\[object|undefined|NaN|\bnull\b).{0,20}/)?.[0];
         return { odd, wide: document.documentElement.scrollWidth - innerWidth, small, clash, cut };
       });
+      if (await page.evaluate(() => /\*/.test(document.body.innerText))) bad(`${name}: a star that marks bold words can be seen`);
       if (r.odd) bad(`${name}: broken text: ${r.odd}`);
       if (r.wide > 0) bad(`${name}: ${r.wide}px wider than the screen`);
       if (r.small.length) bad(`${name}: small targets: ${r.small.join(' | ')}`);
@@ -84,7 +85,10 @@ const problems = [];
         if (shot) await look(shot);
         await send('touchEnd');
       };
-      const all = async () => await count('basket') + await count('store') + (await Promise.all((await page.locator('[aria-label^="Family"]').all()).map(async (_, i) => count(i)))).reduce((a, b) => a + b, 0);
+      const FISH = { low: 1, normal: 2, high: 4 }[t.floods?.[y - 1]];
+      const net = await page.locator('[data-spot=net]').count();
+      if (net !== +(t.site === 'Faiyum lake')) bad('the fishing net is wrong'); if (net && await count('net') !== FISH) bad('the fish are not in the net');
+      const all = async () => await count('basket') + (net ? await count('net') : 0) + await count('store') + (await Promise.all((await page.locator('[aria-label^="Family"]').all()).map(async (_, i) => count(i)))).reduce((a, b) => a + b, 0);
       if (!/drag/i.test(await page.locator('.words').textContent())) bad('the food screen does not say how to drag');
       const hand = () => page.evaluate(() => { const h = document.querySelector('#s-hand'); return h && { x: Math.round(h.getBoundingClientRect().x), seen: +getComputedStyle(h).opacity }; });
       await page.locator('#s-hand').waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
@@ -99,8 +103,14 @@ const problems = [];
         const s = await count('store'); await drag(0, 'store'); if (await count(0) !== 1 || await count('store') !== s + 1) bad('food could not be taken back from a family');
         await drag('store', 0); if (await count(0) !== 2 || await count('store') !== s) bad('food could not be taken out of the store room');
       }
+      if (net) {
+        const wheat = await count('basket'), f = await page.locator('[aria-label^="Family"]').count() - 1;
+        await drag('net', 'basket'); if (await count('net') !== FISH || await count('basket') !== wheat) bad('a fish got into the wheat basket');
+        await drag('net', f, 'drag-fish' + y); if (await count('net') !== FISH - 1 || await count(f) !== 1) bad('a fish could not be dragged to a family');
+        await drag(f, 'net'); if (await count('net') !== FISH) bad('a fish could not go back into the net');
+      }
       if (await page.locator('.ghost').count()) bad('food was left in the air');
-      for (let i = 0; i < 40 && await page.locator('.acts .big:disabled').count(); i++) await page.locator(`[data-spot="${await count('basket') ? 'basket' : 'store'}"]`).click();
+      for (let i = 0; i < 40 && await page.locator('.acts .big:disabled').count(); i++) await page.locator(`[data-spot="${await count('basket') ? 'basket' : net && await count('net') ? 'net' : 'store'}"]`).click();
       if (await page.evaluate(() => !!document.activeElement?.dataset?.spot)) bad('a tap left a focus box behind');
       if (await all() !== total) bad('food was lost or made while sharing');
       await look('shared' + y); await big(); await page.locator('.sharing').waitFor({ state: 'detached' });
@@ -189,7 +199,8 @@ const problems = [];
           if (t.idea === 'move') await page.waitForTimeout(60);
         }
         await pass(); await page.locator('.land').waitFor(); await look('map' + y); await yearOn(page, bad, 'year ' + y, { Merimde: '5000 BCE', 'Faiyum lake': '4000 BCE', Badari: '4400 BCE' }[t.site]); await big();
-        await page.locator('.scene').waitFor(); await page.locator('.acts .big').waitFor(); await look('flood' + y); await big();
+        await page.locator('.scene').waitFor(); await page.locator('.acts .big').waitFor(); await look('flood' + y);
+        if (!/good|huge|high|low|weak|right/.test(await page.locator('.words b').allTextContents())) bad('the level of the flood is not bold'); await big();
         await page.locator('.land').waitFor(); await page.locator('.acts .big').waitFor(); await look('mapflood' + y); await big();
         while (!await page.locator('.board.picking').count()) { if (await page.locator('.acts .big:enabled').count()) { if (await page.locator('.scene').count()) await look('mud' + y); await big(); } await page.waitForTimeout(60); }
         if (/Huts left/.test(await page.locator('.left').textContent())) { await look('rebuild' + y); await huts(t.rebuild || t.home); await big(); await page.locator('.left', { hasText: 'Fields' }).waitFor(); }
@@ -199,7 +210,19 @@ const problems = [];
         await look('sown' + y); await big();
         await page.locator('.scene').waitFor(); await look('grow' + y); await big();
         await page.locator('.acts .big', { hasText: 'Cut it all' }).waitFor(); await look('ripe' + y);
-        await page.locator('.board .hit').first().click(); await big();
+        const tally = n => page.locator('.tally b').nth(n).textContent(); if (await tally(0) !== '0') bad('the wheat total does not start at 0');
+        await page.locator('.board .hit').first().click(); if (!/^(2|½)$/.test(await tally(0))) bad('the wheat total did not grow: ' + await tally(0)); await look('tally' + y); await big();
+        if (t.site === 'Faiyum lake') {
+          const many = { low: 1, normal: 2, high: 4 }[t.floods[y - 1]];
+          await big(); await page.locator('.lake').waitFor(); await look('fishing' + y);
+          if (await page.locator('.lake [data-fish]').count() !== many) bad('the flood did not set the number of fish');
+          for (let i = 0; i < 2 * many && await page.locator('.lake [data-fish]').count(); i++) {      // hold a finger on a fish until the boat gets there
+            const had = await page.locator('.lake [data-fish]').count(), b = await page.evaluate(() => { const g = document.querySelector('.lake [data-fish]'), m = g.getScreenCTM(); return { x: m.e, y: m.f }; });
+            await page.touchscreen.tap(b.x, b.y);
+            await page.waitForFunction(n => document.querySelectorAll('.lake [data-fish]').length < n, had, { timeout: 9000 }).catch(() => bad('the boat could not reach a fish')); await page.waitForTimeout(1200);
+          }
+          await page.locator('.acts .big', { hasText: 'Next' }).waitFor(); if (await tally(1) !== String(many)) bad('the fish total is wrong'); await look('caught' + y); await big();
+        }
         await page.locator('.sums').waitFor(); await look('harvest' + y); await big(); await shareFood(y);
         for (;;) {                                                                               // messages, and maybe welcome a family
           await page.waitForTimeout(80);
@@ -328,7 +351,7 @@ const problems = [];
         if (hit.length) g.stored -= m.spoiled(g, hit.length);
         g.huts = g.huts.filter(t => !hit.includes(t)); place(hit.length, home);
         const fields = d.everyTile.filter(t => d.kindOf(site, t) && d.kindOf(site, t) !== 'high' && !g.huts.includes(t)), seeds = Math.min(m.plots(g), fields.length), mud = Math.min(seeds, fields.filter(t => d.level(site, t) <= wet).length);
-        let left = g.stored + Math.floor(mud * R.mudField + (seeds - mud) * R.dryField) + (site === 'faiyum' ? R.fish : 0) - g.families * R.eats, gone = 0;
+        let left = g.stored + Math.floor(mud * R.mudField + (seeds - mud) * R.dryField) + (site === 'faiyum' ? R.fish[floods[n - 1]] : 0) - g.families * R.eats, gone = 0;
         if (left < 0 && g.idea === 'trade') left += R.help;
         if (left < 0) { gone = Math.min(g.families - 1, Math.ceil(-left / R.eats)); g.families -= gone; left = 0; }
         g.huts = g.huts.slice(0, g.families); g.stored = left;

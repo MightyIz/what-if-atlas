@@ -228,6 +228,18 @@ main { flex: 1; width: 100%; }
 .drop { animation: drop .45s cubic-bezier(.3, 1.5, .5, 1); }
 .float { animation: float 1.3s ease-out forwards; pointer-events: none; }
 .float text { font: 800 36px Grandstander, sans-serif; fill: #fff; stroke: var(--ink); stroke-width: 7; paint-order: stroke; }
+/* The count of the harvest, under the village's numbers */
+.tally { position: absolute; top: 68px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: none; }
+.tally span { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 2px 16px 2px 8px; border: var(--line); border-radius: 30px; background: var(--wheat); font: 800 21px/1 Grandstander, sans-serif; white-space: nowrap; }
+.tally b { min-width: 1.1em; font-size: 30px; }
+.tally .icon { width: 36px; height: 40px; }
+.float.slow { animation-duration: 1.9s; }
+/* The fishing game (js/art/fishing.js). Its help button is white, because steering comes first */
+.big.soft { background: #fff; }
+.land.fishing { min-height: 300px; background: #f3cf7f; }                     /* shrinks like the food basket, so the whole lake shows */
+.lake { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; cursor: pointer; outline: none; }
+.lake:focus-visible { outline: 5px solid #0a84ff; outline-offset: -5px; }
+#l-hand, #l-pops { pointer-events: none; }
 /* On phones the Sage's buttons stay in view while the map scrolls behind them */
 @media (max-width: 599px) { .show:has(.land) + .panel { position: sticky; bottom: 0; z-index: 2; } }
 @keyframes cut { from { transform: scale(1.12); opacity: 0; } }

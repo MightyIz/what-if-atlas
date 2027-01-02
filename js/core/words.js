@@ -36,8 +36,10 @@ export function meet(...ids) {
 }
 
 /** Text with tappable words, as a list for h(). `spell` writes how to say a word: 'new' the first time, 'end' always, after the whole text (for titles), or 'never'.
+ * Words between stars, such as "A *weak* flood", are bold. speak() leaves the stars out.
  * `tap: false` is for text inside a button. Dates can be tapped too. */
 export function rich(text, { tap = true, spell = 'new' } = {}) {
+  if (text.includes('*')) return text.split('*').flatMap((t, i) => !t ? [] : i % 2 ? h('b', {}, rich(t, { tap, spell })) : rich(t, { tap, spell }));
   const parts = split(text), ids = new Set(parts.filter(p => p.id).map(p => p.id));
   if (ids.size) meet(...ids);
   const out = parts.flatMap(p => {
