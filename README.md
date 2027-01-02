@@ -21,4 +21,4 @@ Run `npm test` to play every level automatically on iPhone and iPad sizes. It ne
 - [docs/MAPS.md](docs/MAPS.md): where the maps come from
 - [CLAUDE.md](CLAUDE.md): working rules for this repository
 
-This is a separate game from Civ Iz. The repository is private.
+This is a separate game from Civ Iz. The repository is public, so children can open the game on their tablets.

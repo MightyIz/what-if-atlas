@@ -27,7 +27,7 @@ Read `PLAN.md` before designing or building anything. It separates what Iz decid
 - The side view of the flood has a moving river. (2026-12-27)
 - New graphics are requested from Iz's cartoon studio with a list Iz can copy and paste. (2026-12-27)
 - Replay value comes from endings to collect, shown in the journal, and floods that change from game to game. (2026-12-28)
-- The repository stays private. (2026-12-27)
+- The repository is public, so children can open the game on their tablets through GitHub Pages. This replaces the decision of 2026-12-27 to keep it private. (2027-01-02)
 - Design and test for iPhone and iPad: touch first, 44px targets. (2026-12-27)
 - Check every historical, geographic and scientific fact against a reliable source before it goes in the game, and record the source. The facts in `PLAN.md` have not been checked. (2026-12-27)
 - "20 Years on the Nile" is a second page of the book. Its first version is for one player with one pyramid. Playing together and more pyramids wait until Iz has tried it. (2026-12-29)
